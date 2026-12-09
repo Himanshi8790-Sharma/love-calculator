@@ -1,6 +1,42 @@
-import { FRIENDSHIP_BAND_LABELS, LOVE_SCORE_BANDS } from '@/data/content'
+import { MODE_BAND_MESSAGES } from '@/data/content'
 
-export type CalculatorMode = 'Love' | 'Friendship'
+export type CalculatorMode =
+  | 'Love'
+  | 'Crush'
+  | 'Dating'
+  | 'Marriage'
+  | 'Friendship'
+
+export function parseCalculatorMode(value?: string | null): CalculatorMode {
+  switch (value?.toLowerCase()) {
+    case 'crush':
+      return 'Crush'
+    case 'dating':
+      return 'Dating'
+    case 'marriage':
+      return 'Marriage'
+    case 'friends':
+    case 'friendship':
+      return 'Friendship'
+    default:
+      return 'Love'
+  }
+}
+
+export function getModeSlug(mode: CalculatorMode): string {
+  switch (mode) {
+    case 'Crush':
+      return 'crush'
+    case 'Dating':
+      return 'dating'
+    case 'Marriage':
+      return 'marriage'
+    case 'Friendship':
+      return 'friendship'
+    default:
+      return 'love'
+  }
+}
 
 export function calculateCompatibilityHash(
   firstName: string,
@@ -36,7 +72,5 @@ export function getBandIndex(score: number | null): number {
 
 export function getCompatibilityMessage(mode: CalculatorMode, score: number): string {
   const bandIndex = getBandIndex(score)
-  return mode === 'Love'
-    ? LOVE_SCORE_BANDS[bandIndex].label
-    : FRIENDSHIP_BAND_LABELS[bandIndex]
+  return MODE_BAND_MESSAGES[mode][bandIndex]
 }

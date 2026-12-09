@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { AlgorithmJournalSection } from '@/components/sections/AlgorithmJournalSection'
 import { CtaBannerSection } from '@/components/sections/CtaBannerSection'
 import { FaqSection } from '@/components/sections/FaqSection'
 import { HowItWorksSection } from '@/components/sections/HowItWorksSection'
@@ -15,6 +16,7 @@ export default function HowItWorksPage() {
     <>
       <HowItWorksSection />
       <ScoreMeaningsSection />
+      <AlgorithmJournalSection />
       <FaqSection />
       <CtaBannerSection />
     </>

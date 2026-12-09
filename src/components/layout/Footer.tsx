@@ -1,53 +1,91 @@
 import Link from 'next/link'
+import { HeartIcon } from '@/components/icons/HeartIcon'
 import { CONTAINER_CLASS, FOOTER_INFO_ITEMS, NAV_LINKS } from '@/data/content'
 
 export function Footer() {
   return (
-    <footer className={`${CONTAINER_CLASS} py-12`}>
-      <div className="grid gap-8 sm:grid-cols-3">
-        <div>
-          <h2 className="font-serif text-3xl">LoveMeter</h2>
-          <p className="mt-2 text-[#674354]">A playful Love Calculator by Name.</p>
-          <Link className="inline-flex min-h-11 items-center underline" href="/about">
-            About us
-          </Link>
-        </div>
-
-        <div>
-          <h3 className="font-bold">Quick Links</h3>
-          {NAV_LINKS.map(({ label, href }) => (
-            <Link className="flex min-h-11 items-center" key={href} href={href}>
-              {label}
+    <footer className="bg-brand-deep text-white">
+      <div className={`${CONTAINER_CLASS} py-12 sm:py-16`}>
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="min-w-0">
+            <Link
+              href="/"
+              className="inline-flex min-h-11 items-center gap-2.5 text-2xl font-bold tracking-tight text-white sm:text-3xl"
+            >
+              <span className="grid size-9 place-items-center rounded-xl bg-white text-brand-deep">
+                <HeartIcon className="size-5" />
+              </span>
+              <span>
+                Love<span className="text-surface-check">Meter</span>
+              </span>
             </Link>
-          ))}
+            <p className="mt-3 max-w-xs text-sm leading-6 text-white/80 sm:text-base">
+              A playful Love Calculator by Name. Discover your instant match percentage just for fun.
+            </p>
+            <Link
+              className="mt-2 inline-flex min-h-11 items-center font-medium text-surface-check underline decoration-white/50 underline-offset-4 transition hover:text-white hover:decoration-white"
+              href="/about"
+            >
+              About us
+            </Link>
+          </div>
+
+          <div className="min-w-0">
+            <h3 className="mb-2 text-base font-bold text-white">Quick Links</h3>
+            <ul className="space-y-0.5">
+              {NAV_LINKS.map(({ label, href }) => (
+                <li key={href}>
+                  <Link
+                    className="flex min-h-11 items-center text-sm text-white/80 transition hover:text-white sm:text-base"
+                    href={href}
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="min-w-0">
+            <h3 className="mb-2 text-base font-bold text-white">Information</h3>
+            <div className="divide-y divide-white/10">
+              {FOOTER_INFO_ITEMS.map((item) => (
+                <details key={item.label} className="group">
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 py-3 text-sm font-medium text-white/95 transition hover:text-white sm:text-base">
+                    <span>{item.label}</span>
+                    <span
+                      aria-hidden="true"
+                      className="text-surface-check transition-transform group-open:rotate-45"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p className="break-words pb-3 text-sm leading-6 text-white/80">
+                    {'email' in item ? (
+                      <a
+                        className="inline-flex min-h-11 items-center text-surface-check underline underline-offset-4 transition hover:text-white [overflow-wrap:anywhere]"
+                        href={`mailto:${item.email}`}
+                      >
+                        {item.email}
+                      </a>
+                    ) : (
+                      item.text
+                    )}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </div>
         </div>
 
-        <div>
-          <h3 className="font-bold">Information</h3>
-          {FOOTER_INFO_ITEMS.map((item) => (
-            <details key={item.label}>
-              <summary className="min-h-11 cursor-pointer py-3">{item.label}</summary>
-              <p className="break-words pb-3 text-sm text-[#674354]">
-                {'email' in item ? (
-                  <a
-                    className="inline-flex min-h-11 items-center underline [overflow-wrap:anywhere]"
-                    href={`mailto:${item.email}`}
-                  >
-                    {item.email}
-                  </a>
-                ) : (
-                  item.text
-                )}
-              </p>
-            </details>
-          ))}
+        <div className="mt-10 flex flex-col gap-2 border-t border-white/15 pt-6 text-sm text-white/75 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © <span suppressHydrationWarning>{new Date().getFullYear()}</span> LoveMeter. Made for
+            the curious.
+          </p>
+          <p className="text-white/70">For entertainment purposes only.</p>
         </div>
       </div>
-
-      <p className="mt-8 border-t border-[#eed8e0] pt-5 text-sm text-[#674354]">
-        © <span suppressHydrationWarning>{new Date().getFullYear()}</span> LoveMeter. Made for the
-        curious.
-      </p>
     </footer>
   )
 }

@@ -20,9 +20,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <div className="bg-[#fffaf9] text-[#391b29]">
+        <div className="min-h-screen overflow-x-clip bg-surface-page text-ink">
           <Header />
-          <main>{children}</main>
+          <main className="min-w-0">{children}</main>
           <Footer />
         </div>
       </body>

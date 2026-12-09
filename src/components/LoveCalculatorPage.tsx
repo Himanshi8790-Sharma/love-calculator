@@ -8,6 +8,8 @@ import { HeroCalculatorSection } from '@/components/sections/HeroCalculatorSecti
 import { HowItWorksSection } from '@/components/sections/HowItWorksSection'
 import { RelatedCalculatorsSection } from '@/components/sections/RelatedCalculatorsSection'
 import { ScoreMeaningsSection } from '@/components/sections/ScoreMeaningsSection'
+import { TestimonialsSection } from '@/components/sections/TestimonialsSection'
+import { WhyUseSection } from '@/components/sections/WhyUseSection'
 import { useCalculator } from '@/lib/useCalculator'
 
 export function LoveCalculatorPage() {
@@ -35,12 +37,14 @@ export function LoveCalculatorPage() {
         onSecondNameChange={handleSecondNameChange}
         onSubmit={handleSubmit}
       />
-      <HowItWorksSection />
       <ScoreMeaningsSection />
-      <AboutSection />
+      <HowItWorksSection />
+      <WhyUseSection />
       <AlgorithmJournalSection />
       <RelatedCalculatorsSection onSelectMode={handleSelectMode} />
+      <AboutSection />
       <FaqSection />
+      <TestimonialsSection />
       <CtaBannerSection onSelectMode={handleSelectMode} />
     </>
   )

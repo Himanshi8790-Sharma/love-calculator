@@ -14,8 +14,8 @@ export default function BlogPage() {
   return (
     <>
       <AlgorithmJournalSection />
-      <HowItWorksSection />
       <ScoreMeaningsSection />
+      <HowItWorksSection />
       <CtaBannerSection />
     </>
   )

@@ -1,3 +1,4 @@
+
 'use client'
 
 import Link from 'next/link'
@@ -9,13 +10,17 @@ type CtaBannerSectionProps = {
 
 export function CtaBannerSection({ onSelectMode }: CtaBannerSectionProps) {
   return (
-    <section className="bg-[#761738] px-6 py-14 text-center text-white">
-      <h2 className="font-serif text-4xl">Ready to see your spark?</h2>
-      <p className="my-4">Pick two names and give it a try.</p>
+    <section className="mx-auto mb-12 max-w-[1328px] rounded-3xl bg-brand-deep px-4 py-14 text-center text-white sm:mb-16 sm:px-6 sm:py-16">
+      <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+        Ready to see your spark?
+      </h2>
+      <p className="my-4 text-base text-white/90">
+        Pick two names and give it a try.
+      </p>
       <Link
         href="/calculator"
         onClick={onSelectMode ? () => onSelectMode('Love') : undefined}
-        className="inline-flex min-h-12 items-center rounded-full bg-white px-6 font-bold text-[#761738]"
+        className="inline-flex min-h-12 max-w-full items-center justify-center rounded-full bg-white px-6 text-center font-bold text-brand-deep transition hover:bg-surface-soft sm:px-7"
       >
         Test Your Love →
       </Link>
