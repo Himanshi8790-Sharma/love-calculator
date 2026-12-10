@@ -20,10 +20,15 @@ function CalculatorView({ initialMode }: { initialMode: CalculatorMode }) {
     mode,
     firstName,
     secondName,
-    pair,
-    score,
+    firstGender,
+    secondGender,
+    validationError,
+    previewDetails,
+    fullResultHref,
     handleFirstNameChange,
     handleSecondNameChange,
+    handleFirstGenderChange,
+    handleSecondGenderChange,
     handleSelectMode,
     handleSubmit,
   } = useCalculator(initialMode)
@@ -34,10 +39,15 @@ function CalculatorView({ initialMode }: { initialMode: CalculatorMode }) {
         mode={mode}
         firstName={firstName}
         secondName={secondName}
-        pair={pair}
-        score={score}
+        firstGender={firstGender}
+        secondGender={secondGender}
+        validationError={validationError}
+        previewDetails={previewDetails}
+        fullResultHref={fullResultHref}
         onFirstNameChange={handleFirstNameChange}
         onSecondNameChange={handleSecondNameChange}
+        onFirstGenderChange={handleFirstGenderChange}
+        onSecondGenderChange={handleSecondGenderChange}
         onSubmit={handleSubmit}
       />
       <ScoreMeaningsSection />

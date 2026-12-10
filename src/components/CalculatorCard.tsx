@@ -1,16 +1,38 @@
-import type { FormEvent } from 'react'
-import { HeartIcon } from '@/components/icons/HeartIcon'
-import { MODE_SECOND_LABELS, PRIMARY_BUTTON_CLASS } from '@/data/content'
-import { type CalculatorMode, getCompatibilityMessage } from '@/lib/calculator'
+'use client'
+
+import { Flame, Heart, MoonStar } from 'lucide-react'
+import { type FormEvent, useEffect, useState } from 'react'
+import { FlamesCalculatorTab } from '@/components/calculator/FlamesCalculatorTab'
+import { LoveCalculatorTab } from '@/components/calculator/LoveCalculatorTab'
+import { ZodiacCompatibilityTab } from '@/components/calculator/ZodiacCompatibilityTab'
+import type { CalculatorMode, Gender } from '@/lib/calculator'
+import type { LoveResultDetails } from '@/lib/resultDetails'
+
+type TabId = 'love' | 'zodiac' | 'flames'
+
+const CALCULATOR_TABS: ReadonlyArray<{
+  id: TabId
+  label: string
+  icon: typeof Heart
+}> = [
+  { id: 'love', label: 'Love Calculator', icon: Heart },
+  { id: 'zodiac', label: 'Zodiac Compatibility', icon: MoonStar },
+  { id: 'flames', label: 'FLAMES Calculator', icon: Flame },
+]
 
 type CalculatorCardProps = {
   mode: CalculatorMode
   firstName: string
   secondName: string
-  pair: string
-  score: number | null
+  firstGender: Gender
+  secondGender: Gender
+  validationError?: string | null
+  previewDetails: LoveResultDetails | null
+  fullResultHref: string | null
   onFirstNameChange: (value: string) => void
   onSecondNameChange: (value: string) => void
+  onFirstGenderChange: (gender: Gender) => void
+  onSecondGenderChange: (gender: Gender) => void
   onSubmit: (event: FormEvent<HTMLFormElement>) => void
 }
 
@@ -18,91 +40,89 @@ export function CalculatorCard({
   mode,
   firstName,
   secondName,
-  pair,
-  score,
+  firstGender,
+  secondGender,
+  validationError,
+  previewDetails,
+  fullResultHref,
   onFirstNameChange,
   onSecondNameChange,
+  onFirstGenderChange,
+  onSecondGenderChange,
   onSubmit,
 }: CalculatorCardProps) {
-  const fields = [
-    {
-      value: firstName,
-      onChange: onFirstNameChange,
-      label: 'Your name',
-      placeholder: 'e.g. Alex',
-    },
-    {
-      value: secondName,
-      onChange: onSecondNameChange,
-      label: MODE_SECOND_LABELS[mode],
-      placeholder: 'e.g. Jamie',
-    },
-  ]
+  const [activeTab, setActiveTab] = useState<TabId>('love')
+
+  useEffect(() => {
+    setActiveTab('love')
+  }, [mode])
 
   return (
     <div
       id="calculator"
-      className="relative w-full min-w-0 scroll-mt-24 rounded-[24px] border border-white bg-surface-card p-5 shadow-calculator sm:rounded-[30px] sm:p-9"
+      className="relative w-full min-w-0 scroll-mt-24 overflow-hidden rounded-[24px] border border-border-soft bg-surface-card shadow-calculator sm:rounded-[30px]"
     >
-      <div className="text-center">
-        <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-surface-pill text-brand-icon">
-          <HeartIcon className="size-7" />
-        </span>
-        <h2 className="mt-4 break-words text-2xl font-bold tracking-tight text-ink sm:text-4xl">
-          Find Your {mode} Score
-        </h2>
-        <p className="mt-2 text-sm text-ink-muted sm:text-base">
-          Enter two names to see how they match.
-        </p>
+      {/* Top Tab Bar spanning full width */}
+      <div
+        role="tablist"
+        aria-label="Calculator modes"
+        className="flex flex-wrap items-center gap-1.5 border-b border-border-soft bg-surface-page/80 px-4 py-3 sm:gap-2 sm:px-7 sm:py-3.5"
+      >
+        {CALCULATOR_TABS.map(({ id, label, icon: Icon }) => {
+          const isActive = activeTab === id
+          return (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              id={`tab-${id}`}
+              aria-selected={isActive}
+              aria-controls={`panel-${id}`}
+              onClick={() => setActiveTab(id)}
+              className={`inline-flex min-h-10 items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all duration-200 sm:px-4 sm:text-sm ${
+                isActive
+                  ? 'border border-border-badge bg-surface-tint text-brand shadow-sm'
+                  : 'border border-transparent text-ink-muted hover:bg-surface-soft/70 hover:text-ink'
+              }`}
+            >
+              <Icon
+                className={`size-4 shrink-0 ${isActive ? 'text-brand' : 'text-ink-subtle'}`}
+              />
+              <span>{label}</span>
+            </button>
+          )
+        })}
       </div>
 
-      <form onSubmit={onSubmit} className="mt-6 min-w-0 space-y-4">
-        {fields.map(({ value, onChange, label, placeholder }) => (
-          <label className="block min-w-0 text-sm font-semibold text-ink" key={label}>
-            {label}
-            <input
-              required
-              pattern=".*\S.*"
-              maxLength={60}
-              autoComplete="off"
-              value={value}
-              onChange={(event) => onChange(event.target.value)}
-              placeholder={placeholder}
-              className="mt-2 block w-full min-w-0 rounded-xl border border-border-input bg-surface-input px-4 py-3.5 text-base font-normal text-ink placeholder:text-ink-placeholder transition focus:border-brand focus:bg-white focus:outline-none"
-            />
-          </label>
-        ))}
-
-        <button
-          type="submit"
-          className={`${PRIMARY_BUTTON_CLASS} w-full rounded-xl px-4 py-3.5 text-center text-sm sm:px-6 sm:text-base`}
-        >
-          <HeartIcon className="size-5 shrink-0" />
-          <span>Calculate {mode} Percentage</span>
-          <span aria-hidden="true">→</span>
-        </button>
-      </form>
-
-      <div aria-live="polite">
-        {score !== null && (
-          <div className="mt-5 rounded-2xl border border-border-soft bg-surface-tint p-4 text-center sm:p-5">
-            <p className="font-semibold text-ink [overflow-wrap:anywhere]">{pair}</p>
-            <p className="mt-1 text-5xl font-bold tracking-tight text-brand">{score}%</p>
-            <meter
-              min={0}
-              max={100}
-              value={score}
-              aria-label={`${mode} percentage`}
-              className="my-3 block h-4 w-full accent-brand"
-            />
-            <p className="font-medium text-ink">{getCompatibilityMessage(mode, score)}!</p>
-          </div>
+      {/* Active Tab Panel */}
+      <div
+        role="tabpanel"
+        id={`panel-${activeTab}`}
+        aria-labelledby={`tab-${activeTab}`}
+        className="min-w-0"
+      >
+        {activeTab === 'love' && (
+          <LoveCalculatorTab
+            mode={mode}
+            firstName={firstName}
+            secondName={secondName}
+            firstGender={firstGender}
+            secondGender={secondGender}
+            validationError={validationError}
+            previewDetails={previewDetails}
+            fullResultHref={fullResultHref}
+            onFirstNameChange={onFirstNameChange}
+            onSecondNameChange={onSecondNameChange}
+            onFirstGenderChange={onFirstGenderChange}
+            onSecondGenderChange={onSecondGenderChange}
+            onSubmit={onSubmit}
+          />
         )}
-      </div>
 
-      <p className="mt-4 text-center text-xs text-ink-muted sm:text-sm">
-        ♡ Just for fun. Your names stay in this browser session.
-      </p>
+        {activeTab === 'zodiac' && <ZodiacCompatibilityTab />}
+
+        {activeTab === 'flames' && <FlamesCalculatorTab />}
+      </div>
     </div>
   )
 }

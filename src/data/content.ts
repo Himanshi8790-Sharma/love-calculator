@@ -49,10 +49,10 @@ export const MODE_BAND_MESSAGES: Record<CalculatorMode, readonly [string, string
 }
 
 export const MODE_SECOND_LABELS: Record<CalculatorMode, string> = {
-  Love: 'Their name',
-  Crush: 'Your crush’s name',
-  Dating: 'Your partner’s name',
-  Marriage: 'Your partner’s name',
+  Love: 'Partner Name',
+  Crush: 'Partner Name',
+  Dating: 'Partner Name',
+  Marriage: 'Partner Name',
   Friendship: 'Your friend’s name',
 }
 

@@ -7,6 +7,14 @@ export type CalculatorMode =
   | 'Marriage'
   | 'Friendship'
 
+export type Gender = 'male' | 'female'
+
+export function parseGender(value?: string | null, fallback: Gender = 'male'): Gender {
+  if (value?.toLowerCase() === 'female') return 'female'
+  if (value?.toLowerCase() === 'male') return 'male'
+  return fallback
+}
+
 export function parseCalculatorMode(value?: string | null): CalculatorMode {
   switch (value?.toLowerCase()) {
     case 'crush':
@@ -38,17 +46,36 @@ export function getModeSlug(mode: CalculatorMode): string {
   }
 }
 
+function normalizeName(name: string): string {
+  return name.trim().normalize('NFC').toLowerCase().replace(/\s+/g, ' ')
+}
+
+export function buildCoupleKey(
+  firstName: string,
+  secondName: string,
+  mode: CalculatorMode,
+  firstGender?: Gender,
+  secondGender?: Gender,
+): string {
+  const entries = [
+    { name: normalizeName(firstName), gender: firstGender ?? '' },
+    { name: normalizeName(secondName), gender: secondGender ?? '' },
+  ].sort((a, b) => a.name.localeCompare(b.name) || a.gender.localeCompare(b.gender))
+
+  return JSON.stringify({ entries, mode })
+}
+
 export function calculateCompatibilityHash(
   firstName: string,
   secondName: string,
   mode: CalculatorMode,
+  firstGender?: Gender,
+  secondGender?: Gender,
 ): number {
-  const key = JSON.stringify(
-    [firstName, secondName]
-      .map((name) => name.trim().normalize('NFC').toLowerCase().replace(/\s+/g, ' '))
-      .sort()
-      .concat(mode),
-  )
+  const key =
+    firstGender && secondGender
+      ? buildCoupleKey(firstName, secondName, mode, firstGender, secondGender)
+      : JSON.stringify([normalizeName(firstName), normalizeName(secondName)].sort().concat(mode))
 
   return (
     Array.from(key).reduce(
