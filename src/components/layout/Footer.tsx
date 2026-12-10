@@ -22,12 +22,12 @@ export function Footer() {
             <p className="mt-3 max-w-xs text-sm leading-6 text-white/80 sm:text-base">
               A playful Love Calculator by Name. Discover your instant match percentage just for fun.
             </p>
-            <Link
+            {/* <Link
               className="mt-2 inline-flex min-h-11 items-center font-medium text-surface-check underline decoration-white/50 underline-offset-4 transition hover:text-white hover:decoration-white"
               href="/about"
             >
               About us
-            </Link>
+            </Link> */}
           </div>
 
           <div className="min-w-0">

@@ -5,9 +5,29 @@ export const PRIMARY_BUTTON_BASE_CLASS =
   'min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-white transition hover:bg-brand-hover'
 export const PRIMARY_BUTTON_CLASS = `inline-flex ${PRIMARY_BUTTON_BASE_CLASS}`
 
+// export const NAV_LINKS = [
+//   { label: 'Home', href: '/' },
+//   { label: 'Calculator', href: '/calculator' },
+//   { label: 'How It Works', href: '/how-it-works' },
+//   { label: 'About Us', href: '/about' },
+//   { label: 'Blog', href: '/blog' },
+// ] as const
 export const NAV_LINKS = [
   { label: 'Home', href: '/' },
-  { label: 'Love Calculator', href: '/calculator' },
+  {
+    label: 'Calculator',
+    href: '/calculator',
+    children: [
+      {
+        label: 'Zodiac Compatibility Calculator',
+        href: '/zodiac-compatibility-calculator',
+      },
+      {
+        label: 'FLAMES Calculator',
+        href: '/flames-calculator',
+      },
+    ],
+  },
   { label: 'How It Works', href: '/how-it-works' },
   { label: 'About Us', href: '/about' },
   { label: 'Blog', href: '/blog' },
@@ -116,34 +136,37 @@ export const FORMULA_GUIDE_ITEMS = [
 ] as const
 
 export const RELATED_CALCULATORS: ReadonlyArray<{
-  mode: CalculatorMode
+  mode?: CalculatorMode
   title: string
   description: string
   href: string
+  icon: 'users' | 'heart' | 'zodiac' | 'flame'
 }> = [
   {
-    mode: 'Crush',
-    title: 'Crush',
-    description: 'Check the spark with someone who just caught your eye.',
-    href: '/calculator?mode=crush',
-  },
-  {
-    mode: 'Dating',
-    title: 'Dating',
-    description: 'See how your current dating chemistry adds up.',
-    href: '/calculator?mode=dating',
-  },
-  {
-    mode: 'Marriage',
-    title: 'Marriage',
-    description: 'Test your forever-after name compatibility score.',
-    href: '/calculator?mode=marriage',
+    mode: 'Love',
+    title: 'Love',
+    description: 'Discover a playful love percentage and see what your names reveal about your connection.',
+    href: '/calculator?mode=love',
+    icon: 'heart',
   },
   {
     mode: 'Friendship',
-    title: 'Friends',
-    description: 'See what your bestie pairing scores together.',
+    title: 'Friendship',
+    description: 'Check your friendship compatibility and discover the fun connection between two friends.',
     href: '/calculator?mode=friendship',
+    icon: 'users',
+  },
+  {
+    title: 'Zodiac Compatibility',
+    description: 'Explore zodiac signs and discover how well two personalities align astrologically.',
+    href: '/zodiac-compatibility-calculator',
+    icon: 'zodiac',
+  },
+  {
+    title: 'FLAMES',
+    description: 'Try the classic FLAMES name game and discover your fun relationship result.',
+    href: '/flames-calculator',
+    icon: 'flame',
   },
 ]
 

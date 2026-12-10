@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
+import { ChevronDown } from 'lucide-react'
 import { HeartIcon } from '@/components/icons/HeartIcon'
 import {
   CONTAINER_CLASS,
@@ -13,6 +14,7 @@ import {
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [calculatorOpen, setCalculatorOpen] = useState(false)
   const pathname = usePathname()
 
   return (
@@ -31,19 +33,66 @@ export function Header() {
           </span>
         </Link>
 
+        {/* Desktop Navigation */}
         <nav aria-label="Main navigation" className="hidden items-center gap-7 lg:flex">
-          {NAV_LINKS.map(({ label, href }) => {
-            const isActive = pathname === href
+          {NAV_LINKS.map((item) => {
+            const hasChildren = 'children' in item
+            const isActive =
+              pathname === item.href ||
+              (hasChildren &&
+                item.children.some((child) => pathname === child.href))
+
+            if (hasChildren) {
+              return (
+                <div key={item.href} className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setCalculatorOpen((prev) => !prev)}
+                    aria-expanded={calculatorOpen}
+                    className={`inline-flex min-h-11 items-center gap-1 text-sm font-semibold transition hover:text-brand ${
+                      isActive ? 'text-brand' : 'text-ink'
+                    }`}
+                  >
+                    {item.label}
+                    <ChevronDown
+                      className={`size-4 transition-transform duration-200 ${
+                        calculatorOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+
+                  {calculatorOpen && (
+                    <div className="absolute left-0 top-full z-30 mt-1 w-64 rounded-xl border border-border-header bg-surface-page p-2 shadow-lg">
+                      {item.children.map((child) => (
+                        <Link
+                          key={child.href}
+                          href={child.href}
+                          className={`flex min-h-11 items-center rounded-lg px-3 text-sm font-medium transition hover:bg-surface-soft hover:text-brand ${
+                            pathname === child.href
+                              ? 'bg-surface-soft text-brand'
+                              : 'text-ink'
+                          }`}
+                          onClick={() => setCalculatorOpen(false)}
+                        >
+                          {child.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )
+            }
+
             return (
               <Link
-                key={href}
-                href={href}
-                aria-current={isActive ? 'page' : undefined}
+                key={item.href}
+                href={item.href}
+                aria-current={pathname === item.href ? 'page' : undefined}
                 className={`inline-flex min-h-11 items-center text-sm font-semibold transition hover:text-brand ${
-                  isActive ? 'text-brand' : 'text-ink'
+                  pathname === item.href ? 'text-brand' : 'text-ink'
                 }`}
               >
-                {label}
+                {item.label}
               </Link>
             )
           })}
@@ -52,7 +101,7 @@ export function Header() {
         <div className="flex shrink-0 items-center gap-3">
           <Link
             href="/calculator"
-            className={`hidden sm:inline-flex whitespace-nowrap ${PRIMARY_BUTTON_BASE_CLASS}`}
+            className={`hidden whitespace-nowrap sm:inline-flex ${PRIMARY_BUTTON_BASE_CLASS}`}
           >
             <HeartIcon className="size-4 shrink-0" /> Test Your Love
           </Link>
@@ -70,28 +119,81 @@ export function Header() {
         </div>
       </div>
 
+      {/* Mobile Navigation */}
       {menuOpen && (
         <nav
           id="mobile-nav"
           aria-label="Mobile navigation"
           className={`${CONTAINER_CLASS} grid gap-1 border-t border-border-header py-3 lg:hidden`}
         >
-          {NAV_LINKS.map(({ label, href }) => {
-            const isActive = pathname === href
+          {NAV_LINKS.map((item) => {
+            const hasChildren = 'children' in item
+            const isActive =
+              pathname === item.href ||
+              (hasChildren &&
+                item.children.some((child) => pathname === child.href))
+
+            if (hasChildren) {
+              return (
+                <div key={item.href}>
+                  <button
+                    type="button"
+                    onClick={() => setCalculatorOpen((prev) => !prev)}
+                    aria-expanded={calculatorOpen}
+                    className={`flex min-h-11 w-full items-center justify-between rounded-lg px-2 text-sm font-medium transition hover:bg-surface-soft ${
+                      isActive ? 'font-semibold text-brand' : 'text-ink'
+                    }`}
+                  >
+                    {item.label}
+                    <ChevronDown
+                      className={`size-4 transition-transform duration-200 ${
+                        calculatorOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+
+                  {calculatorOpen && (
+                    <div className="ml-3 grid gap-1 border-l-2 border-border-header py-1 pl-3">
+                      {item.children.map((child) => (
+                        <Link
+                          key={child.href}
+                          href={child.href}
+                          className={`flex min-h-10 items-center rounded-lg px-3 text-sm transition hover:bg-surface-soft hover:text-brand ${
+                            pathname === child.href
+                              ? 'font-semibold text-brand'
+                              : 'text-ink'
+                          }`}
+                          onClick={() => {
+                            setMenuOpen(false)
+                            setCalculatorOpen(false)
+                          }}
+                        >
+                          {child.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )
+            }
+
             return (
               <Link
-                key={href}
-                href={href}
-                aria-current={isActive ? 'page' : undefined}
+                key={item.href}
+                href={item.href}
+                aria-current={pathname === item.href ? 'page' : undefined}
                 className={`flex min-h-11 items-center rounded-lg px-2 text-sm font-medium transition hover:bg-surface-soft ${
-                  isActive ? 'font-semibold text-brand' : 'text-ink'
+                  pathname === item.href
+                    ? 'font-semibold text-brand'
+                    : 'text-ink'
                 }`}
                 onClick={() => setMenuOpen(false)}
               >
-                {label}
+                {item.label}
               </Link>
             )
           })}
+
           <Link
             href="/calculator"
             className={`${PRIMARY_BUTTON_CLASS} mt-2 w-full sm:hidden`}
