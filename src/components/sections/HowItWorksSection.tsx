@@ -7,9 +7,9 @@ export function HowItWorksSection() {
   return (
     <Section
       id="how"
-      tag="A little love science"
-      title="How It Works"
-      subtitle="See your compatibility score in three quick steps."
+      tag="How Does This Love Calculator Work?"
+      title="How Does Our Love Calculator Work?"
+      subtitle="Get Your Love Percentage In Three Simple Steps. No Waiting, no sign-up required."
     >
       <div className="flex flex-col items-stretch gap-4 md:flex-row md:items-center md:gap-3 lg:gap-5">
         {HOW_IT_WORKS_STEPS.map(({ step, title, text, icon }, index) => (

@@ -74,9 +74,9 @@ export function RelatedCalculatorsSection({
     <div className="bg-surface-soft">
       <Section
         id="related"
-        tag="More to explore"
-        title="Explore Our Calculators"
-        subtitle="Discover different ways to explore love, friendship, zodiac compatibility, and relationships."
+        tag="EXPLORE MORE ABOUT LOVE CALCULATOR"
+        title="Different Modes Of Love Calculator You Must Try"
+        subtitle="Choose a relationship mode and check the love percentage for any two names."
       >
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {RELATED_CALCULATORS.map(

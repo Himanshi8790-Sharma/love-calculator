@@ -41,9 +41,9 @@ export function TestimonialsSection() {
   return (
     <Section
       id="testimonials"
-      tag="Testimonials"
-      title="Loved by the Curious"
-      subtitle="See what couples, friends, and romantics say about LoveMeter."
+      tag="TESTIMONIALS"
+      title="What People Say About Our Love Calculator?"
+      subtitle="See how couples, friends and crushes enjoy checking their love percentage with us."
     >
       <div
         className="min-w-0"

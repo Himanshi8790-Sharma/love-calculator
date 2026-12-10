@@ -6,9 +6,9 @@ export function AboutSection() {
   return (
     <Section
       id="about"
-      tag="About LoveMeter"
-      title="About Love Calculator"
-      subtitle="A little fun, no strings attached—built for curiosity, quick laughs, and total privacy."
+      tag="ABOUT OUR LOVE CALCULATOR"
+      title="About Our Free Love Calculator"
+      subtitle="Made for fun, curiosity, and a few good laughs, check your love percentage without sharing anything personal."
     >
       <div className="grid gap-5 md:grid-cols-3">
         {ABOUT_FEATURES.map(({ title, text }) => (

@@ -48,33 +48,18 @@ export function Footer() {
 
           <div className="min-w-0">
             <h3 className="mb-2 text-base font-bold text-white">Information</h3>
-            <div className="divide-y divide-white/10">
-              {FOOTER_INFO_ITEMS.map((item) => (
-                <details key={item.label} className="group">
-                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 py-3 text-sm font-medium text-white/95 transition hover:text-white sm:text-base">
-                    <span>{item.label}</span>
-                    <span
-                      aria-hidden="true"
-                      className="text-surface-check transition-transform group-open:rotate-45"
-                    >
-                      +
-                    </span>
-                  </summary>
-                  <p className="break-words pb-3 text-sm leading-6 text-white/80">
-                    {'email' in item ? (
-                      <a
-                        className="inline-flex min-h-11 items-center text-surface-check underline underline-offset-4 transition hover:text-white [overflow-wrap:anywhere]"
-                        href={`mailto:${item.email}`}
-                      >
-                        {item.email}
-                      </a>
-                    ) : (
-                      item.text
-                    )}
-                  </p>
-                </details>
+            <ul className="space-y-0.5">
+              {FOOTER_INFO_ITEMS.map(({ label, href }) => (
+                <li key={href}>
+                  <Link
+                    className="flex min-h-11 items-center text-sm text-white/80 transition hover:text-white sm:text-base"
+                    href={href}
+                  >
+                    {label}
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
 

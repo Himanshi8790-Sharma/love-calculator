@@ -6,9 +6,9 @@ export function AlgorithmJournalSection() {
   return (
     <Section
       id="blog"
-      tag="Learn more"
-      title="How Is the Score Calculated?"
-      subtitle="A closer look at the name formula behind your love percentage."
+      tag="LEARN MORE"
+      title="How Does Love Calculator Calculate a Score?"
+      subtitle="Take a closer look at the name formula that turns two names into your love percentages."
     >
       <div className="mx-auto max-w-4xl rounded-[28px] border border-border-soft bg-surface-soft/70 p-4 sm:p-6">
         <div className="space-y-4">

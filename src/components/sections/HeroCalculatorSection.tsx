@@ -27,14 +27,13 @@ export function HeroCalculatorSection(props: HeroCalculatorSectionProps) {
       <div className={`${CONTAINER_CLASS} py-10 `}>
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-border-badge bg-white/75 px-3.5 py-1.5 text-xs font-bold tracking-wide text-brand sm:px-4 sm:py-2 sm:text-sm">
-            <HeartIcon className="size-4 shrink-0" /> THE NAME LOVE TEST
+            <HeartIcon className="size-4 shrink-0" /> LOVE CALCULATOR
           </span>
           <h1 className="mt-4 break-words text-[2.25rem] font-bold leading-[1.08] tracking-[-0.03em] text-ink sm:text-5xl lg:text-6xl">
             Love Calculator <em className="font-semibold italic text-brand-accent">by Name</em>
           </h1>
           <p className="mx-auto mt-3.5 max-w-xl text-base leading-7 text-ink-muted sm:text-lg">
-            Two names. One little spark. Discover your love percentage with a playful
-            compatibility test made for the curious and the romantics.
+            Enter two names and find out your love percentage in seconds. Our free Love Calculator is a fun true love calculator for people who are curious and romantic. Useful as a love name test, a love generator for crushes and a fun soulmate check. 
           </p>
           {/* <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 text-sm font-semibold text-ink-subtle">
             {HERO_HIGHLIGHTS.map((highlight) => (

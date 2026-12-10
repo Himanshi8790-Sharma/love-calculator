@@ -4,7 +4,7 @@ import { FAQ_ITEMS } from '@/data/content'
 export function FaqSection() {
   return (
     <div className="bg-surface-soft">
-      <Section id="faq" tag="Good to know" title="Frequently Asked Questions">
+      <Section id="faq" tag="GOOD TO KNOW LOVE CALCULATOR" title="Frequently Asked Questions">
         <div className="mx-auto max-w-3xl space-y-3">
           {FAQ_ITEMS.map(({ question, answer }) => (
             <details

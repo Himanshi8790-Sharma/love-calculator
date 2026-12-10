@@ -7,9 +7,9 @@ export function WhyUseSection() {
     <div className="bg-surface-soft">
       <Section
         id="features"
-        tag="Why choose us"
-        title="Why Use Our Love Calculator?"
-        subtitle="Discover what makes LoveMeter quick, private, and fun to try anytime."
+        tag="Why Choose Us?"
+        title="Why Choose Our Love Calculator?"
+        subtitle="Discover why our love calculator is a quick, private, and fun way to check your love percentage anytime."
       >
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {WHY_USE_FEATURES.map(({ title, text, icon }) => (

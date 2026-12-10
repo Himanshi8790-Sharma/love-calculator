@@ -34,10 +34,10 @@ export const NAV_LINKS = [
 ] as const
 
 export const LOVE_SCORE_BANDS = [
-  { range: '0–39%', label: 'A little mystery' },
-  { range: '40–69%', label: 'A growing spark' },
-  { range: '70–89%', label: 'Quite the connection' },
-  { range: '90–100%', label: 'Made of magic' },
+  { range: '0-39%', label: 'A little mystery' },
+  { range: '40-69%', label: 'A growing spark' },
+  { range: '70-89%', label: 'Quite the connection' },
+  { range: '90-100%', label: 'Made of magic' },
 ] as const
 
 export const MODE_BAND_MESSAGES: Record<CalculatorMode, readonly [string, string, string, string]> = {
@@ -65,53 +65,53 @@ export const HERO_HIGHLIGHTS = [
 export const HOW_IT_WORKS_STEPS = [
   {
     step: 'Step 1',
-    title: 'Enter Your Names',
-    text: "Enter your name and your partner's or crush's name.",
+    title: 'Enter Your Name',
+    text: 'Add your name and the name of your partner, crush or soulmate in the love name fields.',
     icon: 'users',
   },
   {
     step: 'Step 2',
-    title: 'Calculate Love Percentage',
-    text: "Click the calculate button to process both names using the calculator's formula.",
+    title: 'Calculate Your Love Percentage',
+    text: 'Hit the calculate button and our love generator matches both names in a flash.',
     icon: 'sparkles',
   },
   {
     step: 'Step 3',
-    title: 'Discover Your Result',
-    text: 'Get an instant love percentage and a playful compatibility message.',
+    title: 'Check Your Love Score',
+    text: 'Get your love percentage instantly, along with a fun message about your match.',
     icon: 'heart',
   },
 ] as const
 
 export const WHY_USE_FEATURES = [
   {
-    title: 'Instant & Free Results',
-    text: 'Calculate your love percentage in less than a second with zero sign-ups, fees, or waiting.',
+    title: 'Free & Instant Result',
+    text: 'Get your love percentage in under a second. There is no need to sign up, and it is free to use without wasting time.',
     icon: 'bolt',
   },
   {
-    title: 'Private by Design',
-    text: 'All name calculations happen directly inside your browser session—nothing is stored or shared.',
+    title: 'Private By Design',
+    text: 'Every name check runs inside your browser session. We can not share your name or information to anyone.',
     icon: 'lock',
   },
   {
-    title: 'Clean & Intuitive UI',
-    text: 'Designed for effortless playfulness on mobile, tablet, and desktop without distracting clutter.',
+    title: 'Simple & Clean Design',
+    text: 'A simple and clean layout that works smoothly on mobile, tablet and desktop, with no clutter to get in the way.',
     icon: 'layout',
   },
   {
-    title: 'Consistent Every Time',
-    text: 'The same pair of names always gives the exact same percentage, even if you swap their order.',
+    title: 'Same Result Every Time',
+    text: 'The same two names always give you the same love percentage, even if you swap their order.',
     icon: 'clock',
   },
   {
     title: 'Multiple Match Modes',
-    text: 'Explore Love, Crush, Dating, Marriage, and Friends calculators tailored to every kind of bond.',
+    text: 'Try our love calculator in different match modes like love, crush, dating & more.',
     icon: 'layers',
   },
   {
-    title: 'Built Just for Fun',
-    text: 'Lighthearted compatibility messages you can share with a crush, partner, or best friend.',
+    title: 'Made Just For Fun',
+    text: 'Enjoy playful compatibility messages you can share with your crush, partner or best friend.',
     icon: 'shield',
   },
 ] as const
@@ -119,18 +119,18 @@ export const WHY_USE_FEATURES = [
 export const FORMULA_GUIDE_ITEMS = [
   {
     icon: 'clock',
-    title: 'How does the name compatibility score get calculated?',
+    title: 'How is the love calculator by name score worked out?',
     paragraphs: [
-      'We standardize capitalization, normalize accented characters, and clean up extra spacing, then sort both names alphabetically before running a repeatable text hash. That turns any two names into a consistent score from 0% to 100%.',
-      'Because both names are sorted before hashing, swapping the order—like typing Alex & Jamie or Jamie & Alex—always produces the exact same percentage.',
+      "Initially the love calculator cleans up both names. It caps the word's case, removes accents from characters and strips out additional spaces. It then compares the two names in alphabet order and applies a text formula which is repeatable. This will make any of their 2 names into a continuous love score ranging from 0% to 100%.",
+      'Because the names are sorted first, the order you type them in doesn’t matter. Alex & Jamie and Jamie & Alex always give exactly the same love percentage.',
     ],
   },
   {
     icon: 'book',
-    title: 'How do Crush, Dating, Marriage, and Friends modes differ?',
+    title: 'What is the difference between Crush, Dating, Marriage and Friends modes?',
     paragraphs: [
-      'Selecting a different calculator mode includes that mode in the calculation key alongside your names, giving each relationship context its own unique percentage and tailored playful message.',
-      'Whether you are testing a new crush or checking bestie energy with a close friend, scores are generated purely for entertainment and never measure real-life feelings or relationship outcomes.',
+      "When you pick a different mode, the calculator adds it to the calculation along with the two names. Here each type of relationship has a relationship's love percent and a playful message.",
+      'Use it to find a new crush or to test the bond with your best friend. All scores are achieved for recreational purposes. It cannot accurately gauge true emotions or accurately forecast the future of a relationship.',
     ],
   },
 ] as const
@@ -172,58 +172,58 @@ export const RELATED_CALCULATORS: ReadonlyArray<{
 
 export const ABOUT_FEATURES = [
   {
-    title: 'Instant & free',
-    text: 'Get a result in seconds, without creating an account.',
+    title: 'Free & Instant',
+    text: "Get your love percentage in seconds. There's no sign-up or account to create.",
   },
   {
-    title: 'Private by design',
-    text: 'Names are processed on your device and aren’t saved by the calculator.',
+    title: 'Private By Design',
+    text: 'Your names are processed on your device and are never saved by the love calculator.',
   },
   {
-    title: 'Made for everyone',
-    text: 'Try any pair of names, in any order, across every relationship mode.',
+    title: 'Made For Everyone',
+    text: 'Try any two names in any order, in every mode, from crush and dating to marriage and friends.',
   },
 ] as const
 
 export const FAQ_ITEMS = [
   {
-    question: 'Is the Love Calculator accurate?',
+    question: 'Is the love calculator by name accurate?',
     answer:
-      'No. It’s a name-based game, not a scientific test of your relationship.',
+      'No. Our love calculator is simply FUN! (for entertainment) Creates a playfully named love percentage from two names via a name formula. It cannot make accurate assessments of emotions or foretell the outcome of a relationship.',
   },
   {
-    question: 'Will I get the same score every time?',
+    question: 'Will I get the same love percentage every time?',
     answer:
-      'Yes, the same pair and calculator mode give the same score, even when you swap the names.',
+      'Yes. So, it’ll always be the same two names that produce the same value, regardless of the order you use. Alex & Jamie and Jamie & Alex have the same score.',
   },
   {
-    question: 'Are my names saved?',
+    question: 'Does the love calculator save my names?',
     answer:
-      'No. Names are held temporarily on the page and cleared when you reload.',
+      'No. The calculator does not save or share your names, but rather works with them in your browser session.',
   },
   {
-    question: 'Can I try Crush, Dating, Marriage, or Friends modes?',
+    question: 'Can I use the Crush, Dating, Marriage and Friends love calculators?',
     answer:
-      'Yes! Pick any option from Related Love Calculators or switch modes directly on the calculator page.',
+      'Yes. Any mode can be tested, and any two names tested. All modes are accompanied with a love percentage and funny message suitable for that kind of relationship.',
   },
 ] as const
 
 export const TESTIMONIALS = [
   {
     quote:
-      'Tried this with my partner on date night and we got 94%—so clean, fast, and genuinely fun to play around with.',
+      "We tried this love calculator on date night and got 94%. It's quick, clean and so much fun to play together.",
     name: 'Ananya & Kabir',
     tag: '94% • Made of magic',
   },
   {
     quote:
-      'Love how we got the exact same score even when we flipped our names around. My friends and I tested the whole group chat!',
+      'I love that we got the same love percentage even after swapping our names. My friends and I tested the whole group chat!',
     name: 'Maya R.',
     tag: 'Friends Mode • Bestie energy',
   },
   {
     quote:
-      'Simple, fast, and no annoying sign-ups or popups. Easily the prettiest love calculator I have used online.',
+      "No sign-ups, no pop-ups, just a simple and fast love calculator by name. Easily the prettiest one I've used.",
     name: 'Liam T.',
     tag: 'Crush Mode • Verified fan',
   },
@@ -242,21 +242,9 @@ export const TESTIMONIALS = [
 ] as const
 
 export const FOOTER_INFO_ITEMS = [
-  {
-    label: 'Contact',
-    text: 'Email hello@lovecalculatorname.com.co with questions or feedback.',
-    email: 'hello@lovecalculatorname.com.co',
-  },
-  {
-    label: 'Privacy Policy',
-    text: 'The calculator processes names locally and does not store or submit them.',
-  },
-  {
-    label: 'Terms',
-    text: 'Use this free tool for personal entertainment. Results are not guarantees or advice.',
-  },
-  {
-    label: 'Disclaimer',
-    text: 'Scores do not predict relationship outcomes or measure compatibility.',
-  },
+  { label: 'FAQ', href: '/faq' },
+  { label: 'Contact', href: '/contact' },
+  { label: 'Privacy Policy', href: '/privacy-policy' },
+  { label: 'Terms', href: '/terms' },
+  { label: 'Disclaimer', href: '/disclaimer' },
 ] as const

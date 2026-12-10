@@ -6,8 +6,8 @@ export function ScoreMeaningsSection() {
     <div className="bg-surface-soft">
       <Section
         id="meaning"
-        tag="Decode your score"
-        title="What Does Your Love Percentage Mean?"
+        tag="DECODE YOUR SCORE"
+        title="What Does Your Love Percentage Score Mean?"
       >
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {LOVE_SCORE_BANDS.map(({ range, label }) => (
@@ -21,7 +21,7 @@ export function ScoreMeaningsSection() {
           ))}
         </div>
         <p className="mt-6 text-center text-sm text-ink-muted sm:text-base">
-          These labels are for entertainment, not relationship advice.
+          Your Love Calculator Result is Just For Fun, not relationship advice
         </p>
       </Section>
     </div>
