@@ -20,7 +20,7 @@ export const NAV_LINKS = [
     children: [
       {
         label: 'Zodiac Compatibility Calculator',
-        href: '/zodiac-compatibility-calculator',
+        href: '/zodiac-compatibility',
       },
       {
         label: 'FLAMES Calculator',
@@ -159,7 +159,7 @@ export const RELATED_CALCULATORS: ReadonlyArray<{
   {
     title: 'Zodiac Compatibility',
     description: 'Explore zodiac signs and discover how well two personalities align astrologically.',
-    href: '/zodiac-compatibility-calculator',
+    href: '/zodiac-compatibility',
     icon: 'zodiac',
   },
   {
@@ -205,6 +205,52 @@ export const FAQ_ITEMS = [
     question: 'Can I use the Crush, Dating, Marriage and Friends love calculators?',
     answer:
       'Yes. Any mode can be tested, and any two names tested. All modes are accompanied with a love percentage and funny message suitable for that kind of relationship.',
+  },
+] as const
+
+export const ZODIAC_FAQ_ITEMS = [
+  {
+    question: 'How does the Zodiac Compatibility Calculator work?',
+    answer:
+      'Pick your sun sign and your partner’s sign to compare elemental harmony (Fire, Earth, Air, Water), shared strengths, communication vibes, and a playful compatibility score.',
+  },
+  {
+    question: 'Which zodiac elements match best together?',
+    answer:
+      'Traditionally, Fire signs connect naturally with Air signs, while Earth signs pair smoothly with Water signs. Same-element matches also share intuitive comfort and understanding.',
+  },
+  {
+    question: 'Can two people with the same zodiac sign be compatible?',
+    answer:
+      'Yes! Same-sign couples share similar instincts, emotional rhythms, and values, which makes mutual understanding effortless even when both partners bring strong energy.',
+  },
+  {
+    question: 'Are zodiac compatibility scores meant as serious relationship advice?',
+    answer:
+      'No. All scores, breakdowns, and date tips are generated for fun entertainment and lighthearted conversation rather than real astrological counseling or predictions.',
+  },
+] as const
+
+export const FLAMES_FAQ_ITEMS = [
+  {
+    question: 'What does FLAMES stand for?',
+    answer:
+      'Each letter in FLAMES stands for a classic relationship category: Friends, Lovers (Love), Affection, Marriage, Enemies, and Siblings.',
+  },
+  {
+    question: 'How does the FLAMES letter-elimination rule work?',
+    answer:
+      'Both names are cleaned to letters A–Z, matching letters found in both names cancel out one for one, and the count of leftover letters cycles around F-L-A-M-E-S until only one letter remains.',
+  },
+  {
+    question: 'Does swapping the two names change my FLAMES outcome?',
+    answer:
+      'No! Because paired matching letters cancel symmetrically and the leftover count stays identical, entering Alex + Jamie or Jamie + Alex always gives the exact same FLAMES letter.',
+  },
+  {
+    question: 'Is the FLAMES Calculator just for entertainment?',
+    answer:
+      'Yes. Like the classic school-notebook game, FLAMES results are playful icebreakers meant for fun, nostalgia, and laughs with friends or your crush.',
   },
 ] as const
 
