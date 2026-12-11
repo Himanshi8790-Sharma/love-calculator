@@ -15,10 +15,10 @@ const CALCULATOR_TABS: ReadonlyArray<{
   label: string
   icon: typeof Heart
 }> = [
-  { id: 'love', label: 'Love Calculator', icon: Heart },
-  { id: 'zodiac', label: 'Zodiac Compatibility', icon: MoonStar },
-  { id: 'flames', label: 'FLAMES Calculator', icon: Flame },
-]
+    { id: 'love', label: 'Love Calculator', icon: Heart },
+    { id: 'zodiac', label: 'Zodiac Compatibility', icon: MoonStar },
+    { id: 'flames', label: 'FLAMES Calculator', icon: Flame },
+  ]
 
 type CalculatorCardProps = {
   mode: CalculatorMode
@@ -79,11 +79,10 @@ export function CalculatorCard({
               aria-selected={isActive}
               aria-controls={`panel-${id}`}
               onClick={() => setActiveTab(id)}
-              className={`inline-flex min-h-10 items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all duration-200 sm:px-4 sm:text-sm ${
-                isActive
-                  ? 'border border-border-badge bg-surface-tint text-brand shadow-sm'
-                  : 'border border-transparent text-ink-muted hover:bg-surface-soft/70 hover:text-ink'
-              }`}
+              className={`inline-flex min-h-10 items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all duration-200 sm:px-4 sm:text-sm ${isActive
+                ? 'border border-border-badge bg-surface-tint text-brand shadow-sm'
+                : 'border border-transparent text-ink-muted hover:bg-surface-soft/70 hover:text-ink'
+                }`}
             >
               <Icon
                 className={`size-4 shrink-0 ${isActive ? 'text-brand' : 'text-ink-subtle'}`}
