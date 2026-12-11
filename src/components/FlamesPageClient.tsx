@@ -1,63 +1,63 @@
-"use client";
+'use client'
 
-import { useRouter, useSearchParams } from "next/navigation";
-import { type FormEvent, useEffect, useState } from "react";
-import { FlamesBenefitsSection } from "@/components/flames/FlamesBenefitsSection";
-import { FlamesExampleSection } from "@/components/flames/FlamesExampleSection";
-import { FlamesHeroCalculatorSection } from "@/components/flames/FlamesHeroCalculatorSection";
-import { FlamesHowItWorksSection } from "@/components/flames/FlamesHowItWorksSection";
-import { FlamesLettersMeaningSection } from "@/components/flames/FlamesLettersMeaningSection";
-import { FlamesResultSection } from "@/components/flames/FlamesResultSection";
-import { CtaBannerSection } from "@/components/sections/CtaBannerSection";
-import { FaqSection } from "@/components/sections/FaqSection";
-import { RelatedCalculatorsSection } from "@/components/sections/RelatedCalculatorsSection";
-import { FLAMES_FAQ_ITEMS } from "@/data/content";
-import { calculateFlamesResult } from "@/lib/flames";
+import { useRouter, useSearchParams } from 'next/navigation'
+import { type FormEvent, useEffect, useState } from 'react'
+import { FlamesBenefitsSection } from '@/components/flames/FlamesBenefitsSection'
+import { FlamesExampleSection } from '@/components/flames/FlamesExampleSection'
+import { FlamesHeroCalculatorSection } from '@/components/flames/FlamesHeroCalculatorSection'
+import { FlamesHowItWorksSection } from '@/components/flames/FlamesHowItWorksSection'
+import { FlamesLettersMeaningSection } from '@/components/flames/FlamesLettersMeaningSection'
+import { FlamesResultSection } from '@/components/flames/FlamesResultSection'
+import { CtaBannerSection } from '@/components/sections/CtaBannerSection'
+import { FaqSection } from '@/components/sections/FaqSection'
+import { RelatedCalculatorsSection } from '@/components/sections/RelatedCalculatorsSection'
+import { FLAMES_FAQ_ITEMS } from '@/data/content'
+import { calculateFlamesResult } from '@/lib/flames'
 
 export function FlamesPageFallback() {
-  return <FlamesPageView initialFirst="" initialSecond="" />;
+  return <FlamesPageView initialFirst="" initialSecond="" />
 }
 
 function FlamesPageView({
   initialFirst,
   initialSecond,
 }: {
-  initialFirst: string;
-  initialSecond: string;
+  initialFirst: string
+  initialSecond: string
 }) {
-  const router = useRouter();
-  const [firstName, setFirstName] = useState(initialFirst);
-  const [secondName, setSecondName] = useState(initialSecond);
+  const router = useRouter()
+  const [firstName, setFirstName] = useState(initialFirst)
+  const [secondName, setSecondName] = useState(initialSecond)
   const [activePair, setActivePair] = useState<{
-    first: string;
-    second: string;
+    first: string
+    second: string
   } | null>(
     initialFirst.trim() && initialSecond.trim()
       ? { first: initialFirst, second: initialSecond }
       : null,
-  );
+  )
 
   useEffect(() => {
-    setFirstName(initialFirst);
-    setSecondName(initialSecond);
+    setFirstName(initialFirst)
+    setSecondName(initialSecond)
     if (initialFirst.trim() && initialSecond.trim()) {
-      setActivePair({ first: initialFirst, second: initialSecond });
+      setActivePair({ first: initialFirst, second: initialSecond })
     }
-  }, [initialFirst, initialSecond]);
+  }, [initialFirst, initialSecond])
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!firstName.trim() || !secondName.trim()) return;
-    setActivePair({ first: firstName, second: secondName });
+    event.preventDefault()
+    if (!firstName.trim() || !secondName.trim()) return
+    setActivePair({ first: firstName, second: secondName })
     router.replace(
       `/flames-calculator?${new URLSearchParams({ first: firstName, second: secondName }).toString()}`,
       { scroll: false },
-    );
+    )
   }
 
   const result = activePair
     ? calculateFlamesResult(activePair.first, activePair.second)
-    : null;
+    : null
 
   return (
     <>
@@ -69,33 +69,31 @@ function FlamesPageView({
         onSubmit={handleSubmit}
         result={result}
       />
-      {/* <FlamesResultSection result={result} /> */}
-      {/* <FlamesHowItWorksSection /> */}
-      {/* <FlamesLettersMeaningSection
+      <FlamesResultSection result={result} />
+      <FlamesHowItWorksSection />
+      <FlamesLettersMeaningSection
         activeLetter={result?.outcome.letter}
-        pairHeading={
-          result ? `${result.firstName} & ${result.secondName}` : undefined
-        }
-      /> */}
-      {/* <FlamesExampleSection
-        firstName={result ? result.firstName : "Alex"}
-        secondName={result ? result.secondName : "Jamie"}
+        pairHeading={result ? `${result.firstName} & ${result.secondName}` : undefined}
+      />
+      <FlamesExampleSection
+        firstName={result ? result.firstName : 'Alex'}
+        secondName={result ? result.secondName : 'Jamie'}
         isLive={Boolean(result)}
-      /> */}
-      {/* <FlamesBenefitsSection /> */}
-      {/* <RelatedCalculatorsSection
+      />
+      <FlamesBenefitsSection />
+      <RelatedCalculatorsSection
         excludeTitle="FLAMES"
         background="soft"
         tag="Explore More Tools"
         title="Related Love Calculators"
         subtitle="Try our Love, Friendship, and Zodiac Compatibility calculators next."
-      /> */}
-      {/* <FaqSection
+      />
+      <FaqSection
         items={FLAMES_FAQ_ITEMS}
         tag="FLAMES Questions"
         title="Frequently Asked Questions"
         background="page"
-      /> */}
+      />
       <CtaBannerSection
         title="Ready to Play the FLAMES Game?"
         description="Enter two names and discover your playful FLAMES result in seconds."
@@ -103,15 +101,13 @@ function FlamesPageView({
         ctaHref="/flames-calculator#flames-calculator"
       />
     </>
-  );
+  )
 }
 
 export function FlamesPageClient() {
-  const searchParams = useSearchParams();
-  const initialFirst = searchParams.get("first") ?? "";
-  const initialSecond = searchParams.get("second") ?? "";
+  const searchParams = useSearchParams()
+  const initialFirst = searchParams.get('first') ?? ''
+  const initialSecond = searchParams.get('second') ?? ''
 
-  return (
-    <FlamesPageView initialFirst={initialFirst} initialSecond={initialSecond} />
-  );
+  return <FlamesPageView initialFirst={initialFirst} initialSecond={initialSecond} />
 }
