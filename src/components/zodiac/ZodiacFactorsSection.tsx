@@ -7,25 +7,25 @@ const COMPATIBILITY_FACTORS = [
   {
     title: 'Elemental Synergy',
     description:
-      'Fire pairs dynamically with Air, Earth grounds Water, and same-element signs share intuitive comfort.',
+      'Fire harmonizes well with Air, Earth resonates harmoniously with Water, and two signs of the same element are complementary, comfortable, easy.',
     Icon: Flame,
   },
   {
     title: 'Sun Sign Traits',
     description:
-      'Your sun sign reflects core confidence, communication style, and how you naturally show affection.',
+      'It is the essence of your confidence, your speaking style and the way you express love in a love match.',
     Icon: Sparkles,
   },
   {
     title: 'Ruling Planets & Energy',
     description:
-      'Venus, Mars, Mercury, and the Moon influence romantic pacing, humor, and emotional openness.',
+      'Venus, Mars, Mercury and the Moon influence romantic pacing, humor and emotional openness.',
     Icon: Compass,
   },
   {
     title: 'Trust & Shared Effort',
     description:
-      'Even contrasting signs thrive together through curiosity, patience, and honest conversation.',
+      'Sometimes there is value in contrasting signs, even when they are not exactly in opposition. When it comes to a soulmate match, a real love calculator is about effort as well, rather than an emphasis on stars.',
     Icon: HeartHandshake,
   },
 ] as const
@@ -36,9 +36,9 @@ export function ZodiacFactorsSection() {
     <div className="bg-surface-soft">
       <Section
         id="zodiac-factors"
-        tag="What Matters Most"
-        title="What Affects Zodiac Compatibility?"
-        subtitle="Beyond sun signs alone, four astrological patterns shape how effortlessly two signs click."
+        tag="WHAT AFFECTS LOVE CALCULATOR RESULTS"
+        title="What Affects Zodiac Compatibility in a Love Calculator?"
+        subtitle="Four patterns are observable when looking at the ease with which two signs connect. Out of all of them, our Love Calculator takes them into consideration to get you a fun match."
       >
         <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center">
           <div className="rounded-[28px] border border-border-soft bg-surface-card p-6 text-center shadow-calculator sm:p-8">
@@ -114,7 +114,8 @@ export function ZodiacFactorsSection() {
               </text>
             </svg>
             <p className="mt-4 text-sm text-ink-muted">
-              Elements, traits, and planetary rulers work together across all 12 signs.
+              Elements, traits, and planetary rulers function in tandem in all 12 signs – like a
+              love generator comparing both star signs at the same time.
             </p>
           </div>
 

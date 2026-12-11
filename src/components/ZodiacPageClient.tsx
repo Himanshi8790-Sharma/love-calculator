@@ -10,7 +10,7 @@ import { ZodiacFactorsSection } from '@/components/zodiac/ZodiacFactorsSection'
 import { ZodiacHeroCalculatorSection } from '@/components/zodiac/ZodiacHeroCalculatorSection'
 import { ZodiacResultSection } from '@/components/zodiac/ZodiacResultSection'
 import { ZodiacSignsGridSection } from '@/components/zodiac/ZodiacSignsGridSection'
-import { ZODIAC_FAQ_ITEMS } from '@/data/content'
+import { ZODIAC_FAQ_ITEMS, ZODIAC_RELATED_CALCULATORS } from '@/data/content'
 import { type ZodiacSign, getZodiacResult, parseZodiacSign } from '@/lib/zodiac'
 
 export function ZodiacPageFallback() {
@@ -83,15 +83,15 @@ function ZodiacPageView({
       />
       <ZodiacFactorsSection />
       <RelatedCalculatorsSection
-        excludeTitle="Zodiac Compatibility"
+        customCards={ZODIAC_RELATED_CALCULATORS}
         background="page"
-        tag="Explore More Tools"
-        title="Related Love Calculators"
-        subtitle="Try our other free compatibility tools for names, friendships, and classic FLAMES."
+        tag="MORE LOVE CALCULATOR TOOLS"
+        title="Related Love Calculators to Try Next"
+        subtitle="Liked your zodiac match? Try our other free love calculator tools for names, friendships and the classic FLAMES game."
       />
       <FaqSection
         items={ZODIAC_FAQ_ITEMS}
-        tag="Zodiac Questions"
+        tag="ZODIAC LOVE CALCULATOR FAQ"
         title="Frequently Asked Questions"
         background="soft"
       />

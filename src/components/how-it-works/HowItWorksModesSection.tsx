@@ -4,26 +4,30 @@ import { Section } from '@/components/ui/Section'
 
 const LOVE_MODES = [
   {
-    name: 'Crush',
-    description: 'Check a playful match with your crush.',
+    name: 'Crush Mode',
+    description: 'Check a playful love percentage with the person who caught your eye.',
+    ctaLabel: 'Explore Crush Mode',
     href: '/calculator?mode=crush',
     Icon: Heart,
   },
   {
-    name: 'Dating',
-    description: 'Explore your dating name match.',
+    name: 'Dating Mode',
+    description: 'Enter both love name fields and see your dating name match.',
+    ctaLabel: 'Explore Dating Mode',
     href: '/calculator?mode=dating',
     Icon: HeartHandshake,
   },
   {
-    name: 'Marriage',
-    description: 'Discover a playful marriage match.',
+    name: 'Marriage Mode',
+    description: 'Find a fun marriage match with our true love calculator soulmate score.',
+    ctaLabel: 'Explore Marriage Mode',
     href: '/calculator?mode=marriage',
     Icon: Gem,
   },
   {
-    name: 'Friends',
-    description: 'Check your friendship name match.',
+    name: 'Friends Mode',
+    description: 'Test your friendship name match with the love generator and see your bestie score.',
+    ctaLabel: 'Explore Friends Mode',
     href: '/calculator?mode=friendship',
     Icon: Users,
   },
@@ -35,12 +39,12 @@ export function HowItWorksModesSection() {
     <div className="bg-surface-soft">
       <Section
         id="calculator-modes"
-        tag="Calculation Modes"
-        title="Love Calculator Modes"
-        subtitle="Select the relationship lens that fits best before running your name comparison."
+        tag="MODES OF LOVE CALCULATOR"
+        title="Different Types Of Love Calculator Mode"
+        subtitle="Choose the relationship mode according to your relationship, then check your love percentage."
       >
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {LOVE_MODES.map(({ name, description, href, Icon }) => (
+          {LOVE_MODES.map(({ name, description, ctaLabel, href, Icon }) => (
             <article
               key={name}
               className="flex flex-col justify-between rounded-[24px] border border-border-soft bg-surface-card p-6 shadow-card transition hover:-translate-y-0.5"
@@ -58,7 +62,7 @@ export function HowItWorksModesSection() {
                 href={href}
                 className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand transition hover:text-brand-hover"
               >
-                <span>Explore mode</span>
+                <span>{ctaLabel}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </article>

@@ -52,7 +52,7 @@ export function ZodiacHeroCalculatorSection({
           <div className="min-w-0">
             <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-border-badge bg-white/80 px-4 py-1.5 text-xs font-bold tracking-wide text-brand uppercase sm:text-sm">
               <MoonStar className="size-4 shrink-0" aria-hidden="true" />
-              <span>Zodiac Compatibility</span>
+              <span>ZODIAC LOVE CALCULATOR</span>
             </span>
 
             <h1 className="mt-4 break-words text-3xl font-extrabold leading-tight tracking-[-0.025em] text-ink sm:text-4xl lg:text-[2.75rem]">
@@ -66,16 +66,17 @@ export function ZodiacHeroCalculatorSection({
                 </>
               ) : (
                 <>
-                  Zodiac{' '}
-                  <em className="font-semibold italic text-brand-accent">Compatibility</em>{' '}
-                  Calculator
+                  Zodiac Compatibility{' '}
+                  <em className="font-semibold italic text-brand-accent">Love Calculator</em>
                 </>
               )}
             </h1>
 
             <p className="mt-4 max-w-[54ch] text-base leading-relaxed text-ink-muted">
-              Compare any two star signs to discover elemental harmony, communication chemistry,
-              shared strengths, and playful romance insights in seconds.
+              Find out how well any two star signs match with our free star love calculator. See
+              how they match up for elemental harmonies, communication chemistry and mutual
+              strengths, and get a playful romantic vibe in seconds. It&apos;s a fun true love
+              calculator soulmate check for crushes, couples and friends.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -98,9 +99,11 @@ export function ZodiacHeroCalculatorSection({
           </div>
 
           <div className="min-w-0 rounded-[24px] border border-white bg-surface-card p-6 shadow-calculator sm:rounded-[30px] sm:p-8">
-            <h2 className="text-xl font-bold text-ink sm:text-2xl">Compare Zodiac Signs</h2>
+            <h2 className="text-xl font-bold text-ink sm:text-2xl">
+              Compare Zodiac Signs with the Love Calculator
+            </h2>
             <p className="mt-1 text-sm text-ink-muted">
-              Select your sign and your partner&apos;s sign to calculate your cosmic match.
+              Choose your sign and your partner&apos;s sign to check your cosmic love match.
             </p>
 
             <form onSubmit={onSubmit} className="mt-5 space-y-4">
@@ -156,6 +159,11 @@ export function ZodiacHeroCalculatorSection({
                 <Sparkles className="size-5 shrink-0" aria-hidden="true" />
                 <span>Calculate Zodiac Match</span>
               </button>
+
+              <p className="text-center text-xs leading-relaxed text-ink-muted">
+                Just for fun. Zodiac results are made for entertainment, so enjoy your love
+                calculator match.
+              </p>
             </form>
           </div>
         </div>

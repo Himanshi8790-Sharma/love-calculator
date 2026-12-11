@@ -18,20 +18,22 @@ export function HowItWorksHeroSection() {
         <div className="min-w-0">
           <span className="inline-flex items-center gap-2 rounded-full border border-border-badge bg-surface-badge px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.06em] text-brand sm:text-sm">
             <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>How LoveMeter Works</span>
+            <span>HOW THE LOVE CALCULATOR WORKS</span>
           </span>
 
           <h1
             id="how-it-works-hero-heading"
             className="mt-4 text-3xl font-extrabold leading-tight tracking-[-0.025em] text-ink sm:text-4xl lg:text-[2.75rem]"
           >
-            See How Two Names Turn Into a Repeatable Love Score
+            See How Our Love Calculator Turns Two Names Into A Love Score
           </h1>
 
           <p className="mt-4 max-w-[58ch] text-base leading-relaxed text-ink-muted sm:text-[1.0625rem]">
-            Enter two names, choose your relationship mode, and get an instant compatibility score
-            for fun entertainment. Because names are cleaned and sorted alphabetically first, the
-            same couple always receives the exact same result regardless of name order.
+            Type the name of Type Two and select the Relationship type to obtain the love mark
+            instantly. The calculations produced by our Love Calculator do not vary based on the
+            order in which the names are entered, it only calculates A or B first and sorts B or A
+            before it calculates. It&apos;s a straightforward, enjoyable love generator just for the
+            enjoyment of it.
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-3.5">

@@ -4,20 +4,22 @@ import { Section } from '@/components/ui/Section'
 const THREE_STEPS = [
   {
     number: '01',
-    title: 'Enter Two Names',
-    description: 'Start with two names you want to compare.',
+    title: 'Step 1: Enter Two Names',
+    description: "Type your name and your partner's name into our love calculator.",
     Icon: Users,
   },
   {
     number: '02',
-    title: 'Process the Names',
-    description: 'Our system processes both names using its calculation method.',
+    title: 'Step 2: Process the Names',
+    description:
+      'Our love calculator cleans and sorts both names, then runs them through its calculation method.',
     Icon: Calculator,
   },
   {
     number: '03',
-    title: 'Get Your Score',
-    description: 'Discover your playful love percentage.',
+    title: 'Step 3: Get Your Result',
+    description:
+      'See your playful love percentage and a fun soulmate message from our love calculator.',
     Icon: Heart,
   },
 ] as const
@@ -27,9 +29,9 @@ export function HowItWorksThreeStepsSection() {
   return (
     <Section
       id="three-steps"
-      tag="Three Steps"
-      title="How Does It Work?"
-      subtitle="Compare any two names in three quick steps without creating an account."
+      tag="THREE STEPS OF LOVE CALCULATOR"
+      title="How Does The Love Calculator Work?"
+      subtitle="Check any two names in three simple and quick steps with our free love calculator. No account or sign-up needed."
     >
       <div className="grid gap-5 md:grid-cols-3">
         {THREE_STEPS.map(({ number, title, description, Icon }) => (

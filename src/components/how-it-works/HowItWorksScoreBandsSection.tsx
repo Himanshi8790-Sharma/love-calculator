@@ -37,9 +37,9 @@ export function HowItWorksScoreBandsSection() {
     <div className="bg-surface-soft">
       <Section
         id="score-bands"
-        tag="Love Score Bands"
+        tag="LOVE CALCULATOR SCORE BANDS"
         title="What Does Your Love Score Mean?"
-        subtitle="See how each percentage range maps to a playful compatibility message."
+        subtitle="See how each love percentage from our love calculator by name matches a playful compatibility message."
       >
         <div className="rounded-[24px] border border-border-soft bg-surface-card p-5 shadow-card sm:p-6">
           <div className="flex items-center justify-between text-xs font-bold text-ink sm:text-sm">

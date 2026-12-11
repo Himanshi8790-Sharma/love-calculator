@@ -19,9 +19,9 @@ export function ZodiacSignsGridSection({
   return (
     <Section
       id="zodiac-signs"
-      tag="Zodiac Directory"
-      title="All 12 Zodiac Signs"
-      subtitle="Browse every star sign’s date range and ruling element—click any card to load it into the calculator."
+      tag="ZODIAC SIGNS DIRECTORY"
+      title="All 12 Zodiac Signs for the Love Calculator"
+      subtitle="Browse every star sign with its date range and element. Click any card to load that sign into the love calculator and check your match."
     >
       <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-4 sm:gap-5">
         {ZODIAC_SIGNS.map((sign) => {

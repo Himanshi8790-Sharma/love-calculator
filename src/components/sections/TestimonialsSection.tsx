@@ -5,19 +5,36 @@ import { HeartIcon } from '@/components/icons/HeartIcon'
 import { Section } from '@/components/ui/Section'
 import { TESTIMONIALS } from '@/data/content'
 
-const TRACK_ITEMS = [
-  ...TESTIMONIALS.map((item, index) => ({ ...item, originalIndex: index, clone: false })),
-  ...TESTIMONIALS.slice(0, 2).map((item, index) => ({
-    ...item,
-    originalIndex: index,
-    clone: true,
-  })),
-]
+type TestimonialItem = {
+  readonly quote: string
+  readonly name: string
+  readonly tag: string
+}
 
-export function TestimonialsSection() {
+type TestimonialsSectionProps = {
+  items?: readonly TestimonialItem[]
+  tag?: string
+  title?: string
+  subtitle?: string
+}
+
+export function TestimonialsSection({
+  items = TESTIMONIALS,
+  tag = 'TESTIMONIALS',
+  title = 'What People Say About Our Love Calculator?',
+  subtitle = 'See how couples, friends and crushes enjoy checking their love percentage with us.',
+}: TestimonialsSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0)
   const touchStartX = useRef<number | null>(null)
-  const total = TESTIMONIALS.length
+  const total = items.length
+  const trackItems = [
+    ...items.map((item, index) => ({ ...item, originalIndex: index, clone: false })),
+    ...items.slice(0, 2).map((item, index) => ({
+      ...item,
+      originalIndex: index,
+      clone: true,
+    })),
+  ]
 
   function goTo(index: number) {
     setActiveIndex(((index % total) + total) % total)
@@ -39,12 +56,7 @@ export function TestimonialsSection() {
   }
 
   return (
-    <Section
-      id="testimonials"
-      tag="TESTIMONIALS"
-      title="What People Say About Our Love Calculator?"
-      subtitle="See how couples, friends and crushes enjoy checking their love percentage with us."
-    >
+    <Section id="testimonials" tag={tag} title={title} subtitle={subtitle}>
       <div
         className="min-w-0"
         role="region"
@@ -61,7 +73,7 @@ export function TestimonialsSection() {
               className="flex transition-transform duration-500 ease-out [--slide-step:100%] sm:[--slide-step:50%] lg:[--slide-step:calc(100%/3)]"
               style={{ transform: `translateX(calc(-${activeIndex} * var(--slide-step)))` }}
             >
-              {TRACK_ITEMS.map(({ quote, name, tag, clone }, trackIndex) => (
+              {trackItems.map(({ quote, name, tag, clone }, trackIndex) => (
                 <div
                   key={`${name}-${trackIndex}`}
                   className="w-full shrink-0 px-2.5 sm:w-1/2 lg:w-1/3"
@@ -107,7 +119,7 @@ export function TestimonialsSection() {
           </button>
 
           <div className="flex items-center gap-1" role="tablist" aria-label="Choose testimonial">
-            {TESTIMONIALS.map(({ name }, index) => {
+            {items.map(({ name }, index) => {
               const isActive = index === activeIndex
               return (
                 <button

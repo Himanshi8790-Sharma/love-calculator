@@ -208,26 +208,58 @@ export const FAQ_ITEMS = [
   },
 ] as const
 
-export const ZODIAC_FAQ_ITEMS = [
+export const ZODIAC_RELATED_CALCULATORS = [
   {
-    question: 'How does the Zodiac Compatibility Calculator work?',
-    answer:
-      'Pick your sun sign and your partner’s sign to compare elemental harmony (Fire, Earth, Air, Water), shared strengths, communication vibes, and a playful compatibility score.',
+    mode: 'Love' as const,
+    title: 'Love',
+    heading: 'Love Calculator by Name',
+    description:
+      'Enter two names to get a playful love percentage and see what your love name match says about your connection.',
+    buttonLabel: 'Try Love Calculator →',
+    href: '/calculator?mode=love',
+    icon: 'heart' as const,
   },
   {
-    question: 'Which zodiac elements match best together?',
+    mode: 'Friendship' as const,
+    title: 'Friendship',
+    heading: 'Friendship Calculator',
+    description:
+      'Check your friendship compatibility and see how well two friends match, with a fun result you can share.',
+    buttonLabel: 'Try Friendship Calculator →',
+    href: '/calculator?mode=friendship',
+    icon: 'users' as const,
+  },
+  {
+    title: 'FLAMES',
+    heading: 'FLAMES Calculator',
+    description:
+      'Play the classic FLAMES name game and get a fun relationship result, just like a true love calculator soulmate check.',
+    buttonLabel: 'Try FLAMES Calculator →',
+    href: '/flames-calculator',
+    icon: 'flame' as const,
+  },
+] as const
+
+export const ZODIAC_FAQ_ITEMS = [
+  {
+    question: 'How does the zodiac compatibility love calculator work?',
     answer:
-      'Traditionally, Fire signs connect naturally with Air signs, while Earth signs pair smoothly with Water signs. Same-element matches also share intuitive comfort and understanding.',
+      "Select the sign you are and your partner's and then click calculate. It looks at the two signs by element, traces some of their attributes, checks into ruling planets, and displays a fun compatibility score and a brief analysis of compatibility for love, friendship, communication and understanding. There's no account required and only seconds to complete.",
+  },
+  {
+    question: 'Which zodiac elements match best in a love calculator?',
+    answer:
+      "Fire and Air can create each other, Earth and Water can nourish each other. Thanksgiving couples who share an element will feel an easy, natural comfort as well. The options are still there for both of you and you can still make it work, it's more of a love generator for star signs.",
   },
   {
     question: 'Can two people with the same zodiac sign be compatible?',
     answer:
-      'Yes! Same-sign couples share similar instincts, emotional rhythms, and values, which makes mutual understanding effortless even when both partners bring strong energy.',
+      'Yes. Those born under the same sign have the same element and comparable characteristics, making their communications tend to be understood quickly. Can also butt heads over the same weaknesses. Multiply the two numbers by the sign twice on the calculator, and discover a fun outcome for the two signs.',
   },
   {
-    question: 'Are zodiac compatibility scores meant as serious relationship advice?',
+    question: 'Are zodiac compatibility scores serious relationship advice?',
     answer:
-      'No. All scores, breakdowns, and date tips are generated for fun entertainment and lighthearted conversation rather than real astrological counseling or predictions.',
+      "The Zodiac scores are for fun and entertainment purposes only! They are unable to gauge true emotions or how the relationship will go. If you are a big love calculator fan, you can also check out our calculator by name calculator love soulmate match with your partner's name.",
   },
 ] as const
 
@@ -274,6 +306,62 @@ export const ABOUT_FAQ_ITEMS = [
     question: 'Why does LoveMeter return the same score when I swap two names?',
     answer:
       'Our name calculator sorts cleaned names alphabetically before generating your score, ensuring every couple gets a repeatable, consistent percentage in the same mode.',
+  },
+] as const
+
+export const HOW_IT_WORKS_TESTIMONIALS = [
+  {
+    quote:
+      "We tried this love calculator on date night and got 94%. It's quick, clean, and so much fun to play together.",
+    name: 'Kamal & Kirti',
+    tag: '94% • Made of magic',
+  },
+  {
+    quote:
+      'I love that we got the same love percentage even after swapping our names. My friends and I tested the whole group chat!',
+    name: 'Rohit',
+    tag: 'Friends Mode • Bestie energy',
+  },
+  {
+    quote:
+      "No sign-ups, no pop-ups, just a simple and fast love calculator by name. Easily the prettiest one I've used.",
+    name: 'Tushar',
+    tag: 'Crush Mode • Verified fan',
+  },
+  {
+    quote:
+      'We used the Dating and Marriage modes on our anniversary for a laugh and loved how cute and instant the results felt.',
+    name: 'Riya & Aarav',
+    tag: '88% • Quite the connection',
+  },
+  {
+    quote:
+      'Works smoothly on my phone without any clutter. Super fun icebreaker whenever friends hang out together.',
+    name: 'Noah K.',
+    tag: 'Dating Mode • Fun date chemistry',
+  },
+] as const
+
+export const HOW_IT_WORKS_FAQ_ITEMS = [
+  {
+    question: 'How does the love calculator by name work?',
+    answer:
+      "You enter two names and pick a mode. The love calculator cleans both names, sorts them alphabetically and turns them into a love percentage from 0% to 100%. It all happens in seconds, and you don't need an account.",
+  },
+  {
+    question: 'Why do I get the same love percentage when I swap the names?',
+    answer:
+      'All names are sorted beforehand, before a score is calculated. A pair of Alex + Jamie and one of Jamie + Alex is the same pair and always yields the same result, and similarly for any other two levels.',
+  },
+  {
+    question: 'What does the love calculator do with the names I type?',
+    answer:
+      'The love name fields contain no capital letters, no accents, and no spaces between the words. No names are saved or shared, only in your browser session.',
+  },
+  {
+    question: 'Does the calculator love score change in each mode?',
+    answer:
+      'Yes. The Crush mode, the Dating mode, the Marriage mode and the Friends mode add the selected mode to the calculation, meaning that the same names might yield a different love percentage in each mode. Each result includes a whimsical message ranging from "A Little Mystery" to a true love calculator soulmate score, "Made of Magic".',
   },
 ] as const
 

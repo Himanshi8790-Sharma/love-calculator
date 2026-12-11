@@ -70,9 +70,9 @@ export function ZodiacResultSection({ result }: { result: ZodiacResultDetails | 
     return (
       <Section
         id="zodiac-result"
-        tag="Compatibility Result"
-        title="Sample Compatibility Result"
-        subtitle="Preview how your zodiac compatibility breakdown appears once you calculate two signs above."
+        tag="ZODIAC LOVE CALCULATOR RESULT"
+        title="Sample Zodiac Love Calculator Result"
+        subtitle="Preview how your zodiac compatibility breakdown looks once you compare two star signs with our love calculator."
       >
         <div className="mx-auto max-w-3xl rounded-[28px] border border-border-soft bg-surface-card p-6 text-center shadow-calculator sm:p-10">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-badge px-4 py-1 text-xs font-bold tracking-wider text-brand uppercase">
@@ -110,8 +110,9 @@ export function ZodiacResultSection({ result }: { result: ZodiacResultDetails | 
           </div>
 
           <p className="mt-6 text-xs leading-relaxed text-ink-muted sm:text-sm">
-            Illustrative sample result only. Choose your signs in the calculator above to generate
-            your actual score and personalized cosmic insights.
+            This is an illustrative sample only. Choose your signs in the calculator above to get
+            your own love percentage and personalized cosmic insights, just like a love calculator by
+            name but based on the stars.
           </p>
 
           <a
