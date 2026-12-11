@@ -29,7 +29,7 @@ export const NAV_LINKS = [
     ],
   },
   { label: 'How It Works', href: '/how-it-works' },
-  { label: 'About Us', href: '/about' },
+  { label: 'About Us', href: '/about-us' },
   { label: 'Blog', href: '/blog' },
 ] as const
 
@@ -251,6 +251,29 @@ export const FLAMES_FAQ_ITEMS = [
     question: 'Is the FLAMES Calculator just for entertainment?',
     answer:
       'Yes. Like the classic school-notebook game, FLAMES results are playful icebreakers meant for fun, nostalgia, and laughs with friends or your crush.',
+  },
+] as const
+
+export const ABOUT_FAQ_ITEMS = [
+  {
+    question: 'What is LoveMeter and who is it made for?',
+    answer:
+      'LoveMeter is a free, lightweight entertainment hub offering instant Love, Crush, Dating, Marriage, Friendship, Zodiac, and FLAMES calculators designed for anyone who enjoys playful relationship checks.',
+  },
+  {
+    question: 'Do I need to sign up or share personal details to use LoveMeter?',
+    answer:
+      'Never. You can compare names or zodiac signs right away with zero accounts, subscriptions, or logins required.',
+  },
+  {
+    question: 'Are the names I enter saved on LoveMeter servers?',
+    answer:
+      'No. All name normalization, FLAMES cancellation, and zodiac comparisons run directly in your browser session without storing or tracking personal names.',
+  },
+  {
+    question: 'Why does LoveMeter return the same score when I swap two names?',
+    answer:
+      'Our name calculator sorts cleaned names alphabetically before generating your score, ensuring every couple gets a repeatable, consistent percentage in the same mode.',
   },
 ] as const
 
