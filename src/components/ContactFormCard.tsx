@@ -1,82 +1,116 @@
 'use client'
 
-import { CheckCircle2, Mail, Send } from 'lucide-react'
+import { CheckCircle2, Send } from 'lucide-react'
 import { type FormEvent, useState } from 'react'
 import { PRIMARY_BUTTON_CLASS } from '@/data/content'
 
+const TOPIC_OPTIONS = [
+  'General Question',
+  'Feedback & Ideas',
+  'Bug Report',
+  'Feature Request',
+  'Other',
+] as const
+
 export function ContactFormCard() {
-  const [name, setName] = useState('')
+  const [firstName, setFirstName] = useState('')
+  const [lastName, setLastName] = useState('')
   const [email, setEmail] = useState('')
+  const [topic, setTopic] = useState<(typeof TOPIC_OPTIONS)[number]>('General Question')
   const [message, setMessage] = useState('')
   const [sent, setSent] = useState(false)
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!name.trim() || !email.trim() || !message.trim()) return
+    if (!firstName.trim() || !lastName.trim() || !email.trim() || !message.trim()) return
     setSent(true)
-    setName('')
+    setFirstName('')
+    setLastName('')
     setEmail('')
+    setTopic('General Question')
     setMessage('')
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col items-start gap-3 rounded-2xl border border-border-soft bg-surface-tint p-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-3 min-w-0">
-          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-brand">
-            <Mail className="size-5" />
-          </span>
-          <div className="min-w-0">
-            <p className="text-xs font-bold tracking-wider text-brand uppercase">
-              Direct Email
-            </p>
-            <a
-              href="mailto:hello@lovecalculatorname.com.co"
-              className="text-sm font-semibold text-ink underline [overflow-wrap:anywhere] hover:text-brand sm:text-base"
-            >
-              hello@lovecalculatorname.com.co
-            </a>
-          </div>
-        </div>
+    <div className="min-w-0 space-y-5">
+      <div>
+        <h2 className="text-2xl font-bold text-ink">Send Us a Message</h2>
+        <p className="mt-1 text-sm text-ink-muted">
+          Fill out the form and we&apos;ll be happy to help.
+        </p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="block min-w-0 text-sm font-semibold text-ink">
-            Your Name
+            First Name <span className="text-brand">*</span>
             <input
               required
               pattern=".*\S.*"
               maxLength={60}
-              value={name}
+              value={firstName}
               onChange={(event) => {
-                setName(event.target.value)
+                setFirstName(event.target.value)
                 setSent(false)
               }}
-              placeholder="e.g. Alex"
+              placeholder="Enter first name"
               className="mt-1.5 block w-full min-w-0 rounded-xl border border-border-input bg-surface-input px-4 py-3 text-base font-normal text-ink placeholder:text-ink-placeholder transition focus:border-brand focus:bg-white focus:outline-none"
             />
           </label>
 
           <label className="block min-w-0 text-sm font-semibold text-ink">
-            Email Address
+            Last Name <span className="text-brand">*</span>
             <input
               required
-              type="email"
-              maxLength={100}
-              value={email}
+              pattern=".*\S.*"
+              maxLength={60}
+              value={lastName}
               onChange={(event) => {
-                setEmail(event.target.value)
+                setLastName(event.target.value)
                 setSent(false)
               }}
-              placeholder="you@example.com"
+              placeholder="Enter last name"
               className="mt-1.5 block w-full min-w-0 rounded-xl border border-border-input bg-surface-input px-4 py-3 text-base font-normal text-ink placeholder:text-ink-placeholder transition focus:border-brand focus:bg-white focus:outline-none"
             />
           </label>
         </div>
 
         <label className="block min-w-0 text-sm font-semibold text-ink">
-          Message
+          Email Address <span className="text-brand">*</span>
+          <input
+            required
+            type="email"
+            maxLength={100}
+            value={email}
+            onChange={(event) => {
+              setEmail(event.target.value)
+              setSent(false)
+            }}
+            placeholder="Enter your email address"
+            className="mt-1.5 block w-full min-w-0 rounded-xl border border-border-input bg-surface-input px-4 py-3 text-base font-normal text-ink placeholder:text-ink-placeholder transition focus:border-brand focus:bg-white focus:outline-none"
+          />
+        </label>
+
+        <label className="block min-w-0 text-sm font-semibold text-ink">
+          What Can We Help You With?
+          <select
+            value={topic}
+            onChange={(event) => {
+              setTopic(event.target.value as (typeof TOPIC_OPTIONS)[number])
+              setSent(false)
+            }}
+            className="mt-1.5 block w-full min-w-0 rounded-xl border border-border-input bg-surface-input px-4 py-3 text-base font-normal text-ink transition focus:border-brand focus:bg-white focus:outline-none"
+          >
+            {TOPIC_OPTIONS.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <label className="block min-w-0 text-sm font-semibold text-ink">
+          Your Message <span className="text-brand">*</span>
           <textarea
             required
             rows={4}
@@ -86,7 +120,7 @@ export function ContactFormCard() {
               setMessage(event.target.value)
               setSent(false)
             }}
-            placeholder="Share your feedback or question..."
+            placeholder="Tell us how we can help you..."
             className="mt-1.5 block w-full min-w-0 rounded-xl border border-border-input bg-surface-input px-4 py-3 text-base font-normal text-ink placeholder:text-ink-placeholder transition focus:border-brand focus:bg-white focus:outline-none"
           />
         </label>
@@ -95,8 +129,8 @@ export function ContactFormCard() {
           type="submit"
           className={`${PRIMARY_BUTTON_CLASS} w-full rounded-xl px-4 py-3.5 text-sm sm:px-6 sm:text-base`}
         >
-          <Send className="size-4 shrink-0" />
-          <span>Send Message</span>
+          <Send className="size-4 shrink-0" aria-hidden="true" />
+          <span>Send Message →</span>
         </button>
       </form>
 
@@ -105,7 +139,7 @@ export function ContactFormCard() {
           aria-live="polite"
           className="flex items-center justify-center gap-2 rounded-2xl border border-border-soft bg-surface-tint p-4 text-center text-sm font-semibold text-brand"
         >
-          <CheckCircle2 className="size-5 shrink-0" />
+          <CheckCircle2 className="size-5 shrink-0" aria-hidden="true" />
           <span>
             Thanks for reaching out! You can also email us anytime at{' '}
             hello@lovecalculatorname.com.co.

@@ -34,7 +34,7 @@ export function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav aria-label="Main navigation" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-5 lg:flex xl:gap-7">
           {NAV_LINKS.map((item) => {
             const hasChildren = 'children' in item
             const isActive =
@@ -49,7 +49,7 @@ export function Header() {
                     type="button"
                     onClick={() => setCalculatorOpen((prev) => !prev)}
                     aria-expanded={calculatorOpen}
-                    className={`inline-flex min-h-11 items-center gap-1 text-sm font-semibold transition hover:text-brand ${
+                    className={`inline-flex min-h-11 items-center gap-1 whitespace-nowrap text-sm font-semibold transition hover:text-brand ${
                       isActive ? 'text-brand' : 'text-ink'
                     }`}
                   >
@@ -88,7 +88,7 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 aria-current={pathname === item.href ? 'page' : undefined}
-                className={`inline-flex min-h-11 items-center text-sm font-semibold transition hover:text-brand ${
+                className={`inline-flex min-h-11 items-center whitespace-nowrap text-sm font-semibold transition hover:text-brand ${
                   pathname === item.href ? 'text-brand' : 'text-ink'
                 }`}
               >
