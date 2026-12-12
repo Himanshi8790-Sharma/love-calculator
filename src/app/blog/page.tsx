@@ -1,21 +1,17 @@
 import type { Metadata } from 'next'
-import { AlgorithmJournalSection } from '@/components/sections/AlgorithmJournalSection'
+import { BlogExplorerClient } from '@/components/blog/BlogExplorerClient'
 import { CtaBannerSection } from '@/components/sections/CtaBannerSection'
-import { HowItWorksSection } from '@/components/sections/HowItWorksSection'
-import { ScoreMeaningsSection } from '@/components/sections/ScoreMeaningsSection'
 
 export const metadata: Metadata = {
-  title: 'Blog | LoveMeter',
+  title: 'Learning Center & Blog | LoveMeter',
   description:
-    'Read the LoveMeter journal to see how the name love score is calculated and how to interpret your percentage.',
+    'Explore playful guides on how name love scores work, classic FLAMES rules, zodiac elements, and lighthearted relationship tips.',
 }
 
 export default function BlogPage() {
   return (
     <>
-      <AlgorithmJournalSection />
-      <ScoreMeaningsSection />
-      <HowItWorksSection />
+      <BlogExplorerClient />
       <CtaBannerSection />
     </>
   )
