@@ -34,7 +34,7 @@ export function FlamesHeroCalculatorSection({
           <div className="min-w-0">
             <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-border-badge bg-white/80 px-4 py-1.5 text-xs font-bold tracking-wide text-brand uppercase sm:text-sm">
               <Flame className="size-4 shrink-0" aria-hidden="true" />
-              <span>Classic FLAMES Game</span>
+              <span>Classic FLAMES Love Calculator</span>
             </span>
 
             <h1 className="mt-4 break-words text-3xl font-extrabold leading-tight tracking-[-0.025em] text-ink sm:text-4xl lg:text-[2.75rem]">
@@ -53,14 +53,15 @@ export function FlamesHeroCalculatorSection({
               ) : (
                 <>
                   FLAMES{' '}
-                  <em className="font-semibold italic text-brand-accent">Calculator</em>
+                  <em className="font-semibold italic text-brand-accent">Love Calculator</em>
                 </>
               )}
             </h1>
 
             <p className="mt-4 max-w-[54ch] text-base leading-relaxed text-ink-muted">
-              Friends, Lovers, Affection, Marriage, Enemies, or Siblings—enter any two names and
-              watch matching letters cancel out to reveal your classic FLAMES match.
+              Friends, Lovers, Affection, Marriage, Enemies or Siblings. Just put in two names and
+              watch the letters disappear, leaving you with your classic FLAMES result. A fun name
+              love game for crushes, couples and friends.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">

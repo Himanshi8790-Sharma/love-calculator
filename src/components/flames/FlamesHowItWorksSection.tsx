@@ -5,20 +5,20 @@ const GAME_STEPS = [
   {
     number: '01',
     title: 'Write Down Both Names',
-    description: 'Start by cleaning both names down to letters A–Z without spaces or punctuation.',
+    description: 'First, clean both names to letters A–Z with no spaces or punctuation.',
     Icon: PenLine,
   },
   {
     number: '02',
     title: 'Cancel Matching Letters',
-    description: 'Cross out every letter that appears in both names one pair at a time.',
+    description: 'Mark matching letters in both names, one pair at a time, just like in a love generator.',
     Icon: Scissors,
   },
   {
     number: '03',
     title: 'Count Around F-L-A-M-E-S',
     description:
-      'Use the leftover letter count to eliminate letters clockwise until one FLAMES outcome stays.',
+      'Remove letters clockwise using the remaining letter count until one FLAMES result remains—the answer to your true love calculator soulmate game.',
     Icon: Sparkles,
   },
 ] as const
@@ -29,9 +29,9 @@ export function FlamesHowItWorksSection() {
     <div className="bg-surface-soft">
       <Section
         id="flames-how-it-works"
-        tag="Classic Game Rules"
-        title="How Does the FLAMES Game Work?"
-        subtitle="Based on the beloved notebook game, LoveMeter turns name cancellation into an instant three-step reveal."
+        tag="Classic FLAMES Game Rules"
+        title="How Does the FLAMES Love Calculator Work?"
+        subtitle="The love calculator is a fun three-step reveal based on the popular notebook game."
       >
         <div className="grid gap-5 md:grid-cols-3">
           {GAME_STEPS.map(({ number, title, description, Icon }) => (

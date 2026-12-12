@@ -3,23 +3,23 @@ import { Section } from '@/components/ui/Section'
 
 const FLAMES_BENEFITS = [
   {
-    title: 'Entertaining',
-    description: "It's a lighthearted, quick way to pass the time solo or with friends.",
+    title: 'Fun to Play',
+    description: 'A lighthearted, quick way to pass the time, solo or with friends.',
     Icon: Smile,
   },
   {
-    title: 'Conversation Starter',
-    description: 'Perfect for breaking the ice and sparking playful discussions.',
+    title: 'Great Conversation Starter',
+    description: 'Perfect for breaking the ice and sparking playful chats about any love name pair.',
     Icon: MessageCircleHeart,
   },
   {
-    title: 'Nostalgic Fun',
-    description: 'Brings back the classic school-notebook FLAMES memories in seconds.',
+    title: 'Nostalgic Notebook Fun',
+    description: 'Brings back the classic school-notebook FLAMES game in seconds, like a love generator for your favorite memories.',
     Icon: Sparkles,
   },
   {
-    title: 'Accessible Anywhere',
-    description: 'Works smoothly with any two names across mobile, tablet, and desktop.',
+    title: 'Works Anywhere',
+    description: 'Use any two names on mobile, tablet or desktop, with no sign-up needed.',
     Icon: Smartphone,
   },
 ] as const
@@ -29,9 +29,9 @@ export function FlamesBenefitsSection() {
   return (
     <Section
       id="flames-benefits"
-      tag="Benefits of FLAMES"
-      title="Why Use Our FLAMES Calculator?"
-      subtitle="The FLAMES Calculator is more than just a quick name check—here is why it is fun to play anytime."
+      tag="Benefits of the FLAMES Love Calculator"
+      title="Why Use Our FLAMES Love Calculator?"
+      subtitle="Our love calculator is more than a quick name check. Here’s why the FLAMES game is fun to play anytime."
     >
       <div className="grid gap-5 sm:grid-cols-2">
         {FLAMES_BENEFITS.map(({ title, description, Icon }) => (

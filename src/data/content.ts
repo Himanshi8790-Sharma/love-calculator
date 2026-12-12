@@ -286,24 +286,24 @@ export const ZODIAC_FAQ_ITEMS = [
 
 export const FLAMES_FAQ_ITEMS = [
   {
-    question: 'What does FLAMES stand for?',
+    question: 'What does FLAMES stand for in a love calculator?',
     answer:
-      'Each letter in FLAMES stands for a classic relationship category: Friends, Lovers (Love), Affection, Marriage, Enemies, and Siblings.',
+      'FLAMES stands for Friends, Love, Affection, Marriage, Enemies, and Siblings. Each letter represents a playful love result, and our love calculator shows which result your two names land on.',
   },
   {
     question: 'How does the FLAMES letter-elimination rule work?',
     answer:
-      'Both names are cleaned to letters A–Z, matching letters found in both names cancel out one for one, and the count of leftover letters cycles around F-L-A-M-E-S until only one letter remains.',
+      'Matching letters in both names are crossed out one pair at a time. Then the remaining letters are counted around F-L-A-M-E-S, removing one letter at a time until only one remains. That letter is your result—the love generator does the counting for you in seconds.',
   },
   {
     question: 'Does swapping the two names change my FLAMES outcome?',
     answer:
-      'No! Because paired matching letters cancel symmetrically and the leftover count stays identical, entering Alex + Jamie or Jamie + Alex always gives the exact same FLAMES letter.',
+      'No. The same matching letters cancel in either order, so the remaining count does not change. Alex and Jamie get the same outcome as Jamie and Alex.',
   },
   {
     question: 'Is the FLAMES Calculator just for entertainment?',
     answer:
-      'Yes. Like the classic school-notebook game, FLAMES results are playful icebreakers meant for fun, nostalgia, and laughs with friends or your crush.',
+      'Yes. FLAMES is a traditional notebook game meant for fun; it cannot measure true emotions or predict a relationship. Try it as a playful love calculator and share the result with your crush or friends.',
   },
 ] as const
 

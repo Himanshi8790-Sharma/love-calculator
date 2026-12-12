@@ -69,12 +69,12 @@ export function FlamesLettersMeaningSection({
   return (
     <Section
       id="flames-meanings"
-      tag="What FLAMES Stands For"
-      title="What Does FLAMES Stand For?"
+      tag="FLAMES Meaning in the Love Calculator"
+      title="What Does FLAMES Stand For in a Love Calculator?"
       subtitle={
         pairHeading
           ? `Highlighted result for ${pairHeading}: ${activeLetter ? FLAMES_OUTCOMES[activeLetter].title : ''}.`
-          : 'Each letter in FLAMES stands for a classic playful relationship outcome.'
+          : 'Each letter in FLAMES stands for a classic, playful relationship result. Here’s what every outcome means when you use our love calculator.'
       }
     >
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

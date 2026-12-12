@@ -3,16 +3,20 @@ import { BlogExplorerClient } from '@/components/blog/BlogExplorerClient'
 import { CtaBannerSection } from '@/components/sections/CtaBannerSection'
 
 export const metadata: Metadata = {
-  title: 'Learning Center & Blog | LoveMeter',
+  title: 'LoveMeter Playbook & Stories | LoveMeter',
   description:
-    'Explore playful guides on how name love scores work, classic FLAMES rules, zodiac elements, and lighthearted relationship tips.',
+    'Lighthearted reads on nostalgic schoolyard games, name-matching fun, sign chemistry, and date-night sparks kept clean, quick, and ad-free.',
 }
 
 export default function BlogPage() {
   return (
     <>
       <BlogExplorerClient />
-      <CtaBannerSection />
+      <CtaBannerSection
+        title="Ready To Try A Quick Love Calculator?"
+        description="Type in a love name pairing, spin up a love generator match, and jump right in—zero ads, zero sign-ups."
+        ctaLabel="Try the Love Calculator →"
+      />
     </>
   )
 }

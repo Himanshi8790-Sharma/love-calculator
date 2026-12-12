@@ -8,6 +8,12 @@ import { CONTAINER_CLASS, PRIMARY_BUTTON_CLASS } from '@/data/content'
 
 type FilterOption = 'All' | BlogCategory
 
+const CATEGORY_LABELS: Record<BlogCategory, string> = {
+  'Name Games': 'Name Match',
+  'Zodiac Guides': 'Star Signs',
+  'Love Tips': 'Date Ideas',
+}
+
 /** Blog hero with search/category filtering plus featured & grid article listing. */
 export function BlogExplorerClient() {
   const [selectedCategory, setSelectedCategory] = useState<FilterOption>('All')
@@ -46,12 +52,12 @@ export function BlogExplorerClient() {
 
             <h1 className="mt-5 text-3xl font-extrabold leading-tight tracking-[-0.03em] text-ink sm:text-5xl">
               LoveMeter{' '}
-              <em className="font-semibold italic text-brand-accent">Journal &amp; Guides</em>
+              <em className="font-semibold italic text-brand-accent">Playbook &amp; Stories</em>
             </h1>
 
             <p className="mx-auto mt-4 max-w-[56ch] text-base leading-relaxed text-ink-muted sm:text-[1.0625rem]">
-              Simple, playful guides exploring how name love scores work, classic FLAMES rules,
-              zodiac element pairings, and conversation ideas.
+              Lighthearted reads on nostalgic schoolyard games, name-matching fun, sign chemistry,
+              and date-night sparks kept clean, quick, and ad-free.
             </p>
 
             {/* Search Input */}
@@ -66,7 +72,7 @@ export function BlogExplorerClient() {
                   type="search"
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Search articles, FLAMES, zodiac, love score..."
+                  placeholder="Search name games, match tips, zodiac notes..."
                   className="block w-full rounded-full border border-border-soft bg-surface-card py-3.5 pl-11 pr-5 text-sm text-ink shadow-sm placeholder:text-ink-placeholder transition focus:border-brand focus:outline-none sm:text-base"
                 />
               </label>
@@ -88,7 +94,7 @@ export function BlogExplorerClient() {
                         : 'border border-border-soft bg-surface-card text-ink hover:border-brand/40 hover:bg-surface-tint'
                     }`}
                   >
-                    {category === 'All' ? 'All Articles' : category}
+                    {category === 'All' ? 'All Posts' : CATEGORY_LABELS[category]}
                   </button>
                 )
               })}

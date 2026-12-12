@@ -51,12 +51,16 @@ export function FlamesExampleSection({
     <div className="bg-surface-soft">
       <Section
         id="flames-example"
-        tag={isLive ? 'Live Calculation Trace' : 'Calculation Example'}
-        title={isLive ? `How "${safeFirst} + ${safeSecond}" Calculated` : 'FLAMES Calculation Example'}
+        tag={isLive ? 'Live Calculation Trace' : 'FLAMES Love Calculator Example'}
+        title={
+          isLive
+            ? `How "${safeFirst} + ${safeSecond}" Calculated`
+            : 'FLAMES Love Calculator Example: Alex and Jamie'
+        }
         subtitle={
           isLive
             ? 'See the exact letter cancellations and elimination steps behind your result.'
-            : `See how canceling shared letters in ${safeFirst} and ${safeSecond} leaves ${details.remainingCount} letters and lands on ${details.outcome.title}.`
+            : `See how our love calculator cancels the shared letters in ${safeFirst} and ${safeSecond}, leaves ${details.remainingCount} letters and reveals ${details.outcome.title}.`
         }
       >
         <div className="grid gap-6 lg:grid-cols-2 lg:items-stretch">
@@ -66,7 +70,7 @@ export function FlamesExampleSection({
                 Step 1: Cancel Matching Letters
               </h3>
               <p className="mt-1.5 text-sm text-ink-muted">
-                Crossed-out letters appear in both names; highlighted letters are counted.
+                Crossed-out letters appear in both names. The highlighted letters are the ones left to count.
               </p>
 
               <div className="mt-5 space-y-4">
@@ -114,7 +118,7 @@ export function FlamesExampleSection({
 
             <p className="mt-5 text-sm font-semibold text-ink">
               Paired &amp; Canceled:{' '}
-              <span className="text-brand">{details.cancelledCount * 2} letters</span> · Leftover
+              <span className="text-brand">{details.cancelledCount} letters</span> · Leftover
               Count: <span className="text-brand">{details.remainingCount} letters</span>
             </p>
           </article>
@@ -125,8 +129,8 @@ export function FlamesExampleSection({
                 Step 2: Eliminate Around FLAMES
               </h3>
               <p className="mt-1.5 text-sm text-ink-muted">
-                Counting steps of {details.remainingCount > 0 ? details.remainingCount : 6} crosses
-                out five letters until one winner remains.
+                Counting in steps of {details.remainingCount > 0 ? details.remainingCount : 6} crosses
+                out one letter at a time until a single FLAMES result remains.
               </p>
 
               <div className="mt-5 grid grid-cols-3 gap-2.5 sm:grid-cols-6">
@@ -171,7 +175,7 @@ export function FlamesExampleSection({
             <div className="mt-6 rounded-2xl border border-border-soft bg-surface-tint p-4">
               <p className="text-xs font-bold uppercase tracking-wide text-brand">Final Outcome</p>
               <p className="mt-1 text-lg font-bold text-ink">
-                {details.outcome.letter} — {details.outcome.title} ({details.outcome.badge})
+                {details.outcome.letter}: {details.outcome.title} ({details.outcome.badge})
               </p>
             </div>
           </article>

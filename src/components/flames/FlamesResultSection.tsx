@@ -65,9 +65,9 @@ export function FlamesResultSection({ result }: { result: FlamesResultDetails | 
     return (
       <Section
         id="flames-result"
-        tag="FLAMES Result"
-        title="Sample FLAMES Result"
-        subtitle="Preview how your FLAMES outcome looks once you enter two names above."
+        tag="FLAMES Love Calculator Result"
+        title="Sample FLAMES Love Calculator Result"
+        subtitle="Preview how your FLAMES outcome looks once you enter two names into our love calculator above."
       >
         <div className="mx-auto max-w-[460px] rounded-[28px] border border-border-soft bg-surface-card p-6 text-center shadow-calculator sm:p-8">
           <div className="inline-flex flex-wrap items-center justify-center gap-2 text-base font-bold text-ink">
@@ -95,7 +95,8 @@ export function FlamesResultSection({ result }: { result: FlamesResultDetails | 
           </div>
 
           <p className="mt-5 text-sm leading-relaxed text-ink-muted">
-            Illustrative sample result. Enter your names above to calculate your real FLAMES match!
+            This is an illustrative sample result only. Enter your names above to get your real
+            FLAMES match, just like a love calculator by name with a classic twist.
           </p>
 
           <div className="mt-6 flex flex-col gap-2.5">
@@ -124,7 +125,7 @@ export function FlamesResultSection({ result }: { result: FlamesResultDetails | 
   return (
     <Section
       id="flames-result"
-      tag="Your FLAMES Result"
+      tag="Your FLAMES Love Calculator Result"
       title={`${result.firstName} & ${result.secondName} — ${result.outcome.title}`}
       subtitle="Matching letters canceled out cleanly to reveal your playful FLAMES outcome."
     >

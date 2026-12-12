@@ -82,15 +82,43 @@ function FlamesPageView({
       />
       <FlamesBenefitsSection />
       <RelatedCalculatorsSection
-        excludeTitle="FLAMES"
+        customCards={[
+          {
+            title: 'Love',
+            heading: 'Love Calculator by Name',
+            description:
+              'Enter two names to get a playful love percentage and see what your love name match says about your connection.',
+            buttonLabel: 'Try Love Calculator →',
+            href: '/calculator?mode=love',
+            icon: 'heart',
+          },
+          {
+            title: 'Friendship',
+            heading: 'Friendship Calculator',
+            description:
+              'Check your friendship compatibility and see how well two friends match, with a fun result you can share.',
+            buttonLabel: 'Try Friendship Calculator →',
+            href: '/calculator?mode=friendship',
+            icon: 'users',
+          },
+          {
+            title: 'Zodiac Compatibility',
+            heading: 'Zodiac Compatibility Calculator',
+            description:
+              'Compare two star signs and see how well they align, like a true love calculator soulmate check based on astrology.',
+            buttonLabel: 'Try Zodiac Compatibility →',
+            href: '/zodiac-compatibility',
+            icon: 'zodiac',
+          },
+        ]}
         background="soft"
-        tag="Explore More Tools"
-        title="Related Love Calculators"
-        subtitle="Try our Love, Friendship, and Zodiac Compatibility calculators next."
+        tag="More Love Calculator Tools"
+        title="Related Love Calculators to Try Next"
+        subtitle="Enjoyed your FLAMES result? Try our free Love, Friendship and Zodiac Compatibility calculators next."
       />
       <FaqSection
         items={FLAMES_FAQ_ITEMS}
-        tag="FLAMES Questions"
+        tag="FLAMES Love Calculator FAQ"
         title="Frequently Asked Questions"
         background="page"
       />
