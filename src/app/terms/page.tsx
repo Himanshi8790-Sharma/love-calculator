@@ -1,46 +1,75 @@
 import type { Metadata } from 'next'
-import { InfoPageShell } from '@/components/ui/InfoPageShell'
+import {
+  InfoPageShell,
+  LegalDocumentBody,
+  type LegalSectionItem,
+} from '@/components/ui/InfoPageShell'
 
 export const metadata: Metadata = {
-  title: 'Terms of Use | LoveMeter',
+  title: 'Terms and Conditions | LoveMeter',
   description:
-    'Review the Terms of Use for LoveMeter’s free compatibility calculators.',
+    'Review the Terms and Conditions governing your access to and use of LoveMeter’s compatibility calculators and content.',
 }
 
-const TERMS_SECTIONS = [
+const TERMS_SECTIONS: readonly LegalSectionItem[] = [
   {
-    heading: '1. Entertainment Purpose',
-    body: 'LoveMeter is provided free of charge for personal, lighthearted entertainment. Scores, traits, and predictions are generated playfully by deterministic name and sign formulas.',
+    heading: '1. Acceptance of Terms',
+    paragraphs: [
+      'By accessing or using LoveMeter, you agree to comply with and be bound by these Terms and Conditions. If you do not agree with any part of these terms, please discontinue using the website.',
+    ],
   },
   {
-    heading: '2. No Advice or Guarantees',
-    body: 'Results displayed on LoveMeter do not constitute relationship, emotional, psychological, or life advice and should not be relied upon for real-world decisions.',
+    heading: '2. Entertainment Service',
+    paragraphs: [
+      'LoveMeter provides free, browser-based tools including the Love Calculator, Crush/Dating/Marriage/Friends modes, Zodiac Compatibility Calculator, and FLAMES Calculator.',
+      'All percentages, personality traits, predictions, and messages are generated solely for lighthearted entertainment and social fun.',
+    ],
   },
   {
     heading: '3. Acceptable Use',
-    body: 'You agree to use this website respectfully and refrain from automated scraping, disruption, or misuse of the service.',
+    paragraphs: ['You agree to use LoveMeter responsibly and lawfully. Specifically, you agree not to:'],
+    bullets: [
+      'Use automated bots, scrapers, or excessive requests that disrupt site performance.',
+      'Attempt to interfere with security controls, hosting infrastructure, or site code.',
+      'Misrepresent LoveMeter scores as scientific, medical, legal, or professional counseling.',
+    ],
   },
   {
-    heading: '4. Updates to Terms',
-    body: 'We may update these terms occasionally to keep them clear and accurate as new calculators are added.',
+    heading: '4. Intellectual Property',
+    paragraphs: [
+      'All original website copy, interface layouts, branding, graphics, and source code on LoveMeter are owned by or licensed to LoveMeter. You are welcome to share result links or screenshots for personal, non-commercial fun.',
+    ],
+  },
+  {
+    heading: '5. Disclaimer of Warranties & Liability',
+    paragraphs: [
+      'LoveMeter is provided on an “as-is” and “as-available” basis without warranties of any kind, whether express or implied. We do not guarantee uninterrupted access or error-free operation at all times.',
+      'To the fullest extent permitted by law, LoveMeter shall not be liable for any indirect, incidental, or consequential damages resulting from your use of the website or reliance on any playful score.',
+    ],
+  },
+  {
+    heading: '6. Changes to Terms',
+    paragraphs: [
+      'We may revise these Terms and Conditions periodically when updating features or site policies. Updated terms take effect upon posting on this page with a revised “Last Updated” date.',
+    ],
+  },
+  {
+    heading: '7. Contact Information',
+    paragraphs: [
+      'If you have questions about these Terms and Conditions, please email hello@lovecalculatorname.com.co.',
+    ],
   },
 ] as const
 
 export default function TermsPage() {
   return (
     <InfoPageShell
-      tag="Usage Guidelines"
-      title="Terms of Use"
-      subtitle="Simple terms for enjoying LoveMeter’s free name and compatibility games."
+      tag="Legal"
+      title="Terms and Conditions"
+      subtitle="Clear rules and guidelines for accessing and enjoying LoveMeter’s compatibility tools."
+      lastUpdated="December 12, 2026"
     >
-      <div className="space-y-6">
-        {TERMS_SECTIONS.map(({ heading, body }) => (
-          <section key={heading}>
-            <h2 className="text-lg font-bold text-ink sm:text-xl">{heading}</h2>
-            <p className="mt-2 text-sm leading-7 text-ink-muted sm:text-base">{body}</p>
-          </section>
-        ))}
-      </div>
+      <LegalDocumentBody sections={TERMS_SECTIONS} />
     </InfoPageShell>
   )
 }

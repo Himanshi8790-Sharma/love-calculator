@@ -423,6 +423,6 @@ export const FOOTER_INFO_ITEMS = [
   { label: 'FAQ', href: '/faq' },
   { label: 'Contact', href: '/contact' },
   { label: 'Privacy Policy', href: '/privacy-policy' },
-  { label: 'Terms', href: '/terms' },
+  { label: 'Terms & Conditions', href: '/terms' },
   { label: 'Disclaimer', href: '/disclaimer' },
 ] as const
