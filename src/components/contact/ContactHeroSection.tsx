@@ -16,7 +16,7 @@ const CONTACT_QUICK_LINKS = [
   },
   {
     title: 'Browse Frequently Asked Questions',
-    subtitle: 'Get instant answers on scoring and privacy',
+    subtitle: 'Get instant answers on love scores and privacy',
     href: '/faq',
     Icon: HelpCircle,
   },
@@ -26,18 +26,18 @@ const CONTACT_QUICK_LINKS = [
 export function ContactHeroSection() {
   return (
     <SupportHeroLayout
-      badgeLabel="Contact Support"
+      badgeLabel="Contact Our Love Calculator Team"
       BadgeIcon={Mail}
-      headingLine1="Questions?"
-      headingAccent="Get in Touch."
-      description="Have feedback about LoveMeter, spotted a layout issue, or want to suggest a playful new compatibility feature? Send our team a message below."
+      headingLine1="We're Here to Make Your Experience"
+      headingAccent="Better!"
+      description="Have feedback about LoveMeter, spotted a layout issue or want to suggest a playful new feature for our love calculator? Send our team a message below and we'll get back to you."
       topicsHeading="Quick Support Topics"
       topics={CONTACT_TOPICS}
       cardTitle="How Can We Help?"
       cardSubtitle="Reach out anytime"
       CardHeaderIcon={Sparkles}
       quickLinks={CONTACT_QUICK_LINKS}
-      footerNote="Friendly replies for feedback, questions, and ideas."
+      footerNote="Friendly replies for feedback, questions and ideas."
     />
   )
 }

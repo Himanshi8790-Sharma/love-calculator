@@ -5,9 +5,9 @@ import { FaqSection } from '@/components/sections/FaqSection'
 import { FAQ_PAGE_ITEMS } from '@/data/content'
 
 export const metadata: Metadata = {
-  title: 'Frequently Asked Questions | LoveMeter',
+  title: 'Love Calculator FAQs | LoveMeter',
   description:
-    'Find answers to common questions about how LoveMeter works, score repeatability, privacy, Zodiac Compatibility, and FLAMES.',
+    'Find clear answers about our love calculator by name, score bands, browser privacy, zodiac compatibility, and FLAMES.',
 }
 
 export default function FaqPage() {
@@ -16,9 +16,9 @@ export default function FaqPage() {
       <FaqHeroSection />
       <FaqSection
         items={FAQ_PAGE_ITEMS}
-        tag="GOOD TO KNOW LOVE CALCULATOR"
-        title="Frequently Asked Questions"
-        subtitle="Everything you need to know about our calculators, score bands, and browser privacy."
+        tag="Good to Know"
+        title="Everything You Need to Know"
+        subtitle="Quick answers about our love calculators, score bands, zodiac and FLAMES calculators, and browser privacy."
         background="page"
       />
       <CtaBannerSection />

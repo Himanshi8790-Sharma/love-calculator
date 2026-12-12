@@ -6,7 +6,7 @@ import { CtaBannerSection } from '@/components/sections/CtaBannerSection'
 export const metadata: Metadata = {
   title: 'Contact Us | LoveMeter',
   description:
-    'Get in touch with the LoveMeter team with questions, feedback, bug reports, or calculator suggestions.',
+    "Have feedback about LoveMeter, spotted a layout issue or want to suggest a playful new feature for our love calculator? Send our team a message and we'll get back to you.",
 }
 
 export default function ContactPage() {

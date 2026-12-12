@@ -211,21 +211,40 @@ export const FAQ_ITEMS = [
 ] as const
 
 export const FAQ_PAGE_ITEMS = [
-  ...FAQ_ITEMS,
+  {
+    question: 'Is the love calculator by name accurate?',
+    answer:
+      'No. Our love calculator is for fun and entertainment, not an accurate measure of compatibility. Our love generator creates a playful percentage from two names using a repeatable formula, but it cannot gauge true emotions or predict the course of a relationship.',
+  },
+  {
+    question: 'Will I get the same love percentage every time?',
+    answer:
+      'Yes. The same two names in the same mode always produce the same result, regardless of their order. Alex + Jamie gets the same score as Jamie + Alex.',
+  },
+  {
+    question: 'Does the love calculator save my names?',
+    answer:
+      'No. Names you enter in the love name fields are handled in your browser session and are not stored, logged, or shared. No sign-up or account is needed.',
+  },
+  {
+    question: 'Can I use the Crush, Dating, Marriage and Friends love calculators?',
+    answer:
+      'Yes. Choose any mode and test any pair of names. Each mode has its own playful love percentage and message, so the same names can get different results in Crush and Friends modes.',
+  },
   {
     question: 'What does each love score band mean?',
     answer:
-      '0–39% means “A Little Mystery”, 40–69% means “A Growing Spark”, 70–89% means “Quite the Connection”, and 90–100% means “Made of Magic”. Every tier is crafted for playful fun.',
+      'Scores of 0–39% mean “A Little Mystery”, 40–69% mean “A Growing Spark”, 70–89% mean “Quite the Connection”, and 90–100% mean “Made of Magic”. Think of a 90% result as a true love calculator soulmate score, and enjoy it as a bit of fun—not a prediction.',
   },
   {
     question: 'How does the Zodiac Compatibility Calculator work?',
     answer:
-      'Pick any two star signs to compare elemental synergy (Fire, Earth, Air, Water), sign vibes, communication rhythm, and playful date tips.',
+      'Select your sign and your partner’s sign. The calculator considers their elements, traits, and ruling planets, then shares playful insights about love, friendship, communication, and understanding. It is a lighthearted compatibility check for the stars.',
   },
   {
     question: 'How does the FLAMES Calculator eliminate letters?',
     answer:
-      'Shared letters between both cleaned names cancel out one for one, and the remaining letter count cycles clockwise across F-L-A-M-E-S until Friends, Lovers, Affection, Marriage, Enemies, or Siblings remains.',
+      'Matching letters in both names are canceled one pair at a time. The remaining letters are counted around F-L-A-M-E-S, removing one letter at a time until one remains. It is the classic school-notebook game, counted for you in seconds.',
   },
 ] as const
 

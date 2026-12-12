@@ -10,12 +10,12 @@ const CONTACT_EMAIL = 'hello@lovecalculatorname.com.co'
 const LEFT_ITEMS = [
   {
     title: 'Questions & Support',
-    description: 'Get help with your queries.',
+    description: 'Get help with any love calculator question',
     Icon: MessageSquare,
   },
   {
     title: 'Ideas & Feedback',
-    description: 'Your ideas help us improve.',
+    description: 'Your ideas help us improve',
     Icon: Sparkles,
   },
 ] as const
@@ -61,8 +61,8 @@ export function ContactSplitSection() {
             </h2>
 
             <p className="mt-4 max-w-[38ch] text-sm leading-relaxed text-white/85 sm:text-base">
-              Have a question or something to share? We&apos;re here to listen, help, and make your
-              LoveMeter experience better.
+              Have a question about our love calculator or something to share? We&apos;re here to
+              listen, help and make your LoveMeter experience better.
             </p>
 
             <div className="mt-7 space-y-4">

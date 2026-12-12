@@ -10,7 +10,7 @@ const FAQ_TOPICS = [
 const FAQ_QUICK_LINKS = [
   {
     title: 'Understanding Love Scores',
-    subtitle: 'Learn how names are cleaned and scored',
+    subtitle: 'Learn how each love name is cleaned and scored',
     href: '/how-it-works',
     Icon: BookOpen,
   },
@@ -26,18 +26,18 @@ const FAQ_QUICK_LINKS = [
 export function FaqHeroSection() {
   return (
     <SupportHeroLayout
-      badgeLabel="Help Center"
+      badgeLabel="Love Calculator Help Center"
       BadgeIcon={HelpCircle}
-      headingLine1="Questions?"
-      headingAccent="We've Got Answers."
-      description="Find quick and clear answers to common questions about how LoveMeter calculates scores, browser privacy, score bands, Zodiac matches, and FLAMES."
+      headingLine1="Everything You Need to Know About Love"
+      headingAccent="Compatibility"
+      description="Find quick, clear answers about how LoveMeter works, from the love calculator by name and score bands to browser privacy, zodiac matches and FLAMES."
       topicsHeading="Explore Help Topics"
       topics={FAQ_TOPICS}
       cardTitle="How Can We Help?"
       cardSubtitle="Explore helpful answers"
       CardHeaderIcon={MessageCircleQuestion}
       quickLinks={FAQ_QUICK_LINKS}
-      footerNote="Clear explanations so every compatibility check stays fun."
+      footerNote="Clear explanations so every love calculator check stays fun."
     />
   )
 }
