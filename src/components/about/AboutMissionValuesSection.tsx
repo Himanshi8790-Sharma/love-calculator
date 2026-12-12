@@ -5,25 +5,25 @@ const MISSION_VALUES = [
   {
     title: 'Joyful Simplicity',
     description:
-      'Clean layouts, friendly typography, and fast checks that feel effortless on every screen size.',
+      "The various layout designs are clean, the type is friendly, and the checks look fast and don't seem like work whatsoever on any screen size.",
     Icon: Sparkles,
   },
   {
     title: 'Privacy First',
     description:
-      'Everything calculates locally in your browser session—names are never stored, logged, or shared.',
+      'All calculations are done during your browser session. Your love name entries are never stored, logged or shared.',
     Icon: ShieldCheck,
   },
   {
     title: 'Honest Entertainment',
     description:
-      'Designed transparently as a playful icebreaker for smiles, date nights, and lighthearted moments.',
+      'Openly created to be a fun icebreaker for smiles, date nights and lighthearted times, never as real relationship advice.',
     Icon: Heart,
   },
   {
     title: 'Made for Everyone',
     description:
-      'Thoughtfully crafted modes for crushes, couples, marriages, best friends, zodiac signs, and FLAMES.',
+      'Thoughtful modes for crushes, couples, marriage, best friends, zodiac signs and FLAMES, all in one love generator style toolkit.',
     Icon: Smile,
   },
 ] as const
@@ -34,9 +34,9 @@ export function AboutMissionValuesSection() {
     <div className="bg-surface-soft">
       <Section
         id="mission-values"
-        tag="Mission & Values"
-        title="What Guides Everything We Build"
-        subtitle="Four core values keep LoveMeter warm, respectful, and fun for every visitor."
+        tag="LOVE CALCULATOR MISSION & VALUES"
+        title="What Guides Our Love Calculator?"
+        subtitle="You will find LoveMeter warm, respectful and fun for all that put their hand in the calculator. This is because of four core values:"
       >
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {MISSION_VALUES.map(({ title, description, Icon }) => (

@@ -4,7 +4,7 @@ import { CONTAINER_CLASS, PRIMARY_BUTTON_CLASS } from '@/data/content'
 
 const BRAND_STATS = [
   { label: '100% Free', detail: 'No sign-ups or subscriptions', Icon: Heart },
-  { label: 'Private by Design', detail: 'Processed cleanly in browser', Icon: Lock },
+  { label: 'Private by Design', detail: 'Processed cleanly in your browser', Icon: Lock },
   { label: '7+ Fun Tools', detail: 'Love, Crush, Zodiac & FLAMES', Icon: Sparkles },
 ] as const
 
@@ -21,7 +21,7 @@ export function AboutHeroSection() {
         <div className="min-w-0">
           <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-border-badge bg-white/80 px-4 py-1.5 text-xs font-bold tracking-[0.06em] text-brand uppercase sm:text-sm">
             <Heart className="size-3.5 shrink-0 fill-brand text-brand" aria-hidden="true" />
-            <span>About Us</span>
+            <span>ABOUT OUR LOVE CALCULATOR</span>
           </span>
 
           <h1
@@ -30,18 +30,18 @@ export function AboutHeroSection() {
           >
             Bringing{' '}
             <em className="font-semibold italic text-brand-accent">Playful Spark</em> to Every
-            Name &amp; Connection
+            Love Calculator Name &amp; Connection
           </h1>
 
           <p className="mt-4 max-w-[58ch] text-base leading-relaxed text-ink-muted sm:text-[1.0625rem]">
-            LoveMeter is a modern compatibility playground built for quick laughs, cozy date-night
-            icebreakers, and nostalgic name games. From instant Love Percentages to Zodiac Signs and
-            classic FLAMES, everything works effortlessly without clutter, ads, or sign-up gates.
+            LoveMeter is a free love calculator for quick laughs, cozy date night icebreakers and
+            name games with a flashback. Love calculators like Instant Love, any zodiac sign, or
+            classic FLAMES are smooth, no clutter, no ads, no sign-up gate.
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-3.5">
             <Link href="/calculator" className={`${PRIMARY_BUTTON_CLASS} px-7 text-sm sm:text-base`}>
-              <span>Try the Calculator</span>
+              <span>Try the Love Calculator</span>
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
             <a
@@ -56,14 +56,14 @@ export function AboutHeroSection() {
 
         <div className="min-w-0 rounded-[28px] border border-white bg-surface-card p-6 shadow-calculator sm:p-8">
           <p className="text-xs font-bold tracking-[0.08em] text-brand uppercase">
-            Our Brand Promise
+            OUR BRAND PROMISE
           </p>
           <h2 className="mt-2 text-2xl font-bold text-ink">
             Built for Lighthearted Joy &amp; Everyday Curiosity
           </h2>
           <p className="mt-2 text-sm leading-6 text-ink-muted">
-            Every interaction on LoveMeter follows three simple principles so checking your match
-            always feels warm, fast, and respectful.
+            A Love Name message you submit from LoveMeter adheres to 3 rules, ensuring your Love
+            percentage is Hot, Snappy, and Respectful.
           </p>
 
           <div className="mt-6 space-y-3">

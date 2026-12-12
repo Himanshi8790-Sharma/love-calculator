@@ -108,23 +108,29 @@ export function AboutStorySection() {
 
         {/* Right Story Content */}
         <div className="min-w-0">
-          <p className="text-xs font-bold tracking-[0.08em] text-brand uppercase">Our Story</p>
+          <p className="text-xs font-bold tracking-[0.08em] text-brand uppercase">
+            OUR LOVE CALCULATOR STORY
+          </p>
           <h2 className="mt-2.5 text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl">
-            How LoveMeter Started With One Simple Idea
+            How the LoveMeter Love Calculator Started With One Simple Idea?
           </h2>
 
           <div className="mt-5 space-y-4 text-base leading-relaxed text-ink-muted">
             <p>
               Remember writing two names in the corner of a school notebook and crossing out
-              matching letters to play FLAMES with friends? When we looked around the web for a
-              modern version, most calculators felt cluttered with pop-ups, broken layouts, or random
-              numbers that changed on every click.
+              matching letters to play FLAMES with friends? While searching for a modern love
+              calculator, there were many love calculators with pop-ups, random numbers that changed
+              with each click, or they were broken.
             </p>
             <p>
-              We built <strong className="font-semibold text-ink">LoveMeter</strong> to bring back
-              that lighthearted magic in a calm, clean design. Every name comparison stays inside
-              your own browser session, returns the exact same repeatable score when you swap two
-              names, and pairs cleanly across mobile and desktop screens.
+              <strong className="font-semibold text-ink">LoveMeter</strong> was created to
+              reintroduce this light-hearted magic, not in an overwhelming way, but in a relaxed and
+              clean manner. Each love name comparison is known only to your own browser session and
+              always provides exactly the same &ldquo;repeatable&rdquo; score when you swap the
+              two names. It&apos;s a straightforward love maker for crushes, couples and pals, and
+              functions perfectly on mobile and desktop devices. Whether it&apos;s a little
+              calculator love or a true love calculator soulmate check, it&apos;s intended to be
+              enjoyable initially.
             </p>
           </div>
 

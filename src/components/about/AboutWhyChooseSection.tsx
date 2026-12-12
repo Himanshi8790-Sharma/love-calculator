@@ -4,32 +4,34 @@ import { Section } from '@/components/ui/Section'
 const WHY_CHOOSE_ITEMS = [
   {
     title: 'Free to Use',
-    description: 'Explore results without a subscription.',
+    description: 'Explore every result without a subscription or sign-up.',
     Icon: Gift,
   },
   {
     title: 'Instant Results',
-    description: 'Get your result in seconds.',
+    description: 'Calculate your love percentage in no time.',
     Icon: Zap,
   },
   {
     title: 'Easy Interface',
-    description: 'Simple experience on mobile and desktop.',
+    description: 'An easy and pure mobile, tablet and desktop experience.',
     Icon: LayoutGrid,
   },
   {
     title: 'Multiple Modes',
-    description: 'Explore Love, Crush, Dating, Marriage and Friends.',
+    description:
+      'Use just one love calculator to learn more about Love, Crush, Dating, Marriage and Friends.',
     Icon: Layers,
   },
   {
     title: 'Consistent Results',
-    description: 'Same names and mode return the same score.',
+    description: 'The same names and mode always return the same score.',
     Icon: Repeat,
   },
   {
-    title: 'Fun Experience',
-    description: 'Share playful results with friends or partners.',
+    title: 'Fun to Share',
+    description:
+      'Discuss fun outcomes like crush check or truth about a soul mate match with friends or partners.',
     Icon: Share2,
   },
 ] as const
@@ -39,9 +41,9 @@ export function AboutWhyChooseSection() {
   return (
     <Section
       id="why-choose-lovemeter"
-      tag="Why Choose LoveMeter"
-      title="Why People Love Checking Their Score Here"
-      subtitle="Built around clarity, speed, and playful sharing—without clutter."
+      tag="WHY CHOOSE OUR LOVE CALCULATOR"
+      title="Why People Love Checking Their Score on Our Love Calculator?"
+      subtitle="Designed for clarity, rapidity, fun sharing, no clutter."
     >
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {WHY_CHOOSE_ITEMS.map(({ title, description, Icon }) => (

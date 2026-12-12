@@ -7,7 +7,7 @@ import { AboutWhyChooseSection } from '@/components/about/AboutWhyChooseSection'
 import { CtaBannerSection } from '@/components/sections/CtaBannerSection'
 import { FaqSection } from '@/components/sections/FaqSection'
 import { TestimonialsSection } from '@/components/sections/TestimonialsSection'
-import { ABOUT_FAQ_ITEMS } from '@/data/content'
+import { ABOUT_FAQ_ITEMS, ABOUT_TESTIMONIALS } from '@/data/content'
 
 export const metadata: Metadata = {
   title: 'About Us | LoveMeter',
@@ -23,10 +23,15 @@ export default function AboutPage() {
       <AboutMissionValuesSection />
       <AboutWhyChooseSection />
       <AboutProcessVisualSection />
-      <TestimonialsSection />
+      <TestimonialsSection
+        items={ABOUT_TESTIMONIALS}
+        tag="LOVE CALCULATOR REVIEWS"
+        title="Kind Words From Our Love Calculator Fans"
+        subtitle="Couples, friends and crushes share why they keep coming back to LoveMeter."
+      />
       <FaqSection
         items={ABOUT_FAQ_ITEMS}
-        tag="Good to Know"
+        tag="GOOD TO KNOW"
         title="Frequently Asked Questions"
         background="soft"
       />

@@ -309,24 +309,57 @@ export const FLAMES_FAQ_ITEMS = [
 
 export const ABOUT_FAQ_ITEMS = [
   {
-    question: 'What is LoveMeter and who is it made for?',
+    question: 'What is LoveMeter and who is this love calculator made for?',
     answer:
-      'LoveMeter is a free, lightweight entertainment hub offering instant Love, Crush, Dating, Marriage, Friendship, Zodiac, and FLAMES calculators designed for anyone who enjoys playful relationship checks.',
+      'LoveMeter is a free love calculator for those who like a namer playful. It was created for crushes, couples, friends, and curious visitors who want a quick laugh, some fun to get them going for the date, or just a bit of nostalgia. Customers can use one of a few love calculators, a zodiac match or old school FLAMES.',
   },
   {
     question: 'Do I need to sign up or share personal details to use LoveMeter?',
     answer:
-      'Never. You can compare names or zodiac signs right away with zero accounts, subscriptions, or logins required.',
+      'No. No account, subscription, or sign-up is needed. It takes just 2 names and the press of the calculate button and you will see your love percentage.',
   },
   {
-    question: 'Are the names I enter saved on LoveMeter servers?',
+    question: 'Are the love names I enter saved on LoveMeter servers?',
     answer:
-      'No. All name normalization, FLAMES cancellation, and zodiac comparisons run directly in your browser session without storing or tracking personal names.',
+      "No. Your names are only handled during one session of your browser and will never be stored, logged or shared. The love calculator isn't going to remember your names when you're outside of their page.",
   },
   {
-    question: 'Why does LoveMeter return the same score when I swap two names?',
+    question: 'Why does the love calculator return the same score when I swap two names?',
     answer:
-      'Our name calculator sorts cleaned names alphabetically before generating your score, ensuring every couple gets a repeatable, consistent percentage in the same mode.',
+      "The names are scrubbed and sorted alphabetically prior to creating the score. When they form the pair Alex + Jamie, and the pair Jamie + Alex, they both receive the same result. Easy, fair. Love generator; you don't need to change order for some calculator love.",
+  },
+] as const
+
+export const ABOUT_TESTIMONIALS = [
+  {
+    quote:
+      'When testing the love calculator for fun, we tested every car seat name out on trial in a road trip. Easy, fast and very enjoyable.',
+    name: 'Riya & Arjun',
+    tag: '88% • Quite the connection',
+  },
+  {
+    quote:
+      'I enjoyed its sheltered and personal generative characteristics as love-making. No ads, no account, just a nice music add I can send to my best friend.',
+    name: 'Sana K.',
+    tag: 'Friends Mode • Group chat favorite',
+  },
+  {
+    quote:
+      'A little calculator loves with zero stress. It felt like a true love calculator soulmate check without anything serious.',
+    name: 'Dev M.',
+    tag: 'Crush Mode • Just for fun',
+  },
+  {
+    quote:
+      "We tried this love calculator on date night and got 94%. It's quick, clean and so much fun to play together.",
+    name: 'Ananya & Kabir',
+    tag: '94% • Made of magic',
+  },
+  {
+    quote:
+      'I love that we got the same love percentage even after swapping our names. My friends and I tested the whole group chat!',
+    name: 'Maya R.',
+    tag: 'Friends Mode • Bestie energy',
   },
 ] as const
 

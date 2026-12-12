@@ -7,7 +7,7 @@ const VISUAL_STAGES = [
   {
     step: 'Step 01',
     title: 'Enter Two Names',
-    caption: 'Pick any two names and select Love, Crush, Dating, Marriage, or Friends mode.',
+    caption: 'Select any two names and set to Love, Crush, Dating, Marriage or Friends mode.',
     visual: (
       <svg
         viewBox="0 0 260 150"
@@ -32,7 +32,8 @@ const VISUAL_STAGES = [
   {
     step: 'Step 02',
     title: 'Clean, Sort & Hash',
-    caption: 'Characters are standardized and sorted alphabetically so name order stays fair.',
+    caption:
+      "Each of these love names is standardised and alphabetised, so that it's an even bet that they're typed in order.",
     visual: (
       <svg
         viewBox="0 0 260 150"
@@ -63,7 +64,7 @@ const VISUAL_STAGES = [
   {
     step: 'Step 03',
     title: 'Instant Compatibility Score',
-    caption: 'Your 0–100% percentage and playful match message appear right on screen.',
+    caption: 'The 0-100% love percentage and a subtext message for the match will appear onscreen.',
     visual: (
       <svg
         viewBox="0 0 260 150"
@@ -103,9 +104,9 @@ export function AboutProcessVisualSection() {
     <div className="bg-surface-soft">
       <Section
         id="about-process"
-        tag="How It Works"
-        title="How LoveMeter Turns Names Into a Score"
-        subtitle="A visual look at the three quick steps running inside your browser every time you calculate."
+        tag="HOW OUR LOVE CALCULATOR WORKS"
+        title="How Our Love Calculator Turns Names Into a Score?"
+        subtitle="Conclusion: Even a glance at the three steps run internally within your web browser when you are accessing a love calculator by name."
       >
         <div className="rounded-[28px] border border-border-soft bg-surface-card p-5 shadow-calculator sm:p-8">
           <div className="grid gap-6 md:grid-cols-3">
@@ -125,7 +126,7 @@ export function AboutProcessVisualSection() {
 
           <div className="mt-7 flex justify-center border-t border-border-soft pt-6">
             <Link href="/how-it-works" className={`${PRIMARY_BUTTON_CLASS} px-7 text-sm sm:text-base`}>
-              <span>Read Full How It Works Guide</span>
+              <span>Read the Full How It Works Guide</span>
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
