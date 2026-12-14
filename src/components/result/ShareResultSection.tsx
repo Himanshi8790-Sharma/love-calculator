@@ -1,4 +1,4 @@
-'use client'
+"use client";
 
 import {
   Check,
@@ -8,67 +8,67 @@ import {
   MessageCircle,
   RotateCcw,
   Share2,
-} from 'lucide-react'
-import Link from 'next/link'
-import { useState } from 'react'
-import { Section } from '@/components/ui/Section'
-import { PRIMARY_BUTTON_CLASS } from '@/data/content'
-import { downloadResultAsPng } from '@/lib/downloadResultCard'
-import type { LoveResultDetails } from '@/lib/resultDetails'
+} from "lucide-react";
+import Link from "next/link";
+import { useState } from "react";
+import { Section } from "@/components/ui/Section";
+import { PRIMARY_BUTTON_CLASS } from "@/data/content";
+import { downloadResultAsPng } from "@/lib/downloadResultCard";
+import type { LoveResultDetails } from "@/lib/resultDetails";
 
 type ShareResultSectionProps = {
-  details: LoveResultDetails
-}
+  details: LoveResultDetails;
+};
 
 export function ShareResultSection({ details }: ShareResultSectionProps) {
-  const [copiedResult, setCopiedResult] = useState(false)
-  const [copiedLink, setCopiedLink] = useState(false)
+  const [copiedResult, setCopiedResult] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
 
   function getShareUrl() {
-    if (typeof window === 'undefined') return ''
-    return window.location.href
+    if (typeof window === "undefined") return "";
+    return window.location.href;
   }
 
   function getShareText() {
-    const traits = details.personalityTraits.map((t) => t.name).join(', ')
-    return `${details.firstName} ♥ ${details.secondName} scored ${details.overallScore}% (${details.bandLabel}!) on LoveMeter (${details.mode} Mode). Couple vibe: ${traits}.`
+    const traits = details.personalityTraits.map((t) => t.name).join(", ");
+    return `${details.firstName} ♥ ${details.secondName} scored ${details.overallScore}% (${details.bandLabel}!) on LoveCalculator (${details.mode} Mode). Couple vibe: ${traits}.`;
   }
 
   async function handleCopyResult() {
-    const shareUrl = getShareUrl()
-    const payload = `${getShareText()}\n${shareUrl}`
+    const shareUrl = getShareUrl();
+    const payload = `${getShareText()}\n${shareUrl}`;
     try {
-      await navigator.clipboard.writeText(payload)
-      setCopiedResult(true)
-      setTimeout(() => setCopiedResult(false), 2200)
+      await navigator.clipboard.writeText(payload);
+      setCopiedResult(true);
+      setTimeout(() => setCopiedResult(false), 2200);
     } catch {
-      setCopiedResult(false)
+      setCopiedResult(false);
     }
   }
 
   async function handleCopyLink() {
-    const shareUrl = getShareUrl()
+    const shareUrl = getShareUrl();
     try {
-      await navigator.clipboard.writeText(shareUrl)
-      setCopiedLink(true)
-      setTimeout(() => setCopiedLink(false), 2200)
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2200);
     } catch {
-      setCopiedLink(false)
+      setCopiedLink(false);
     }
   }
 
   function handleWhatsAppShare() {
-    const url = `https://wa.me/?text=${encodeURIComponent(`${getShareText()} ${getShareUrl()}`)}`
-    window.open(url, '_blank', 'noopener,noreferrer')
+    const url = `https://wa.me/?text=${encodeURIComponent(`${getShareText()} ${getShareUrl()}`)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
   }
 
   function handleFacebookShare() {
-    const url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(getShareUrl())}&quote=${encodeURIComponent(getShareText())}`
-    window.open(url, '_blank', 'noopener,noreferrer')
+    const url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(getShareUrl())}&quote=${encodeURIComponent(getShareText())}`;
+    window.open(url, "_blank", "noopener,noreferrer");
   }
 
   function handleDownloadImage() {
-    downloadResultAsPng(details)
+    downloadResultAsPng(details);
   }
 
   return (
@@ -154,12 +154,12 @@ export function ShareResultSection({ details }: ShareResultSectionProps) {
               <span>Calculate Another Match</span>
             </Link>
             <p className="mt-4 text-xs leading-5 text-ink-muted sm:text-sm">
-              For fun &amp; entertainment only — predictions and compatibility percentages do not
-              represent real-life relationship assessments.
+              For fun &amp; entertainment only — predictions and compatibility
+              percentages do not represent real-life relationship assessments.
             </p>
           </div>
         </div>
       </Section>
     </div>
-  )
+  );
 }

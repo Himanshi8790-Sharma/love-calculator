@@ -1,17 +1,20 @@
-import type { Metadata } from 'next'
-import { Suspense } from 'react'
-import { ResultPageClient, ResultPageFallback } from '@/components/ResultPageClient'
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import {
+  ResultPageClient,
+  ResultPageFallback,
+} from "@/components/ResultPageClient";
 
 export const metadata: Metadata = {
-  title: 'Your Love Score Result | LoveMeter',
+  title: "Your Love Score Result | LoveCalculator",
   description:
-    'View your LoveMeter name compatibility percentage and playful match message.',
-}
+    "View your LoveCalculator name compatibility percentage and playful match message.",
+};
 
 export default function ResultPage() {
   return (
     <Suspense fallback={<ResultPageFallback />}>
       <ResultPageClient />
     </Suspense>
-  )
+  );
 }

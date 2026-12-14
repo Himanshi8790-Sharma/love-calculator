@@ -1,12 +1,12 @@
-import type { Metadata } from 'next'
-import { BlogExplorerClient } from '@/components/blog/BlogExplorerClient'
-import { CtaBannerSection } from '@/components/sections/CtaBannerSection'
+import type { Metadata } from "next";
+import { BlogExplorerClient } from "@/components/blog/BlogExplorerClient";
+import { CtaBannerSection } from "@/components/sections/CtaBannerSection";
 
 export const metadata: Metadata = {
-  title: 'LoveMeter Playbook & Stories | LoveMeter',
+  title: "LoveCalculator Playbook & Stories | LoveCalculator",
   description:
-    'Lighthearted reads on nostalgic schoolyard games, name-matching fun, sign chemistry, and date-night sparks kept clean, quick, and ad-free.',
-}
+    "Lighthearted reads on nostalgic schoolyard games, name-matching fun, sign chemistry, and date-night sparks kept clean, quick, and ad-free.",
+};
 
 export default function BlogPage() {
   return (
@@ -18,5 +18,5 @@ export default function BlogPage() {
         ctaLabel="Try the Love Calculator →"
       />
     </>
-  )
+  );
 }

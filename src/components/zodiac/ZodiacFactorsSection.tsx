@@ -1,34 +1,34 @@
-import { Compass, Flame, HeartHandshake, Sparkles } from 'lucide-react'
-import { Section } from '@/components/ui/Section'
-import { ZODIAC_SYMBOLS } from '@/components/zodiac/ZodiacHeroCalculatorSection'
-import { ZODIAC_SIGNS } from '@/lib/zodiac'
+import { Compass, Flame, HeartHandshake, Sparkles } from "lucide-react";
+import { Section } from "@/components/ui/Section";
+import { ZODIAC_SYMBOLS } from "@/components/zodiac/ZodiacHeroCalculatorSection";
+import { ZODIAC_SIGNS } from "@/lib/zodiac";
 
 const COMPATIBILITY_FACTORS = [
   {
-    title: 'Elemental Synergy',
+    title: "Elemental Synergy",
     description:
-      'Fire harmonizes well with Air, Earth resonates harmoniously with Water, and two signs of the same element are complementary, comfortable, easy.',
+      "Fire harmonizes well with Air, Earth resonates harmoniously with Water, and two signs of the same element are complementary, comfortable, easy.",
     Icon: Flame,
   },
   {
-    title: 'Sun Sign Traits',
+    title: "Sun Sign Traits",
     description:
-      'It is the essence of your confidence, your speaking style and the way you express love in a love match.',
+      "It is the essence of your confidence, your speaking style and the way you express love in a love match.",
     Icon: Sparkles,
   },
   {
-    title: 'Ruling Planets & Energy',
+    title: "Ruling Planets & Energy",
     description:
-      'Venus, Mars, Mercury and the Moon influence romantic pacing, humor and emotional openness.',
+      "Venus, Mars, Mercury and the Moon influence romantic pacing, humor and emotional openness.",
     Icon: Compass,
   },
   {
-    title: 'Trust & Shared Effort',
+    title: "Trust & Shared Effort",
     description:
-      'Sometimes there is value in contrasting signs, even when they are not exactly in opposition. When it comes to a soulmate match, a real love calculator is about effort as well, rather than an emphasis on stars.',
+      "Sometimes there is value in contrasting signs, even when they are not exactly in opposition. When it comes to a soulmate match, a real love calculator is about effort as well, rather than an emphasis on stars.",
     Icon: HeartHandshake,
   },
-] as const
+] as const;
 
 /** Fold 5 visual astrology wheel and explanation of compatibility factors. */
 export function ZodiacFactorsSection() {
@@ -46,20 +46,41 @@ export function ZodiacFactorsSection() {
               viewBox="0 0 320 320"
               className="mx-auto w-full max-w-[300px]"
               role="img"
-              aria-label="Twelve-sign zodiac compatibility wheel showing harmonic geometry in LoveMeter colors"
+              aria-label="Twelve-sign zodiac compatibility wheel showing harmonic geometry in LoveCalculator colors"
             >
-              <circle cx="160" cy="160" r="144" fill="#fffaf9" stroke="#eed8e0" strokeWidth="2" />
-              <circle cx="160" cy="160" r="108" fill="#fcecf2" stroke="#edc6d4" strokeWidth="1.5" />
-              <circle cx="160" cy="160" r="64" fill="#ffffff" stroke="#861b41" strokeWidth="1.5" />
+              <circle
+                cx="160"
+                cy="160"
+                r="144"
+                fill="#fffaf9"
+                stroke="#eed8e0"
+                strokeWidth="2"
+              />
+              <circle
+                cx="160"
+                cy="160"
+                r="108"
+                fill="#fcecf2"
+                stroke="#edc6d4"
+                strokeWidth="1.5"
+              />
+              <circle
+                cx="160"
+                cy="160"
+                r="64"
+                fill="#ffffff"
+                stroke="#861b41"
+                strokeWidth="1.5"
+              />
 
               {ZODIAC_SIGNS.map((sign, index) => {
-                const angleRad = ((index * 30 - 90) * Math.PI) / 180
-                const gx = (160 + Math.cos(angleRad) * 126).toFixed(2)
-                const gy = (160 + Math.sin(angleRad) * 126).toFixed(2)
-                const ix = (160 + Math.cos(angleRad) * 64).toFixed(2)
-                const iy = (160 + Math.sin(angleRad) * 64).toFixed(2)
-                const ox = (160 + Math.cos(angleRad) * 108).toFixed(2)
-                const oy = (160 + Math.sin(angleRad) * 108).toFixed(2)
+                const angleRad = ((index * 30 - 90) * Math.PI) / 180;
+                const gx = (160 + Math.cos(angleRad) * 126).toFixed(2);
+                const gy = (160 + Math.sin(angleRad) * 126).toFixed(2);
+                const ix = (160 + Math.cos(angleRad) * 64).toFixed(2);
+                const iy = (160 + Math.sin(angleRad) * 64).toFixed(2);
+                const ox = (160 + Math.cos(angleRad) * 108).toFixed(2);
+                const oy = (160 + Math.sin(angleRad) * 108).toFixed(2);
                 return (
                   <g key={sign}>
                     <line
@@ -82,7 +103,7 @@ export function ZodiacFactorsSection() {
                       {ZODIAC_SYMBOLS[sign]}
                     </text>
                   </g>
-                )
+                );
               })}
 
               <polygon
@@ -114,8 +135,9 @@ export function ZodiacFactorsSection() {
               </text>
             </svg>
             <p className="mt-4 text-sm text-ink-muted">
-              Elements, traits, and planetary rulers function in tandem in all 12 signs – like a
-              love generator comparing both star signs at the same time.
+              Elements, traits, and planetary rulers function in tandem in all
+              12 signs – like a love generator comparing both star signs at the
+              same time.
             </p>
           </div>
 
@@ -129,12 +151,14 @@ export function ZodiacFactorsSection() {
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <h3 className="mt-4 text-lg font-bold text-ink">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-muted">{description}</p>
+                <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                  {description}
+                </p>
               </article>
             ))}
           </div>
         </div>
       </Section>
     </div>
-  )
+  );
 }

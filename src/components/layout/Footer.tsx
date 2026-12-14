@@ -70,7 +70,7 @@ export function Footer() {
         <div className="mt-10 flex flex-col gap-2 border-t border-white/15 pt-6 text-sm text-white/75 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © <span suppressHydrationWarning>{new Date().getFullYear()}</span>{" "}
-            LoveMeter. Made for the curious.
+            LoveCalculator. Made for the curious.
           </p>
           <p className="text-white/70">For entertainment purposes only.</p>
         </div>

@@ -1,46 +1,46 @@
-import { Gift, Layers, LayoutGrid, Repeat, Share2, Zap } from 'lucide-react'
-import { Section } from '@/components/ui/Section'
+import { Gift, Layers, LayoutGrid, Repeat, Share2, Zap } from "lucide-react";
+import { Section } from "@/components/ui/Section";
 
 const WHY_CHOOSE_ITEMS = [
   {
-    title: 'Free to Use',
-    description: 'Explore every result without a subscription or sign-up.',
+    title: "Free to Use",
+    description: "Explore every result without a subscription or sign-up.",
     Icon: Gift,
   },
   {
-    title: 'Instant Results',
-    description: 'Calculate your love percentage in no time.',
+    title: "Instant Results",
+    description: "Calculate your love percentage in no time.",
     Icon: Zap,
   },
   {
-    title: 'Easy Interface',
-    description: 'An easy and pure mobile, tablet and desktop experience.',
+    title: "Easy Interface",
+    description: "An easy and pure mobile, tablet and desktop experience.",
     Icon: LayoutGrid,
   },
   {
-    title: 'Multiple Modes',
+    title: "Multiple Modes",
     description:
-      'Use just one love calculator to learn more about Love, Crush, Dating, Marriage and Friends.',
+      "Use just one love calculator to learn more about Love, Crush, Dating, Marriage and Friends.",
     Icon: Layers,
   },
   {
-    title: 'Consistent Results',
-    description: 'The same names and mode always return the same score.',
+    title: "Consistent Results",
+    description: "The same names and mode always return the same score.",
     Icon: Repeat,
   },
   {
-    title: 'Fun to Share',
+    title: "Fun to Share",
     description:
-      'Discuss fun outcomes like crush check or truth about a soul mate match with friends or partners.',
+      "Discuss fun outcomes like crush check or truth about a soul mate match with friends or partners.",
     Icon: Share2,
   },
-] as const
+] as const;
 
-/** Fold 4 Why Choose LoveMeter six-card feature showcase. */
+/** Fold 4 Why Choose LoveCalculator six-card feature showcase. */
 export function AboutWhyChooseSection() {
   return (
     <Section
-      id="why-choose-lovemeter"
+      id="why-choose-LoveCalculator"
       tag="WHY CHOOSE OUR LOVE CALCULATOR"
       title="Why People Love Checking Their Score on Our Love Calculator?"
       subtitle="Designed for clarity, rapidity, fun sharing, no clutter."
@@ -54,7 +54,9 @@ export function AboutWhyChooseSection() {
             <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-surface-pill text-brand">
               <Icon className="h-6 w-6" aria-hidden="true" />
             </span>
-            <h3 className="mt-5 text-lg font-bold text-ink sm:text-xl">{title}</h3>
+            <h3 className="mt-5 text-lg font-bold text-ink sm:text-xl">
+              {title}
+            </h3>
             <p className="mt-2 text-sm leading-relaxed text-ink-muted sm:text-[0.9375rem]">
               {description}
             </p>
@@ -62,5 +64,5 @@ export function AboutWhyChooseSection() {
         ))}
       </div>
     </Section>
-  )
+  );
 }

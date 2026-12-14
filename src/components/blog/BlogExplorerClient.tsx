@@ -1,43 +1,55 @@
-'use client'
+"use client";
 
-import { ArrowRight, BookOpen, Calendar, Clock, Search, Sparkles } from 'lucide-react'
-import Link from 'next/link'
-import { useState } from 'react'
-import { BLOG_CATEGORIES, BLOG_POSTS, type BlogCategory } from '@/data/blog'
-import { CONTAINER_CLASS, PRIMARY_BUTTON_CLASS } from '@/data/content'
+import {
+  ArrowRight,
+  BookOpen,
+  Calendar,
+  Clock,
+  Search,
+  Sparkles,
+} from "lucide-react";
+import Link from "next/link";
+import { useState } from "react";
+import { BLOG_CATEGORIES, BLOG_POSTS, type BlogCategory } from "@/data/blog";
+import { CONTAINER_CLASS, PRIMARY_BUTTON_CLASS } from "@/data/content";
 
-type FilterOption = 'All' | BlogCategory
+type FilterOption = "All" | BlogCategory;
 
 const CATEGORY_LABELS: Record<BlogCategory, string> = {
-  'Name Games': 'Name Match',
-  'Zodiac Guides': 'Star Signs',
-  'Love Tips': 'Date Ideas',
-}
+  "Name Games": "Name Match",
+  "Zodiac Guides": "Star Signs",
+  "Love Tips": "Date Ideas",
+};
 
 /** Blog hero with search/category filtering plus featured & grid article listing. */
 export function BlogExplorerClient() {
-  const [selectedCategory, setSelectedCategory] = useState<FilterOption>('All')
-  const [query, setQuery] = useState('')
+  const [selectedCategory, setSelectedCategory] = useState<FilterOption>("All");
+  const [query, setQuery] = useState("");
 
-  const normalizedQuery = query.trim().toLowerCase()
+  const normalizedQuery = query.trim().toLowerCase();
 
   const filteredPosts = BLOG_POSTS.filter((post) => {
-    const matchesCategory = selectedCategory === 'All' || post.category === selectedCategory
+    const matchesCategory =
+      selectedCategory === "All" || post.category === selectedCategory;
     const matchesQuery =
       !normalizedQuery ||
       post.title.toLowerCase().includes(normalizedQuery) ||
       post.excerpt.toLowerCase().includes(normalizedQuery) ||
-      post.category.toLowerCase().includes(normalizedQuery)
-    return matchesCategory && matchesQuery
-  })
+      post.category.toLowerCase().includes(normalizedQuery);
+    return matchesCategory && matchesQuery;
+  });
 
   const showFeaturedSpotlight =
-    selectedCategory === 'All' && !normalizedQuery && filteredPosts.some((p) => p.featured)
+    selectedCategory === "All" &&
+    !normalizedQuery &&
+    filteredPosts.some((p) => p.featured);
 
-  const featuredPost = showFeaturedSpotlight ? filteredPosts.find((p) => p.featured) : undefined
+  const featuredPost = showFeaturedSpotlight
+    ? filteredPosts.find((p) => p.featured)
+    : undefined;
   const gridPosts = featuredPost
     ? filteredPosts.filter((p) => p.slug !== featuredPost.slug)
-    : filteredPosts
+    : filteredPosts;
 
   return (
     <>
@@ -51,13 +63,16 @@ export function BlogExplorerClient() {
             </span>
 
             <h1 className="mt-5 text-3xl font-extrabold leading-tight tracking-[-0.03em] text-ink sm:text-5xl">
-              LoveMeter{' '}
-              <em className="font-semibold italic text-brand-accent">Playbook &amp; Stories</em>
+              LoveCalculator{" "}
+              <em className="font-semibold italic text-brand-accent">
+                Playbook &amp; Stories
+              </em>
             </h1>
 
             <p className="mx-auto mt-4 max-w-[56ch] text-base leading-relaxed text-ink-muted sm:text-[1.0625rem]">
-              Lighthearted reads on nostalgic schoolyard games, name-matching fun, sign chemistry,
-              and date-night sparks kept clean, quick, and ad-free.
+              Lighthearted reads on nostalgic schoolyard games, name-matching
+              fun, sign chemistry, and date-night sparks kept clean, quick, and
+              ad-free.
             </p>
 
             {/* Search Input */}
@@ -80,8 +95,8 @@ export function BlogExplorerClient() {
 
             {/* Category Pills */}
             <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-              {(['All', ...BLOG_CATEGORIES] as const).map((category) => {
-                const active = selectedCategory === category
+              {(["All", ...BLOG_CATEGORIES] as const).map((category) => {
+                const active = selectedCategory === category;
                 return (
                   <button
                     key={category}
@@ -90,13 +105,15 @@ export function BlogExplorerClient() {
                     aria-pressed={active}
                     className={`min-h-10 rounded-full px-4 text-xs font-semibold transition sm:text-sm ${
                       active
-                        ? 'bg-brand text-white shadow-sm'
-                        : 'border border-border-soft bg-surface-card text-ink hover:border-brand/40 hover:bg-surface-tint'
+                        ? "bg-brand text-white shadow-sm"
+                        : "border border-border-soft bg-surface-card text-ink hover:border-brand/40 hover:bg-surface-tint"
                     }`}
                   >
-                    {category === 'All' ? 'All Posts' : CATEGORY_LABELS[category]}
+                    {category === "All"
+                      ? "All Posts"
+                      : CATEGORY_LABELS[category]}
                   </button>
-                )
+                );
               })}
             </div>
           </div>
@@ -141,7 +158,10 @@ export function BlogExplorerClient() {
 
                   <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border-soft pt-5">
                     <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted sm:text-sm">
-                      <Calendar className="size-3.5 text-brand" aria-hidden="true" />
+                      <Calendar
+                        className="size-3.5 text-brand"
+                        aria-hidden="true"
+                      />
                       {featuredPost.publishedAt}
                     </span>
 
@@ -165,7 +185,10 @@ export function BlogExplorerClient() {
                         key={item}
                         className="flex items-start gap-2.5 rounded-2xl border border-border-soft bg-surface-card p-3.5 text-xs leading-relaxed text-ink sm:text-sm"
                       >
-                        <span className="mt-1 size-2 shrink-0 rounded-full bg-brand" aria-hidden="true" />
+                        <span
+                          className="mt-1 size-2 shrink-0 rounded-full bg-brand"
+                          aria-hidden="true"
+                        />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -194,12 +217,17 @@ export function BlogExplorerClient() {
                     </div>
 
                     <h2 className="mt-4 text-xl font-bold leading-snug text-ink">
-                      <Link href={`/blog/${post.slug}`} className="transition hover:text-brand">
+                      <Link
+                        href={`/blog/${post.slug}`}
+                        className="transition hover:text-brand"
+                      >
                         {post.title}
                       </Link>
                     </h2>
 
-                    <p className="mt-2.5 text-sm leading-6 text-ink-muted">{post.excerpt}</p>
+                    <p className="mt-2.5 text-sm leading-6 text-ink-muted">
+                      {post.excerpt}
+                    </p>
                   </div>
 
                   <div className="mt-6 flex items-center justify-between gap-3 border-t border-border-soft pt-4 text-xs sm:text-sm">
@@ -218,15 +246,18 @@ export function BlogExplorerClient() {
           ) : (
             !featuredPost && (
               <div className="mx-auto max-w-md rounded-3xl border border-border-soft bg-surface-card p-8 text-center shadow-card">
-                <p className="text-lg font-bold text-ink">No matching articles found</p>
+                <p className="text-lg font-bold text-ink">
+                  No matching articles found
+                </p>
                 <p className="mt-2 text-sm text-ink-muted">
-                  Try clearing your search or switching back to all blog categories.
+                  Try clearing your search or switching back to all blog
+                  categories.
                 </p>
                 <button
                   type="button"
                   onClick={() => {
-                    setSelectedCategory('All')
-                    setQuery('')
+                    setSelectedCategory("All");
+                    setQuery("");
                   }}
                   className={`${PRIMARY_BUTTON_CLASS} mt-5 px-6 text-sm`}
                 >
@@ -238,5 +269,5 @@ export function BlogExplorerClient() {
         </div>
       </section>
     </>
-  )
+  );
 }

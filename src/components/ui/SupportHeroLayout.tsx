@@ -1,36 +1,36 @@
-import { ArrowRight, Sparkles, type LucideIcon } from 'lucide-react'
-import Link from 'next/link'
-import { CONTAINER_CLASS } from '@/data/content'
+import { ArrowRight, Sparkles, type LucideIcon } from "lucide-react";
+import Link from "next/link";
+import { CONTAINER_CLASS } from "@/data/content";
 
 export type SupportTopicPill = {
-  code: string
-  label: string
-  href: string
-}
+  code: string;
+  label: string;
+  href: string;
+};
 
 export type SupportQuickLink = {
-  title: string
-  subtitle: string
-  href: string
-  Icon: LucideIcon
-}
+  title: string;
+  subtitle: string;
+  href: string;
+  Icon: LucideIcon;
+};
 
 type SupportHeroLayoutProps = {
-  badgeLabel: string
-  BadgeIcon: LucideIcon
-  headingLine1: string
-  headingAccent: string
-  description: string
-  topicsHeading: string
-  topics: readonly SupportTopicPill[]
-  cardTitle: string
-  cardSubtitle: string
-  CardHeaderIcon: LucideIcon
-  quickLinks: readonly SupportQuickLink[]
-  footerNote: string
-}
+  badgeLabel: string;
+  BadgeIcon: LucideIcon;
+  headingLine1: string;
+  headingAccent: string;
+  description: string;
+  topicsHeading: string;
+  topics: readonly SupportTopicPill[];
+  cardTitle: string;
+  cardSubtitle: string;
+  CardHeaderIcon: LucideIcon;
+  quickLinks: readonly SupportQuickLink[];
+  footerNote: string;
+};
 
-/** Shared Help-Center style hero section themed to LoveMeter's rose-cream palette. */
+/** Shared Help-Center style hero section themed to LoveCalculator's rose-cream palette. */
 export function SupportHeroLayout({
   badgeLabel,
   BadgeIcon,
@@ -102,11 +102,18 @@ export function SupportHeroLayout({
                   <CardHeaderIcon className="size-5" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <h2 className="truncate text-lg font-bold text-ink">{cardTitle}</h2>
-                  <p className="truncate text-xs text-ink-muted sm:text-sm">{cardSubtitle}</p>
+                  <h2 className="truncate text-lg font-bold text-ink">
+                    {cardTitle}
+                  </h2>
+                  <p className="truncate text-xs text-ink-muted sm:text-sm">
+                    {cardSubtitle}
+                  </p>
                 </div>
               </div>
-              <Sparkles className="size-5 shrink-0 text-brand-accent" aria-hidden="true" />
+              <Sparkles
+                className="size-5 shrink-0 text-brand-accent"
+                aria-hidden="true"
+              />
             </div>
 
             <div className="mt-5 space-y-3">
@@ -124,7 +131,9 @@ export function SupportHeroLayout({
                       <p className="truncate text-sm font-bold text-ink sm:text-[0.9375rem]">
                         {title}
                       </p>
-                      <p className="truncate text-xs text-ink-muted">{subtitle}</p>
+                      <p className="truncate text-xs text-ink-muted">
+                        {subtitle}
+                      </p>
                     </div>
                   </div>
                   <ArrowRight
@@ -143,5 +152,5 @@ export function SupportHeroLayout({
         </div>
       </div>
     </section>
-  )
+  );
 }

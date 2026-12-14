@@ -1,4 +1,4 @@
-import { CONTAINER_CLASS } from '@/data/content'
+import { CONTAINER_CLASS } from "@/data/content";
 
 /** Fold 2 Our Story section featuring left editorial illustration and right narrative. */
 export function AboutStorySection() {
@@ -14,14 +14,26 @@ export function AboutStorySection() {
               viewBox="0 0 440 340"
               className="mx-auto w-full max-w-[440px]"
               role="img"
-              aria-label="Illustrated story card showing two names connecting inside LoveMeter with a 94 percent compatibility glow"
+              aria-label="Illustrated story card showing two names connecting inside LoveCalculator with a 94 percent compatibility glow"
             >
               <defs>
-                <linearGradient id="storyCardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <linearGradient
+                  id="storyCardGrad"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
                   <stop offset="0%" stopColor="#ffffff" />
                   <stop offset="100%" stopColor="#fff7fa" />
                 </linearGradient>
-                <linearGradient id="storyHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <linearGradient
+                  id="storyHeartGrad"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
                   <stop offset="0%" stopColor="#a12651" />
                   <stop offset="100%" stopColor="#761738" />
                 </linearGradient>
@@ -41,7 +53,15 @@ export function AboutStorySection() {
                 strokeWidth="2"
               />
 
-              <rect x="76" y="64" width="124" height="44" rx="14" fill="#fff1f6" stroke="#edc6d4" />
+              <rect
+                x="76"
+                y="64"
+                width="124"
+                height="44"
+                rx="14"
+                fill="#fff1f6"
+                stroke="#edc6d4"
+              />
               <text
                 x="138"
                 y="91"
@@ -53,7 +73,15 @@ export function AboutStorySection() {
                 Ananya
               </text>
 
-              <rect x="240" y="64" width="124" height="44" rx="14" fill="#fff1f6" stroke="#edc6d4" />
+              <rect
+                x="240"
+                y="64"
+                width="124"
+                height="44"
+                rx="14"
+                fill="#fff1f6"
+                stroke="#edc6d4"
+              />
               <text
                 x="302"
                 y="91"
@@ -75,7 +103,14 @@ export function AboutStorySection() {
                 strokeDasharray="4 3"
               />
 
-              <circle cx="220" cy="176" r="54" fill="#fcecf2" stroke="#edc6d4" strokeWidth="2" />
+              <circle
+                cx="220"
+                cy="176"
+                r="54"
+                fill="#fcecf2"
+                stroke="#edc6d4"
+                strokeWidth="2"
+              />
               <path
                 d="M220 206 C220 206 184 183 184 159 C184 147 193 139 204 139 C211 139 217 143 220 148 C223 143 229 139 236 139 C247 139 256 147 256 159 C256 183 220 206 220 206 Z"
                 fill="url(#storyHeartGrad)"
@@ -91,7 +126,14 @@ export function AboutStorySection() {
                 94%
               </text>
 
-              <rect x="96" y="246" width="248" height="36" rx="18" fill="#861b41" />
+              <rect
+                x="96"
+                y="246"
+                width="248"
+                height="36"
+                rx="18"
+                fill="#861b41"
+              />
               <text
                 x="220"
                 y="269"
@@ -112,44 +154,57 @@ export function AboutStorySection() {
             OUR LOVE CALCULATOR STORY
           </p>
           <h2 className="mt-2.5 text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl">
-            How the LoveMeter Love Calculator Started With One Simple Idea?
+            How the LoveCalculator Love Calculator Started With One Simple Idea?
           </h2>
 
           <div className="mt-5 space-y-4 text-base leading-relaxed text-ink-muted">
             <p>
-              Remember writing two names in the corner of a school notebook and crossing out
-              matching letters to play FLAMES with friends? While searching for a modern love
-              calculator, there were many love calculators with pop-ups, random numbers that changed
-              with each click, or they were broken.
+              Remember writing two names in the corner of a school notebook and
+              crossing out matching letters to play FLAMES with friends? While
+              searching for a modern love calculator, there were many love
+              calculators with pop-ups, random numbers that changed with each
+              click, or they were broken.
             </p>
             <p>
-              <strong className="font-semibold text-ink">LoveMeter</strong> was created to
-              reintroduce this light-hearted magic, not in an overwhelming way, but in a relaxed and
-              clean manner. Each love name comparison is known only to your own browser session and
-              always provides exactly the same &ldquo;repeatable&rdquo; score when you swap the
-              two names. It&apos;s a straightforward love maker for crushes, couples and pals, and
-              functions perfectly on mobile and desktop devices. Whether it&apos;s a little
-              calculator love or a true love calculator soulmate check, it&apos;s intended to be
-              enjoyable initially.
+              <strong className="font-semibold text-ink">LoveCalculator</strong>{" "}
+              was created to reintroduce this light-hearted magic, not in an
+              overwhelming way, but in a relaxed and clean manner. Each love
+              name comparison is known only to your own browser session and
+              always provides exactly the same &ldquo;repeatable&rdquo; score
+              when you swap the two names. It&apos;s a straightforward love
+              maker for crushes, couples and pals, and functions perfectly on
+              mobile and desktop devices. Whether it&apos;s a little calculator
+              love or a true love calculator soulmate check, it&apos;s intended
+              to be enjoyable initially.
             </p>
           </div>
 
           <div className="mt-7 grid grid-cols-3 gap-3 sm:gap-4">
             <div className="rounded-2xl border border-border-soft bg-surface-card p-3.5 text-center shadow-card sm:p-4">
               <p className="text-xl font-extrabold text-brand sm:text-2xl">0</p>
-              <p className="mt-1 text-xs font-medium text-ink-muted sm:text-sm">Data Saved</p>
+              <p className="mt-1 text-xs font-medium text-ink-muted sm:text-sm">
+                Data Saved
+              </p>
             </div>
             <div className="rounded-2xl border border-border-soft bg-surface-card p-3.5 text-center shadow-card sm:p-4">
-              <p className="text-xl font-extrabold text-brand sm:text-2xl">&lt;1s</p>
-              <p className="mt-1 text-xs font-medium text-ink-muted sm:text-sm">Instant Match</p>
+              <p className="text-xl font-extrabold text-brand sm:text-2xl">
+                &lt;1s
+              </p>
+              <p className="mt-1 text-xs font-medium text-ink-muted sm:text-sm">
+                Instant Match
+              </p>
             </div>
             <div className="rounded-2xl border border-border-soft bg-surface-card p-3.5 text-center shadow-card sm:p-4">
-              <p className="text-xl font-extrabold text-brand sm:text-2xl">100%</p>
-              <p className="mt-1 text-xs font-medium text-ink-muted sm:text-sm">Repeatable</p>
+              <p className="text-xl font-extrabold text-brand sm:text-2xl">
+                100%
+              </p>
+              <p className="mt-1 text-xs font-medium text-ink-muted sm:text-sm">
+                Repeatable
+              </p>
             </div>
           </div>
         </div>
       </div>
     </section>
-  )
+  );
 }

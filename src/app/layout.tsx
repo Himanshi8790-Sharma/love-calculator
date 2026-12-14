@@ -1,21 +1,21 @@
-import type { Metadata } from 'next'
-import { Footer } from '@/components/layout/Footer'
-import { Header } from '@/components/layout/Header'
-import './globals.css'
+import type { Metadata } from "next";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import "./globals.css";
 
 export const metadata: Metadata = {
-  title: 'Love Calculator by Name | Free Love Percentage Test',
+  title: "Love Calculator by Name | Free Love Percentage Test",
   description:
-    'Try LoveMeter’s free Love Calculator by Name. Enter two names to get an instant love percentage and a playful match message, just for fun.',
+    "Try LoveCalculator’s free Love Calculator by Name. Enter two names to get an instant love percentage and a playful match message, just for fun.",
   icons: {
-    icon: '/favicon.png',
+    icon: "/favicon.png",
   },
-}
+};
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode
+  children: React.ReactNode;
 }>) {
   return (
     <html lang="en">
@@ -27,5 +27,5 @@ export default function RootLayout({
         </div>
       </body>
     </html>
-  )
+  );
 }

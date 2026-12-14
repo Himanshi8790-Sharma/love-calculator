@@ -1,39 +1,42 @@
-import Link from 'next/link'
-import { ArrowRight, Gem, Heart, HeartHandshake, Users } from 'lucide-react'
-import { Section } from '@/components/ui/Section'
+import Link from "next/link";
+import { ArrowRight, Gem, Heart, HeartHandshake, Users } from "lucide-react";
+import { Section } from "@/components/ui/Section";
 
 const LOVE_MODES = [
   {
-    name: 'Crush Mode',
-    description: 'Check a playful love percentage with the person who caught your eye.',
-    ctaLabel: 'Explore Crush Mode',
-    href: '/calculator?mode=crush',
+    name: "Crush Mode",
+    description:
+      "Check a playful love percentage with the person who caught your eye.",
+    ctaLabel: "Explore Crush Mode",
+    href: "/calculator?mode=crush",
     Icon: Heart,
   },
   {
-    name: 'Dating Mode',
-    description: 'Enter both love name fields and see your dating name match.',
-    ctaLabel: 'Explore Dating Mode',
-    href: '/calculator?mode=dating',
+    name: "Dating Mode",
+    description: "Enter both love name fields and see your dating name match.",
+    ctaLabel: "Explore Dating Mode",
+    href: "/calculator?mode=dating",
     Icon: HeartHandshake,
   },
   {
-    name: 'Marriage Mode',
-    description: 'Find a fun marriage match with our true love calculator soulmate score.',
-    ctaLabel: 'Explore Marriage Mode',
-    href: '/calculator?mode=marriage',
+    name: "Marriage Mode",
+    description:
+      "Find a fun marriage match with our true love calculator soulmate score.",
+    ctaLabel: "Explore Marriage Mode",
+    href: "/calculator?mode=marriage",
     Icon: Gem,
   },
   {
-    name: 'Friends Mode',
-    description: 'Test your friendship name match with the love generator and see your bestie score.',
-    ctaLabel: 'Explore Friends Mode',
-    href: '/calculator?mode=friendship',
+    name: "Friends Mode",
+    description:
+      "Test your friendship name match with the love generator and see your bestie score.",
+    ctaLabel: "Explore Friends Mode",
+    href: "/calculator?mode=friendship",
     Icon: Users,
   },
-] as const
+] as const;
 
-/** Fold 5 four-card showcase for LoveMeter calculation modes. */
+/** Fold 5 four-card showcase for LoveCalculator calculation modes. */
 export function HowItWorksModesSection() {
   return (
     <div className="bg-surface-soft">
@@ -55,7 +58,9 @@ export function HowItWorksModesSection() {
                 </span>
 
                 <h3 className="mt-5 text-lg font-bold text-ink">{name}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-muted">{description}</p>
+                <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                  {description}
+                </p>
               </div>
 
               <Link
@@ -70,5 +75,5 @@ export function HowItWorksModesSection() {
         </div>
       </Section>
     </div>
-  )
+  );
 }

@@ -1,14 +1,14 @@
-import type { Metadata } from 'next'
-import { FaqHeroSection } from '@/components/faq/FaqHeroSection'
-import { CtaBannerSection } from '@/components/sections/CtaBannerSection'
-import { FaqSection } from '@/components/sections/FaqSection'
-import { FAQ_PAGE_ITEMS } from '@/data/content'
+import type { Metadata } from "next";
+import { FaqHeroSection } from "@/components/faq/FaqHeroSection";
+import { CtaBannerSection } from "@/components/sections/CtaBannerSection";
+import { FaqSection } from "@/components/sections/FaqSection";
+import { FAQ_PAGE_ITEMS } from "@/data/content";
 
 export const metadata: Metadata = {
-  title: 'Love Calculator FAQs | LoveMeter',
+  title: "Love Calculator FAQs | LoveCalculator",
   description:
-    'Find clear answers about our love calculator by name, score bands, browser privacy, zodiac compatibility, and FLAMES.',
-}
+    "Find clear answers about our love calculator by name, score bands, browser privacy, zodiac compatibility, and FLAMES.",
+};
 
 export default function FaqPage() {
   return (
@@ -23,5 +23,5 @@ export default function FaqPage() {
       />
       <CtaBannerSection />
     </>
-  )
+  );
 }

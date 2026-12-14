@@ -1,4 +1,4 @@
-'use client'
+"use client";
 
 import {
   ArrowLeft,
@@ -11,31 +11,33 @@ import {
   List,
   Sparkles,
   User,
-} from 'lucide-react'
-import Link from 'next/link'
-import { useState } from 'react'
-import type { BlogPost } from '@/data/blog'
-import { CONTAINER_CLASS, PRIMARY_BUTTON_CLASS } from '@/data/content'
+} from "lucide-react";
+import Link from "next/link";
+import { useState } from "react";
+import type { BlogPost } from "@/data/blog";
+import { CONTAINER_CLASS, PRIMARY_BUTTON_CLASS } from "@/data/content";
 
 type BlogDetailViewProps = {
-  post: BlogPost
-  relatedPosts: readonly BlogPost[]
-}
+  post: BlogPost;
+  relatedPosts: readonly BlogPost[];
+};
 
 function formatTocLabel(heading: string): string {
-  return heading.replace(/^\d+\.\s*/, '')
+  return heading.replace(/^\d+\.\s*/, "");
 }
 
 /** Clean editorial blog detail view with left TOC sidebar, right article body, and related guides. */
 export function BlogDetailView({ post, relatedPosts }: BlogDetailViewProps) {
-  const [copied, setCopied] = useState(false)
-  const [activeSectionId, setActiveSectionId] = useState<string>(post.sections[0]?.id ?? '')
+  const [copied, setCopied] = useState(false);
+  const [activeSectionId, setActiveSectionId] = useState<string>(
+    post.sections[0]?.id ?? "",
+  );
 
   async function handleCopyLink() {
     try {
-      await navigator.clipboard.writeText(window.location.href)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
     } catch {
       // Clipboard API unavailable
     }
@@ -100,17 +102,23 @@ export function BlogDetailView({ post, relatedPosts }: BlogDetailViewProps) {
               {/* Structured Table of Contents Card */}
               <div className="rounded-[24px] border border-border-soft bg-surface-card p-6 shadow-card">
                 <div className="flex items-center gap-2.5 border-b border-border-soft pb-3.5">
-                  <List className="size-4 shrink-0 text-ink" aria-hidden="true" />
+                  <List
+                    className="size-4 shrink-0 text-ink"
+                    aria-hidden="true"
+                  />
                   <p className="text-xs font-extrabold tracking-[0.08em] text-ink uppercase">
                     Table of Contents
                   </p>
                 </div>
 
-                <nav aria-label="Table of contents" className="mt-4 space-y-2.5">
+                <nav
+                  aria-label="Table of contents"
+                  className="mt-4 space-y-2.5"
+                >
                   {post.sections.map((section, index) => {
-                    const num = String(index + 1).padStart(2, '0')
-                    const label = formatTocLabel(section.heading)
-                    const isActive = activeSectionId === section.id
+                    const num = String(index + 1).padStart(2, "0");
+                    const label = formatTocLabel(section.heading);
+                    const isActive = activeSectionId === section.id;
 
                     return (
                       <div key={section.id} className="space-y-2">
@@ -119,13 +127,13 @@ export function BlogDetailView({ post, relatedPosts }: BlogDetailViewProps) {
                           onClick={() => setActiveSectionId(section.id)}
                           className={`flex items-start gap-3 rounded-2xl px-3.5 py-2.5 text-sm leading-snug transition ${
                             isActive
-                              ? 'border border-border-badge bg-surface-tint/65 font-bold text-brand shadow-xs'
-                              : 'border border-transparent font-medium text-ink hover:bg-surface-tint/50 hover:text-brand'
+                              ? "border border-border-badge bg-surface-tint/65 font-bold text-brand shadow-xs"
+                              : "border border-transparent font-medium text-ink hover:bg-surface-tint/50 hover:text-brand"
                           }`}
                         >
                           <span
                             className={`mt-0.5 shrink-0 font-mono text-xs font-bold tabular-nums ${
-                              isActive ? 'text-brand' : 'text-ink-muted/75'
+                              isActive ? "text-brand" : "text-ink-muted/75"
                             }`}
                           >
                             {num}
@@ -133,35 +141,41 @@ export function BlogDetailView({ post, relatedPosts }: BlogDetailViewProps) {
                           <span className="min-w-0">{label}</span>
                         </a>
 
-                        {section.tocSubitems && section.tocSubitems.length > 0 && (
-                          <ul className="space-y-2 pl-9 pr-2 pt-0.5 text-xs leading-relaxed text-ink-muted sm:text-[0.8125rem]">
-                            {section.tocSubitems.map((subitem) => (
-                              <li key={subitem} className="flex items-start gap-2.5">
-                                <span
-                                  className="mt-1.5 size-1.5 shrink-0 rounded-full bg-border-badge"
-                                  aria-hidden="true"
-                                />
-                                <a
-                                  href={`#${section.id}`}
-                                  onClick={() => setActiveSectionId(section.id)}
-                                  className="transition hover:text-brand"
+                        {section.tocSubitems &&
+                          section.tocSubitems.length > 0 && (
+                            <ul className="space-y-2 pl-9 pr-2 pt-0.5 text-xs leading-relaxed text-ink-muted sm:text-[0.8125rem]">
+                              {section.tocSubitems.map((subitem) => (
+                                <li
+                                  key={subitem}
+                                  className="flex items-start gap-2.5"
                                 >
-                                  {subitem}
-                                </a>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
+                                  <span
+                                    className="mt-1.5 size-1.5 shrink-0 rounded-full bg-border-badge"
+                                    aria-hidden="true"
+                                  />
+                                  <a
+                                    href={`#${section.id}`}
+                                    onClick={() =>
+                                      setActiveSectionId(section.id)
+                                    }
+                                    className="transition hover:text-brand"
+                                  >
+                                    {subitem}
+                                  </a>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
                       </div>
-                    )
+                    );
                   })}
                 </nav>
               </div>
 
-              {/* Try LoveMeter Card */}
+              {/* Try LoveCalculator Card */}
               {/* <div className="rounded-[24px] border border-border-soft bg-surface-tint p-6 shadow-card">
                 <p className="text-xs font-bold tracking-[0.08em] text-brand uppercase">
-                  Try LoveMeter
+                  Try LoveCalculator
                 </p>
                 <h2 className="mt-2 text-xl font-bold text-ink">Ready to Test Your Score?</h2>
                 <p className="mt-2 text-sm leading-6 text-ink-muted">
@@ -286,7 +300,7 @@ export function BlogDetailView({ post, relatedPosts }: BlogDetailViewProps) {
                   Keep Reading
                 </p>
                 <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-                  More From the LoveMeter Blog
+                  More From the LoveCalculator Blog
                 </h2>
               </div>
               <Link
@@ -312,11 +326,16 @@ export function BlogDetailView({ post, relatedPosts }: BlogDetailViewProps) {
                       <span className="text-ink-muted">{item.readTime}</span>
                     </div>
                     <h3 className="mt-4 text-lg font-bold leading-snug text-ink">
-                      <Link href={`/blog/${item.slug}`} className="hover:text-brand">
+                      <Link
+                        href={`/blog/${item.slug}`}
+                        className="hover:text-brand"
+                      >
                         {item.title}
                       </Link>
                     </h3>
-                    <p className="mt-2 text-sm leading-6 text-ink-muted">{item.excerpt}</p>
+                    <p className="mt-2 text-sm leading-6 text-ink-muted">
+                      {item.excerpt}
+                    </p>
                   </div>
 
                   <Link
@@ -333,5 +352,5 @@ export function BlogDetailView({ post, relatedPosts }: BlogDetailViewProps) {
         </section>
       )}
     </>
-  )
+  );
 }

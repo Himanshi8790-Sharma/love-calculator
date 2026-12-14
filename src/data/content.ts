@@ -363,18 +363,19 @@ export const FLAMES_FAQ_ITEMS = [
 
 export const ABOUT_FAQ_ITEMS = [
   {
-    question: "What is LoveMeter and who is this love calculator made for?",
+    question:
+      "What is LoveCalculator and who is this love calculator made for?",
     answer:
-      "LoveMeter is a free love calculator for those who like a namer playful. It was created for crushes, couples, friends, and curious visitors who want a quick laugh, some fun to get them going for the date, or just a bit of nostalgia. Customers can use one of a few love calculators, a zodiac match or old school FLAMES.",
+      "LoveCalculator is a free love calculator for those who like a namer playful. It was created for crushes, couples, friends, and curious visitors who want a quick laugh, some fun to get them going for the date, or just a bit of nostalgia. Customers can use one of a few love calculators, a zodiac match or old school FLAMES.",
   },
   {
     question:
-      "Do I need to sign up or share personal details to use LoveMeter?",
+      "Do I need to sign up or share personal details to use LoveCalculator?",
     answer:
       "No. No account, subscription, or sign-up is needed. It takes just 2 names and the press of the calculate button and you will see your love percentage.",
   },
   {
-    question: "Are the love names I enter saved on LoveMeter servers?",
+    question: "Are the love names I enter saved on LoveCalculator servers?",
     answer:
       "No. Your names are only handled during one session of your browser and will never be stored, logged or shared. The love calculator isn't going to remember your names when you're outside of their page.",
   },

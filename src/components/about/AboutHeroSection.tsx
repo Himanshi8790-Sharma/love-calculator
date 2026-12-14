@@ -1,12 +1,20 @@
-import { ArrowDown, ArrowRight, Heart, Lock, Sparkles } from 'lucide-react'
-import Link from 'next/link'
-import { CONTAINER_CLASS, PRIMARY_BUTTON_CLASS } from '@/data/content'
+import { ArrowDown, ArrowRight, Heart, Lock, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { CONTAINER_CLASS, PRIMARY_BUTTON_CLASS } from "@/data/content";
 
 const BRAND_STATS = [
-  { label: '100% Free', detail: 'No sign-ups or subscriptions', Icon: Heart },
-  { label: 'Private by Design', detail: 'Processed cleanly in your browser', Icon: Lock },
-  { label: '7+ Fun Tools', detail: 'Love, Crush, Zodiac & FLAMES', Icon: Sparkles },
-] as const
+  { label: "100% Free", detail: "No sign-ups or subscriptions", Icon: Heart },
+  {
+    label: "Private by Design",
+    detail: "Processed cleanly in your browser",
+    Icon: Lock,
+  },
+  {
+    label: "7+ Fun Tools",
+    detail: "Love, Crush, Zodiac & FLAMES",
+    Icon: Sparkles,
+  },
+] as const;
 
 /** Fold 1 hero brand introduction section for the About Us page. */
 export function AboutHeroSection() {
@@ -20,7 +28,10 @@ export function AboutHeroSection() {
       >
         <div className="min-w-0">
           <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-border-badge bg-white/80 px-4 py-1.5 text-xs font-bold tracking-[0.06em] text-brand uppercase sm:text-sm">
-            <Heart className="size-3.5 shrink-0 fill-brand text-brand" aria-hidden="true" />
+            <Heart
+              className="size-3.5 shrink-0 fill-brand text-brand"
+              aria-hidden="true"
+            />
             <span>ABOUT OUR LOVE CALCULATOR</span>
           </span>
 
@@ -28,19 +39,25 @@ export function AboutHeroSection() {
             id="about-hero-heading"
             className="mt-4 break-words text-3xl font-extrabold leading-tight tracking-[-0.025em] text-ink sm:text-4xl lg:text-[2.75rem]"
           >
-            Bringing{' '}
-            <em className="font-semibold italic text-brand-accent">Playful Spark</em> to Every
-            Love Calculator Name &amp; Connection
+            Bringing{" "}
+            <em className="font-semibold italic text-brand-accent">
+              Playful Spark
+            </em>{" "}
+            to Every Love Calculator Name &amp; Connection
           </h1>
 
           <p className="mt-4 max-w-[58ch] text-base leading-relaxed text-ink-muted sm:text-[1.0625rem]">
-            LoveMeter is a free love calculator for quick laughs, cozy date night icebreakers and
-            name games with a flashback. Love calculators like Instant Love, any zodiac sign, or
-            classic FLAMES are smooth, no clutter, no ads, no sign-up gate.
+            LoveCalculator is a free love calculator for quick laughs, cozy date
+            night icebreakers and name games with a flashback. Love calculators
+            like Instant Love, any zodiac sign, or classic FLAMES are smooth, no
+            clutter, no ads, no sign-up gate.
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-3.5">
-            <Link href="/calculator" className={`${PRIMARY_BUTTON_CLASS} px-7 text-sm sm:text-base`}>
+            <Link
+              href="/calculator"
+              className={`${PRIMARY_BUTTON_CLASS} px-7 text-sm sm:text-base`}
+            >
               <span>Try the Love Calculator</span>
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
@@ -62,8 +79,8 @@ export function AboutHeroSection() {
             Built for Lighthearted Joy &amp; Everyday Curiosity
           </h2>
           <p className="mt-2 text-sm leading-6 text-ink-muted">
-            A Love Name message you submit from LoveMeter adheres to 3 rules, ensuring your Love
-            percentage is Hot, Snappy, and Respectful.
+            A Love Name message you submit from LoveCalculator adheres to 3
+            rules, ensuring your Love percentage is Hot, Snappy, and Respectful.
           </p>
 
           <div className="mt-6 space-y-3">
@@ -76,7 +93,9 @@ export function AboutHeroSection() {
                   <Icon className="size-5" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-sm font-bold text-ink sm:text-base">{label}</p>
+                  <p className="text-sm font-bold text-ink sm:text-base">
+                    {label}
+                  </p>
                   <p className="text-xs text-ink-muted sm:text-sm">{detail}</p>
                 </div>
               </div>
@@ -85,5 +104,5 @@ export function AboutHeroSection() {
         </div>
       </div>
     </section>
-  )
+  );
 }

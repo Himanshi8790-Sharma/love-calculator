@@ -1,34 +1,41 @@
-'use client'
+"use client";
 
-import { Check, Copy, Headphones, Mail, MessageSquare, Sparkles } from 'lucide-react'
-import { useState } from 'react'
-import { ContactFormCard } from '@/components/ContactFormCard'
-import { CONTAINER_CLASS } from '@/data/content'
+import {
+  Check,
+  Copy,
+  Headphones,
+  Mail,
+  MessageSquare,
+  Sparkles,
+} from "lucide-react";
+import { useState } from "react";
+import { ContactFormCard } from "@/components/ContactFormCard";
+import { CONTAINER_CLASS } from "@/data/content";
 
-const CONTACT_EMAIL = 'hello@lovecalculatorname.com.co'
+const CONTACT_EMAIL = "hello@lovecalculatorname.com.co";
 
 const LEFT_ITEMS = [
   {
-    title: 'Questions & Support',
-    description: 'Get help with any love calculator question',
+    title: "Questions & Support",
+    description: "Get help with any love calculator question",
     Icon: MessageSquare,
   },
   {
-    title: 'Ideas & Feedback',
-    description: 'Your ideas help us improve',
+    title: "Ideas & Feedback",
+    description: "Your ideas help us improve",
     Icon: Sparkles,
   },
-] as const
+] as const;
 
 /** Fold 2 split contact section with dark burgundy conversation card on left and form card on right. */
 export function ContactSplitSection() {
-  const [copied, setCopied] = useState(false)
+  const [copied, setCopied] = useState(false);
 
   async function handleCopyEmail() {
     try {
-      await navigator.clipboard.writeText(CONTACT_EMAIL)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
     } catch {
       // Clipboard API unavailable
     }
@@ -57,12 +64,15 @@ export function ContactSplitSection() {
 
             <h2 className="mt-6 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
               <span className="block">Let&apos;s Start a</span>
-              <span className="block font-semibold italic text-surface-soft">Conversation.</span>
+              <span className="block font-semibold italic text-surface-soft">
+                Conversation.
+              </span>
             </h2>
 
             <p className="mt-4 max-w-[38ch] text-sm leading-relaxed text-white/85 sm:text-base">
-              Have a question about our love calculator or something to share? We&apos;re here to
-              listen, help and make your LoveMeter experience better.
+              Have a question about our love calculator or something to share?
+              We&apos;re here to listen, help and make your LoveCalculator
+              experience better.
             </p>
 
             <div className="mt-7 space-y-4">
@@ -72,8 +82,12 @@ export function ContactSplitSection() {
                     <Icon className="size-4" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-sm font-bold text-white sm:text-base">{title}</p>
-                    <p className="text-xs text-white/80 sm:text-sm">{description}</p>
+                    <p className="text-sm font-bold text-white sm:text-base">
+                      {title}
+                    </p>
+                    <p className="text-xs text-white/80 sm:text-sm">
+                      {description}
+                    </p>
                   </div>
                 </div>
               ))}
@@ -116,7 +130,10 @@ export function ContactSplitSection() {
             </div>
 
             <p className="flex items-center gap-2 text-xs text-white/85">
-              <span className="size-2 shrink-0 rounded-full bg-surface-soft" aria-hidden="true" />
+              <span
+                className="size-2 shrink-0 rounded-full bg-surface-soft"
+                aria-hidden="true"
+              />
               <span>We&apos;re always happy to hear from you.</span>
             </p>
           </div>
@@ -128,5 +145,5 @@ export function ContactSplitSection() {
         </div>
       </div>
     </section>
-  )
+  );
 }
