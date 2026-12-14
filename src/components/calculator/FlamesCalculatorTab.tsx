@@ -1,10 +1,12 @@
 'use client'
 
-import { ArrowRight, CheckCircle2, Flame, Hash, Sparkles } from 'lucide-react'
+import { ArrowRight, CheckCircle2, Flame, Hash, Heart, Sparkles } from 'lucide-react'
 import Link from 'next/link'
-import { type FormEvent, useState } from 'react'
+import { type FormEvent, useEffect, useRef, useState } from 'react'
+import { NameHistoryInput } from '@/components/ui/NameHistoryInput'
 import { PRIMARY_BUTTON_CLASS } from '@/data/content'
 import { type FlamesResultDetails, calculateFlamesResult } from '@/lib/flames'
+import { useNameHistory } from '@/lib/useNameHistory'
 
 export function FlamesCalculatorTab() {
   const [firstName, setFirstName] = useState('')
@@ -14,17 +16,32 @@ export function FlamesCalculatorTab() {
     firstName: string
     secondName: string
   } | null>(null)
+  const { history, saveNames, clearHistory } = useNameHistory()
+  const resultRef = useRef<HTMLDivElement | null>(null)
+  const shouldScrollRef = useRef(false)
+
+  useEffect(() => {
+    if (submittedPair && shouldScrollRef.current) {
+      shouldScrollRef.current = false
+      resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    }
+  }, [submittedPair])
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
 
-    if (!firstName.trim() || !secondName.trim()) {
+    const trimmedFirst = firstName.trim().replace(/\s+/g, ' ')
+    const trimmedSecond = secondName.trim().replace(/\s+/g, ' ')
+
+    if (!trimmedFirst || !trimmedSecond) {
       setValidationError('Please enter both names to calculate your FLAMES result.')
       return
     }
 
     setValidationError(null)
-    setSubmittedPair({ firstName, secondName })
+    saveNames(trimmedFirst, trimmedSecond)
+    shouldScrollRef.current = true
+    setSubmittedPair({ firstName: trimmedFirst, secondName: trimmedSecond })
   }
 
   const previewResult: FlamesResultDetails | null = submittedPair
@@ -61,38 +78,44 @@ export function FlamesCalculatorTab() {
           <form onSubmit={handleSubmit} className="mt-6 min-w-0 space-y-4">
             <label className="block min-w-0 text-sm font-semibold text-ink">
               Your Name
-              <input
-                required
-                pattern=".*\S.*"
-                maxLength={60}
-                autoComplete="off"
-                value={firstName}
-                onChange={(event) => {
-                  setFirstName(event.target.value)
-                  if (validationError) setValidationError(null)
-                  if (submittedPair) setSubmittedPair(null)
-                }}
-                placeholder="e.g. Alex"
-                className="mt-1.5 block w-full min-w-0 rounded-xl border border-border-input bg-surface-input px-4 py-3.5 text-base font-normal text-ink placeholder:text-ink-placeholder transition focus:border-brand focus:bg-white focus:outline-none"
-              />
+              <div className="mt-1.5">
+                <NameHistoryInput
+                  required
+                  pattern=".*\S.*"
+                  maxLength={60}
+                  value={firstName}
+                  onChange={(value) => {
+                    setFirstName(value)
+                    if (validationError) setValidationError(null)
+                    if (submittedPair) setSubmittedPair(null)
+                  }}
+                  history={history}
+                  onClearHistory={clearHistory}
+                  placeholder="e.g. Alex"
+                  className="block w-full min-w-0 rounded-xl border border-border-input bg-surface-input px-4 py-3.5 text-base font-normal text-ink placeholder:text-ink-placeholder transition focus:border-brand focus:bg-white focus:outline-none"
+                />
+              </div>
             </label>
 
             <label className="block min-w-0 text-sm font-semibold text-ink">
               Partner Name
-              <input
-                required
-                pattern=".*\S.*"
-                maxLength={60}
-                autoComplete="off"
-                value={secondName}
-                onChange={(event) => {
-                  setSecondName(event.target.value)
-                  if (validationError) setValidationError(null)
-                  if (submittedPair) setSubmittedPair(null)
-                }}
-                placeholder="e.g. Jamie"
-                className="mt-1.5 block w-full min-w-0 rounded-xl border border-border-input bg-surface-input px-4 py-3.5 text-base font-normal text-ink placeholder:text-ink-placeholder transition focus:border-brand focus:bg-white focus:outline-none"
-              />
+              <div className="mt-1.5">
+                <NameHistoryInput
+                  required
+                  pattern=".*\S.*"
+                  maxLength={60}
+                  value={secondName}
+                  onChange={(value) => {
+                    setSecondName(value)
+                    if (validationError) setValidationError(null)
+                    if (submittedPair) setSubmittedPair(null)
+                  }}
+                  history={history}
+                  onClearHistory={clearHistory}
+                  placeholder="e.g. Jamie"
+                  className="block w-full min-w-0 rounded-xl border border-border-input bg-surface-input px-4 py-3.5 text-base font-normal text-ink placeholder:text-ink-placeholder transition focus:border-brand focus:bg-white focus:outline-none"
+                />
+              </div>
             </label>
 
             {validationError && (
@@ -119,8 +142,10 @@ export function FlamesCalculatorTab() {
 
       {/* Right Pane: Empty before submit, FLAMES Result preview after submit */}
       <div
+        ref={resultRef}
+        id="flames-tab-result"
         aria-live="polite"
-        className="flex min-w-0 flex-col justify-center bg-surface-input/50 p-5 sm:p-8"
+        className="flex min-w-0 scroll-mt-24 flex-col justify-center bg-surface-input/50 p-5 sm:p-8"
       >
         {previewResult && fullResultHref ? (
           <div className="min-w-0 space-y-3.5">
@@ -184,6 +209,16 @@ export function FlamesCalculatorTab() {
                   </div>
                 </div>
               </div>
+
+              {previewResult.shipName && (
+                <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border-soft bg-surface-tint px-3.5 py-2.5">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wide text-brand uppercase">
+                    <Heart className="size-3.5 shrink-0 fill-brand text-brand" aria-hidden="true" />
+                    <span>Ship Name</span>
+                  </span>
+                  <span className="text-sm font-bold text-ink">{previewResult.shipName}</span>
+                </div>
+              )}
             </div>
 
             {/* Want to Know More? + View Full Result */}

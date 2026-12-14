@@ -1,7 +1,7 @@
 'use client'
 
 import { useRouter, useSearchParams } from 'next/navigation'
-import { type FormEvent, useEffect, useState } from 'react'
+import { type FormEvent, useEffect, useRef, useState } from 'react'
 import { FlamesBenefitsSection } from '@/components/flames/FlamesBenefitsSection'
 import { FlamesExampleSection } from '@/components/flames/FlamesExampleSection'
 import { FlamesHeroCalculatorSection } from '@/components/flames/FlamesHeroCalculatorSection'
@@ -13,6 +13,7 @@ import { FaqSection } from '@/components/sections/FaqSection'
 import { RelatedCalculatorsSection } from '@/components/sections/RelatedCalculatorsSection'
 import { FLAMES_FAQ_ITEMS } from '@/data/content'
 import { calculateFlamesResult } from '@/lib/flames'
+import { useNameHistory } from '@/lib/useNameHistory'
 
 export function FlamesPageFallback() {
   return <FlamesPageView initialFirst="" initialSecond="" />
@@ -36,6 +37,8 @@ function FlamesPageView({
       ? { first: initialFirst, second: initialSecond }
       : null,
   )
+  const { history, saveNames, clearHistory } = useNameHistory()
+  const shouldScrollRef = useRef(false)
 
   useEffect(() => {
     setFirstName(initialFirst)
@@ -45,12 +48,25 @@ function FlamesPageView({
     }
   }, [initialFirst, initialSecond])
 
+  useEffect(() => {
+    if (activePair && shouldScrollRef.current) {
+      shouldScrollRef.current = false
+      document
+        .getElementById('flames-result')
+        ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }, [activePair])
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!firstName.trim() || !secondName.trim()) return
-    setActivePair({ first: firstName, second: secondName })
+    const trimmedFirst = firstName.trim().replace(/\s+/g, ' ')
+    const trimmedSecond = secondName.trim().replace(/\s+/g, ' ')
+    if (!trimmedFirst || !trimmedSecond) return
+    saveNames(trimmedFirst, trimmedSecond)
+    shouldScrollRef.current = true
+    setActivePair({ first: trimmedFirst, second: trimmedSecond })
     router.replace(
-      `/flames-calculator?${new URLSearchParams({ first: firstName, second: secondName }).toString()}`,
+      `/flames-calculator?${new URLSearchParams({ first: trimmedFirst, second: trimmedSecond }).toString()}`,
       { scroll: false },
     )
   }
@@ -67,6 +83,8 @@ function FlamesPageView({
         onFirstNameChange={setFirstName}
         onSecondNameChange={setSecondName}
         onSubmit={handleSubmit}
+        nameHistory={history}
+        onClearHistory={clearHistory}
         result={result}
       />
       <FlamesResultSection result={result} />

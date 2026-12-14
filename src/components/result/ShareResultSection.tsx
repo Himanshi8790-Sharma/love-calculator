@@ -77,7 +77,7 @@ export function ShareResultSection({ details }: ShareResultSectionProps) {
   }
 
   return (
-    <div className="bg-surface-soft">
+    <div className="border-t border-border-soft bg-surface-page">
       <Section
         id="share-result"
         tag="Spread the Spark"

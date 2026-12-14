@@ -182,6 +182,13 @@ export function FlamesResultSection({
           <span className="[overflow-wrap:anywhere]">{result.secondName}</span>
         </div>
 
+        {result.shipName && (
+          <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-border-badge bg-surface-tint px-4 py-1 text-xs font-semibold text-ink sm:text-sm">
+            <span className="text-brand">Ship Name:</span>
+            <span className="font-bold">{result.shipName}</span>
+          </div>
+        )}
+
         <div className="mt-5">
           <ResultRing value={vibePercent} label={result.outcome.letter} />
         </div>

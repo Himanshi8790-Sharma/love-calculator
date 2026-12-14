@@ -3,12 +3,7 @@
 import { Heart } from 'lucide-react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
-import { CompatibilityBreakdownSection } from '@/components/result/CompatibilityBreakdownSection'
-import { EnergyBalanceSection } from '@/components/result/EnergyBalanceSection'
-import { LovePredictionsSection } from '@/components/result/LovePredictionsSection'
-import { LuckyFeaturesSection } from '@/components/result/LuckyFeaturesSection'
-import { PersonalityMatchSection } from '@/components/result/PersonalityMatchSection'
-import { RelationshipTimelineSection } from '@/components/result/RelationshipTimelineSection'
+import { ResultCardsGrid } from '@/components/result/ResultCardsGrid'
 import { ResultHeroCard } from '@/components/result/ResultHeroCard'
 import { ShareResultSection } from '@/components/result/ShareResultSection'
 import { CONTAINER_CLASS, PRIMARY_BUTTON_CLASS } from '@/data/content'
@@ -76,19 +71,7 @@ export function ResultPageClient() {
   return (
     <>
       <ResultHeroCard details={details} />
-      <PersonalityMatchSection
-        summary={details.personalitySummary}
-        traits={details.personalityTraits}
-      />
-      <CompatibilityBreakdownSection breakdown={details.breakdown} />
-      <LuckyFeaturesSection
-        luckyColor={details.luckyColor}
-        luckyDay={details.luckyDay}
-        luckySymbol={details.luckySymbol}
-      />
-      <LovePredictionsSection predictions={details.predictions} />
-      <EnergyBalanceSection energies={details.energies} />
-      <RelationshipTimelineSection timeline={details.timeline} />
+      <ResultCardsGrid details={details} />
       <ShareResultSection details={details} />
     </>
   )

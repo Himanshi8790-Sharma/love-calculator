@@ -1,3 +1,5 @@
+import { generateShipName } from '@/lib/shipName'
+
 export type FlamesLetter = 'F' | 'L' | 'A' | 'M' | 'E' | 'S'
 
 export type FlamesOutcome = {
@@ -12,6 +14,7 @@ export type FlamesOutcome = {
 export type FlamesResultDetails = {
   firstName: string
   secondName: string
+  shipName: string
   outcome: FlamesOutcome
   remainingCount: number
   cancelledCount: number
@@ -115,6 +118,7 @@ export function calculateFlamesResult(firstName: string, secondName: string): Fl
   return {
     firstName,
     secondName,
+    shipName: generateShipName(firstName, secondName),
     outcome: FLAMES_OUTCOMES[winner],
     remainingCount,
     cancelledCount: cancelledPairs * 2,

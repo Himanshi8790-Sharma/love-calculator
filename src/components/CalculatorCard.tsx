@@ -62,13 +62,13 @@ export function CalculatorCard({
   return (
     <div
       id="calculator"
-      className="relative w-full min-w-0 scroll-mt-24 overflow-hidden rounded-[24px] border border-border-soft bg-surface-card shadow-calculator sm:rounded-[30px]"
+      className="relative w-full min-w-0 scroll-mt-24 rounded-[24px] border border-border-soft bg-surface-card shadow-calculator sm:rounded-[30px]"
     >
       {/* Top Tab Bar spanning full width */}
       <div
         role="tablist"
         aria-label="Calculator modes"
-        className="flex flex-wrap items-center gap-1.5 border-b border-border-soft bg-surface-page/80 px-4 py-3 sm:gap-2 sm:px-7 sm:py-3.5"
+        className="flex flex-wrap items-center gap-1.5 rounded-t-[24px] border-b border-border-soft bg-surface-page/80 px-4 py-3 sm:gap-2 sm:rounded-t-[30px] sm:px-7 sm:py-3.5"
       >
         {CALCULATOR_TABS.map(({ id, label, icon: Icon }) => {
           const isActive = activeTab === id

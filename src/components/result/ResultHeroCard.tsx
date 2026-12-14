@@ -73,14 +73,31 @@ export function ResultHeroCard({ details }: ResultHeroCardProps) {
               </div>
             </div>
 
+            {details.shipName && (
+              <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-border-badge bg-surface-tint px-4 py-1.5 text-sm font-semibold text-ink">
+                <span className="text-brand">Ship Name:</span>
+                <span className="font-bold">{details.shipName}</span>
+              </div>
+            )}
+
             {/* Animated Circular Progress Meter */}
-            <div className="relative mt-8 grid size-48 place-items-center sm:size-56">
+            <div className="relative mt-8 grid size-52 place-items-center sm:size-60">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-3 rounded-full bg-surface-tint/80 blur-sm"
+              />
               <svg
                 viewBox="0 0 200 200"
-                className="size-full -rotate-90"
+                className="relative size-full -rotate-90 drop-shadow-sm"
                 role="img"
                 aria-label={`${details.overallScore}% ${details.mode} compatibility score`}
               >
+                <defs>
+                  <linearGradient id="resultHeroGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#a12651" />
+                    <stop offset="100%" stopColor="#861b41" />
+                  </linearGradient>
+                </defs>
                 <circle
                   cx="100"
                   cy="100"
@@ -94,7 +111,7 @@ export function ResultHeroCard({ details }: ResultHeroCardProps) {
                   cy="100"
                   r={radius}
                   fill="none"
-                  stroke="#861b41"
+                  stroke="url(#resultHeroGradient)"
                   strokeWidth="14"
                   strokeLinecap="round"
                   strokeDasharray={circumference}
@@ -106,7 +123,7 @@ export function ResultHeroCard({ details }: ResultHeroCardProps) {
                 <Heart className="size-6 animate-pulse fill-brand text-brand sm:size-7" />
                 <AnimatedCounter
                   target={details.overallScore}
-                  className="mt-1 text-4xl font-bold tracking-tight text-brand sm:text-5xl"
+                  className="mt-1 text-4xl font-extrabold tracking-tight text-brand sm:text-5xl"
                 />
                 <span className="mt-0.5 text-xs font-semibold text-ink-subtle">
                   Match Score

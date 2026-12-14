@@ -3,6 +3,7 @@
 import { ArrowDown, ArrowLeft, Flame } from 'lucide-react'
 import Link from 'next/link'
 import type { FormEvent } from 'react'
+import { NameHistoryInput } from '@/components/ui/NameHistoryInput'
 import { CONTAINER_CLASS, PRIMARY_BUTTON_CLASS } from '@/data/content'
 import type { FlamesResultDetails } from '@/lib/flames'
 
@@ -12,6 +13,8 @@ type FlamesHeroCalculatorSectionProps = {
   onFirstNameChange: (value: string) => void
   onSecondNameChange: (value: string) => void
   onSubmit: (event: FormEvent<HTMLFormElement>) => void
+  nameHistory?: readonly string[]
+  onClearHistory?: () => void
   result: FlamesResultDetails | null
 }
 
@@ -22,6 +25,8 @@ export function FlamesHeroCalculatorSection({
   onFirstNameChange,
   onSecondNameChange,
   onSubmit,
+  nameHistory = [],
+  onClearHistory,
   result,
 }: FlamesHeroCalculatorSectionProps) {
   return (
@@ -92,30 +97,36 @@ export function FlamesHeroCalculatorSection({
             <form onSubmit={onSubmit} className="mt-5 space-y-4">
               <label className="block min-w-0 text-sm font-semibold text-ink">
                 Your Name
-                <input
-                  required
-                  pattern=".*\S.*"
-                  maxLength={60}
-                  autoComplete="off"
-                  value={firstName}
-                  onChange={(event) => onFirstNameChange(event.target.value)}
-                  placeholder="e.g. Alex"
-                  className="mt-1.5 block w-full min-w-0 rounded-xl border border-border-input bg-surface-input px-4 py-3.5 text-base font-normal text-ink placeholder:text-ink-placeholder transition focus:border-brand focus:bg-white focus:outline-none"
-                />
+                <div className="mt-1.5">
+                  <NameHistoryInput
+                    required
+                    pattern=".*\S.*"
+                    maxLength={60}
+                    value={firstName}
+                    onChange={onFirstNameChange}
+                    history={nameHistory}
+                    onClearHistory={onClearHistory}
+                    placeholder="e.g. Alex"
+                    className="block w-full min-w-0 rounded-xl border border-border-input bg-surface-input px-4 py-3.5 text-base font-normal text-ink placeholder:text-ink-placeholder transition focus:border-brand focus:bg-white focus:outline-none"
+                  />
+                </div>
               </label>
 
               <label className="block min-w-0 text-sm font-semibold text-ink">
                 Partner Name
-                <input
-                  required
-                  pattern=".*\S.*"
-                  maxLength={60}
-                  autoComplete="off"
-                  value={secondName}
-                  onChange={(event) => onSecondNameChange(event.target.value)}
-                  placeholder="e.g. Jamie"
-                  className="mt-1.5 block w-full min-w-0 rounded-xl border border-border-input bg-surface-input px-4 py-3.5 text-base font-normal text-ink placeholder:text-ink-placeholder transition focus:border-brand focus:bg-white focus:outline-none"
-                />
+                <div className="mt-1.5">
+                  <NameHistoryInput
+                    required
+                    pattern=".*\S.*"
+                    maxLength={60}
+                    value={secondName}
+                    onChange={onSecondNameChange}
+                    history={nameHistory}
+                    onClearHistory={onClearHistory}
+                    placeholder="e.g. Jamie"
+                    className="block w-full min-w-0 rounded-xl border border-border-input bg-surface-input px-4 py-3.5 text-base font-normal text-ink placeholder:text-ink-placeholder transition focus:border-brand focus:bg-white focus:outline-none"
+                  />
+                </div>
               </label>
 
               <button

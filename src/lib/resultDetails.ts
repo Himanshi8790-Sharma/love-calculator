@@ -7,6 +7,7 @@ import {
   getCompatibilityMessage,
   getScoreFromHash,
 } from '@/lib/calculator'
+import { generateShipName } from '@/lib/shipName'
 
 export type BreakdownMetric = {
   key: 'passion' | 'trust' | 'fun' | 'longTerm'
@@ -58,6 +59,7 @@ export type LoveResultDetails = {
   firstGender: Gender
   secondGender: Gender
   mode: CalculatorMode
+  shipName: string
   overallScore: number
   bandLabel: string
   summaryDescription: string
@@ -451,12 +453,15 @@ export function getLoveResultDetails(
     },
   ]
 
+  const shipName = generateShipName(firstName, secondName)
+
   return {
     firstName,
     secondName,
     firstGender,
     secondGender,
     mode,
+    shipName,
     overallScore,
     bandLabel,
     summaryDescription,

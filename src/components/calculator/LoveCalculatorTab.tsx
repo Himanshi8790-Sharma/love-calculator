@@ -2,11 +2,13 @@
 
 import { ArrowRight, CheckCircle2, Heart, Palette, RotateCcw, Sparkles } from 'lucide-react'
 import Link from 'next/link'
-import type { FormEvent } from 'react'
+import { type FormEvent, useEffect, useRef } from 'react'
 import { AnimatedCounter } from '@/components/result/AnimatedCounter'
+import { NameHistoryInput } from '@/components/ui/NameHistoryInput'
 import { MODE_SECOND_LABELS, PRIMARY_BUTTON_CLASS } from '@/data/content'
 import type { CalculatorMode, Gender } from '@/lib/calculator'
 import type { LoveResultDetails } from '@/lib/resultDetails'
+import { useNameHistory } from '@/lib/useNameHistory'
 
 type LoveCalculatorTabProps = {
   mode: CalculatorMode
@@ -79,6 +81,25 @@ export function LoveCalculatorTab({
   onSubmit,
   onReset,
 }: LoveCalculatorTabProps) {
+  const { history, saveNames, clearHistory } = useNameHistory()
+  const resultRef = useRef<HTMLDivElement | null>(null)
+  const shouldScrollRef = useRef(false)
+
+  useEffect(() => {
+    if (previewDetails && shouldScrollRef.current) {
+      shouldScrollRef.current = false
+      resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    }
+  }, [previewDetails])
+
+  function handleFormSubmit(event: FormEvent<HTMLFormElement>) {
+    if (firstName.trim() && secondName.trim()) {
+      saveNames(firstName, secondName)
+    }
+    shouldScrollRef.current = true
+    onSubmit(event)
+  }
+
   const fields = [
     {
       id: 'first-name',
@@ -121,7 +142,7 @@ export function LoveCalculatorTab({
             </div>
           </div>
 
-          <form onSubmit={onSubmit} noValidate className="mt-6 min-w-0 space-y-4">
+          <form onSubmit={handleFormSubmit} noValidate className="mt-6 min-w-0 space-y-4">
             {fields.map(
               ({
                 id,
@@ -144,17 +165,20 @@ export function LoveCalculatorTab({
                       onChange={onGenderChange}
                     />
                   </div>
-                  <input
-                    id={id}
-                    required
-                    pattern=".*\S.*"
-                    maxLength={60}
-                    autoComplete="off"
-                    value={value}
-                    onChange={(event) => onChange(event.target.value)}
-                    placeholder={placeholder}
-                    className="mt-1.5 block w-full min-w-0 rounded-xl border border-border-input bg-surface-input px-4 py-3.5 text-base font-normal text-ink placeholder:text-ink-placeholder transition focus:border-brand focus:bg-white focus:outline-none"
-                  />
+                  <div className="mt-1.5">
+                    <NameHistoryInput
+                      id={id}
+                      required
+                      pattern=".*\S.*"
+                      maxLength={60}
+                      value={value}
+                      onChange={onChange}
+                      history={history}
+                      onClearHistory={clearHistory}
+                      placeholder={placeholder}
+                      className="block w-full min-w-0 rounded-xl border border-border-input bg-surface-input px-4 py-3.5 text-base font-normal text-ink placeholder:text-ink-placeholder transition focus:border-brand focus:bg-white focus:outline-none"
+                    />
+                  </div>
                 </div>
               ),
             )}
@@ -183,8 +207,10 @@ export function LoveCalculatorTab({
 
       {/* Right Pane: Empty before submit, Result after submit */}
       <div
+        ref={resultRef}
+        id="love-result-preview"
         aria-live="polite"
-        className="flex min-w-0 flex-col justify-center bg-surface-input/50 p-5 sm:p-8"
+        className="flex min-w-0 scroll-mt-24 flex-col justify-center bg-surface-input/50 p-5 sm:p-8"
       >
         {previewDetails && fullResultHref ? (
           <div className="min-w-0 space-y-3.5">
@@ -286,6 +312,16 @@ export function LoveCalculatorTab({
                   />
                 </div>
               </div>
+
+              {previewDetails.shipName && (
+                <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border-soft bg-surface-tint px-3.5 py-2.5">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wide text-brand uppercase">
+                    <Heart className="size-3.5 shrink-0 fill-brand text-brand" aria-hidden="true" />
+                    <span>Ship Name</span>
+                  </span>
+                  <span className="text-sm font-bold text-ink">{previewDetails.shipName}</span>
+                </div>
+              )}
             </div>
 
             {/* Want to Know More? + View Full Result */}
