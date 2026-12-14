@@ -34,7 +34,10 @@ export function Footer() {
           <div className="min-w-0">
             <h3 className="mb-2 text-base font-bold text-white">Quick Links</h3>
             <ul className="space-y-0.5">
-              {NAV_LINKS.map(({ label, href }) => (
+              {NAV_LINKS.filter(
+                ({ label }) =>
+                  label !== "Home" && label !== "FAQ" && label !== "Contact",
+              ).map(({ label, href }) => (
                 <li key={href}>
                   <Link
                     className="flex min-h-11 items-center text-sm text-white/80 transition hover:text-white sm:text-base"

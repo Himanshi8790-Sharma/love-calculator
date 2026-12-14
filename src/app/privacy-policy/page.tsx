@@ -8,58 +8,66 @@ import {
 export const metadata: Metadata = {
   title: 'Privacy Policy | LoveMeter',
   description:
-    'Read LoveMeter’s Privacy Policy to learn how entered names stay in your browser session and how we protect visitor privacy.',
+    'Learn how LoveMeter’s free love calculator handles browser inputs, shared result links, and support inquiries.',
+  keywords: [
+    'love calculator',
+    'love name',
+    'love generator',
+    'calculator love',
+    'love calculator by name',
+    'true love calculator soulmate',
+  ],
 }
 
 const PRIVACY_SECTIONS: readonly LegalSectionItem[] = [
   {
     heading: '1. Overview',
     paragraphs: [
-      'LoveMeter respects your privacy and keeps our calculators simple, fast, and transparent. This Privacy Policy explains what happens with the information you type while using our Love Calculator, Zodiac Compatibility Calculator, FLAMES Calculator, and support pages.',
+      "LoveMeter is a free love calculator solely for fun and we want you to feel comfortable using it. This Privacy Policy provides an overview of the processing of your data when you use our love calculator by name, Zodiac Compatibility Calculator, FLAMES Calculator and support pages. We don't complicate things so you will see the good as well as the bad habits we adopt.",
     ],
   },
   {
     heading: '2. Information Entered Into Calculators',
     paragraphs: [
-      'When you enter names, genders, or zodiac signs into LoveMeter, all compatibility calculations are performed locally inside your browser session.',
+      'Names, genders or zodiac signs are typed into LoveMeter and all calculations are then performed locally, within your browser session. Your love name entries remain on your device for your use with the tool.',
     ],
     bullets: [
-      'We do not save, archive, or store entered names in a user database.',
-      'No account registration, password, or phone number is required to use any calculator.',
-      'We do not sell or rent entered calculator inputs to third parties.',
+      'We do not save, archive or store the names you enter in any user database.',
+      'You never need an account, password or phone number to use any calculator.',
+      'We do not sell or rent your calculator inputs to anyone.',
     ],
   },
   {
     heading: '3. Shareable Result Links',
     paragraphs: [
-      'If you choose to copy or share a compatibility result link, the names or zodiac signs you selected may appear in the page URL query string so the recipient’s browser can render the same score.',
-      'Sharing links is completely optional and only happens when you click a share or copy button.',
+      "If you choose to copy or share a result link, the names of zodiac signs you selected may appear in the link's web address (the URL query string). This will allow the score to be viewed in the same browser that the one opening the score.",
+      'If it ever comes to a decision to share it will always be an option. You share it only with people you trust; a link is made just after you click one of the share or copy buttons.',
     ],
   },
   {
     heading: '4. Contact Inquiries',
     paragraphs: [
-      'If you contact us through our Contact page or email us directly at hello@lovecalculatorname.com.co, we use the name, email address, and message you provide solely to read and respond to your inquiry.',
-      'Please avoid sending sensitive personal, financial, or confidential details in support messages.',
+      'If you write to us through the Contact page or email us at hello@lovecalculatorname.com.co, we receive the name, email address and message you send. We use these details only to read your message and reply to you.',
+      "Please don't include sensitive personal, financial or confidential information in your messages.",
     ],
   },
   {
     heading: '5. Cookies & Third-Party Platforms',
     paragraphs: [
-      'LoveMeter focuses on minimal browser operation without intrusive tracking profiles. If you click an external sharing link (such as WhatsApp or Facebook), you will leave LoveMeter and be governed by that platform’s privacy policy.',
+      "LoveMeter is built to run with as little tracking as possible. We don't create user profiles or follow you around the web. If you use a share button to send a result through an outside platform such as WhatsApp or Facebook, you leave LoveMeter and that platform's own privacy policy applies. We can't control how those services handle your information, so please read their policies before you share.",
     ],
   },
   {
-    heading: '6. Children’s Privacy',
+    heading: "6. Children's Privacy",
     paragraphs: [
-      'LoveMeter is intended as a lighthearted entertainment site for general audiences and does not knowingly collect personal identifying information from children under the age of 13.',
+      'LoveMeter is a lighthearted entertainment site made for a general audience. It is not aimed at children under 13, and we do not knowingly collect personal information from them. If you believe a child has sent us personal details, please email us and we will delete them.',
     ],
   },
   {
     heading: '7. Policy Updates & Contact',
     paragraphs: [
-      'We may update this Privacy Policy from time to time to reflect improvements to our site or clarify practices. Any changes will be posted on this page with an updated “Last Updated” date.',
-      'For any privacy-related questions, reach out to us at hello@lovecalculatorname.com.co.',
+      'We may update this Privacy Policy from time to time to reflect changes to our love calculator or to explain our practices more clearly. When we do, the new version will appear on this page with a new "Last Updated" date.',
+      'If you have any privacy questions, email us at hello@lovecalculatorname.com.co.',
     ],
   },
 ] as const
@@ -69,7 +77,7 @@ export default function PrivacyPolicyPage() {
     <InfoPageShell
       tag="Legal"
       title="Privacy Policy"
-      subtitle="How LoveMeter handles your browser inputs, shared links, and support inquiries."
+      subtitle="How LoveMeter handles your browser inputs, shared links and support inquiries."
       lastUpdated="December 12, 2026"
     >
       <LegalDocumentBody sections={PRIVACY_SECTIONS} />

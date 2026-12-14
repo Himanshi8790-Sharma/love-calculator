@@ -8,55 +8,70 @@ import {
 export const metadata: Metadata = {
   title: 'Terms and Conditions | LoveMeter',
   description:
-    'Review the Terms and Conditions governing your access to and use of LoveMeter’s compatibility calculators and content.',
+    'Read the terms for using LoveMeter’s free love calculator, name compatibility, zodiac, and FLAMES tools.',
+  keywords: [
+    'love calculator',
+    'love name',
+    'love generator',
+    'calculator love',
+    'love calculator by name',
+    'true love calculator soulmate',
+  ],
 }
 
 const TERMS_SECTIONS: readonly LegalSectionItem[] = [
   {
     heading: '1. Acceptance of Terms',
     paragraphs: [
-      'By accessing or using LoveMeter, you agree to comply with and be bound by these Terms and Conditions. If you do not agree with any part of these terms, please discontinue using the website.',
+      "You agree to abide by these Terms and Conditions when using or accessing LoveMeter. If you don't agree with any portion of these terms, discontinue your use of the website. All visitors and users to our love calculator feature, and other calculator features we provide, are covered by these terms.",
     ],
   },
   {
-    heading: '2. Entertainment Service',
+    heading: '2. Entertainment Purposes Only',
     paragraphs: [
-      'LoveMeter provides free, browser-based tools including the Love Calculator, Crush/Dating/Marriage/Friends modes, Zodiac Compatibility Calculator, and FLAMES Calculator.',
-      'All percentages, personality traits, predictions, and messages are generated solely for lighthearted entertainment and social fun.',
+      'LoveMeter provides some free entertainment features, such as a Love Calculator, Love Name Compatibility, Zodiac Sign Compatibility, plus their beloved game FLAMES! Enter names and details, and get some fun results from our love generator.',
+      "Fewer than score, compatibility predictions, and percentages are produced for entertainment. The love score given by a calculator is not to be the end-all-be-all of one's actual feelings, one's marriage or soul mate, nor is it a selling point. The results of our true love calculator soulmate are for fun and not marriage decisions.",
     ],
   },
   {
     heading: '3. Acceptable Use',
-    paragraphs: ['You agree to use LoveMeter responsibly and lawfully. Specifically, you agree not to:'],
+    paragraphs: [
+      'LoveMeter is used responsibly and legally on your part. In your use of our website, you agree not to:',
+    ],
     bullets: [
-      'Use automated bots, scrapers, or excessive requests that disrupt site performance.',
-      'Attempt to interfere with security controls, hosting infrastructure, or site code.',
-      'Misrepresent LoveMeter scores as scientific, medical, legal, or professional counseling.',
+      'Use bots, automated scripts, or excessive requests that may affect website performance.',
+      "Attempt to access, damage, or interfere with our website's security or technical features.",
+      'Copy, misuse or distribute Web material without authorization.',
+      'Make use of love calculator outcomes by deceit, intimidation or hurt someone.',
     ],
   },
   {
-    heading: '4. Intellectual Property',
+    heading: '4. Intellectual Property and Limitation of Liability',
     paragraphs: [
-      'All original website copy, interface layouts, branding, graphics, and source code on LoveMeter are owned by or licensed to LoveMeter. You are welcome to share result links or screenshots for personal, non-commercial fun.',
+      'Any original content, website design, graphics, branding and features on LoveMeter are the property of LoveMeter and/or do not belong to or are not the use of any individual. You can share your love name outcome or screenshots for your personal, non-commercial enjoyment.',
+      'LoveMeter is given on a non-sensitive basis and there are no warranties or liability for the availability and quality of the features and results provided. Love compatibility scores and predictions are not a factor involved in decisions that are made or misunderstandings or personal results.',
     ],
   },
   {
     heading: '5. Disclaimer of Warranties & Liability',
     paragraphs: [
-      'LoveMeter is provided on an “as-is” and “as-available” basis without warranties of any kind, whether express or implied. We do not guarantee uninterrupted access or error-free operation at all times.',
-      'To the fullest extent permitted by law, LoveMeter shall not be liable for any indirect, incidental, or consequential damages resulting from your use of the website or reliance on any playful score.',
+      "LoveMeter is a free love calculator, for fun, for entertainment, and for name games to be played. The results produced by our love name calculator, love generator, zodiac-related attributes and our Flame's game are for entertainment only. Love compatibility and soulmate forecasts are not guaranteed for accuracy or authenticity.",
+      'Love results on a calculator should not be taken as advice for our love or a gauge of true love. The provision of LoveMeter is "as is" and "as available" and is not covered by any conditions of warranties of any nature whatsoever. The results of your site are not a responsibility of ours and do not predicate any decisions you make.',
     ],
   },
   {
-    heading: '6. Changes to Terms',
+    heading: '6. Changes to Terms & Conditions',
     paragraphs: [
-      'We may revise these Terms and Conditions periodically when updating features or site policies. Updated terms take effect upon posting on this page with a revised “Last Updated” date.',
+      'LoveMeter reserves the right to update or modify these Terms & Conditions whenever it deems it necessary in accordance with changes made to website features, services or policies. This can include an update to our online love calculator by name, Instant Love, FLAMES, Compatibility by Zodiac, or any other interactive calculator.',
+      "If the terms are modified, they will be re-published on this page and will have their 'Last Updated' date updated. If you use LoveMeter after any changes, you agree to the updated Terms & Conditions.",
     ],
   },
   {
     heading: '7. Contact Information',
     paragraphs: [
-      'If you have questions about these Terms and Conditions, please email hello@lovecalculatorname.com.co.',
+      'Should you have any questions, concerns, or feedback regarding these Terms & Conditions or the use of our love calculator, feel free to contact our team.',
+      'Email: hello@lovecalculatorname.com.co',
+      'We appreciate your interest in LoveMeter and hope you enjoy exploring our fun love generator, name compatibility games, and playful soulmate calculator!',
     ],
   },
 ] as const
@@ -64,9 +79,9 @@ const TERMS_SECTIONS: readonly LegalSectionItem[] = [
 export default function TermsPage() {
   return (
     <InfoPageShell
-      tag="Legal"
+      tag="Legal & Usage"
       title="Terms and Conditions"
-      subtitle="Clear rules and guidelines for accessing and enjoying LoveMeter’s compatibility tools."
+      subtitle="The simple ground rules for using LoveMeter's love calculator, zodiac and FLAMES tools."
       lastUpdated="December 12, 2026"
     >
       <LegalDocumentBody sections={TERMS_SECTIONS} />
