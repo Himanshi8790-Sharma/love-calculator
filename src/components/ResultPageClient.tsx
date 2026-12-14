@@ -12,7 +12,7 @@ import { RelationshipTimelineSection } from '@/components/result/RelationshipTim
 import { ResultHeroCard } from '@/components/result/ResultHeroCard'
 import { ShareResultSection } from '@/components/result/ShareResultSection'
 import { CONTAINER_CLASS, PRIMARY_BUTTON_CLASS } from '@/data/content'
-import { parseCalculatorMode, parseGender } from '@/lib/calculator'
+import { parseCalculatorMode, parseGender, validateCoupleNames } from '@/lib/calculator'
 import { getLoveResultDetails } from '@/lib/resultDetails'
 
 export function ResultPageFallback() {
@@ -29,13 +29,13 @@ export function ResultPageFallback() {
 
 export function ResultPageClient() {
   const searchParams = useSearchParams()
-  const firstName = searchParams.get('first') ?? ''
-  const secondName = searchParams.get('second') ?? ''
+  const firstName = (searchParams.get('first') ?? '').trim()
+  const secondName = (searchParams.get('second') ?? '').trim()
   const firstGender = parseGender(searchParams.get('fg'), 'male')
   const secondGender = parseGender(searchParams.get('sg'), 'female')
   const mode = parseCalculatorMode(searchParams.get('mode'))
 
-  const hasValidNames = Boolean(firstName.trim() && secondName.trim())
+  const hasValidNames = validateCoupleNames(firstName, secondName) === null
 
   if (!hasValidNames) {
     return (

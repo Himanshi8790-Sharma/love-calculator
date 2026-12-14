@@ -19,6 +19,7 @@ type HeroCalculatorSectionProps = {
   onFirstGenderChange: (gender: Gender) => void
   onSecondGenderChange: (gender: Gender) => void
   onSubmit: (event: FormEvent<HTMLFormElement>) => void
+  onReset?: () => void
 }
 
 export function HeroCalculatorSection(props: HeroCalculatorSectionProps) {

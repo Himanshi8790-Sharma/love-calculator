@@ -67,6 +67,11 @@ export function ShareResultSection({ details }: ShareResultSectionProps) {
     window.open(url, "_blank", "noopener,noreferrer");
   }
 
+  function handleTwitterShare() {
+    const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(getShareText())}&url=${encodeURIComponent(getShareUrl())}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+
   function handleDownloadImage() {
     downloadResultAsPng(details);
   }
@@ -137,8 +142,17 @@ export function ShareResultSection({ details }: ShareResultSectionProps) {
 
             <button
               type="button"
+              onClick={handleTwitterShare}
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-border-soft bg-surface-input px-4 text-sm font-semibold text-ink transition hover:border-brand hover:text-brand"
+            >
+              <Share2 className="size-4 shrink-0 text-brand" />
+              <span>X (Twitter)</span>
+            </button>
+
+            <button
+              type="button"
               onClick={handleDownloadImage}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-border-badge bg-surface-tint px-4 text-sm font-semibold text-brand transition hover:bg-surface-badge sm:col-span-2 lg:col-span-2"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-border-badge bg-surface-tint px-4 text-sm font-semibold text-brand transition hover:bg-surface-badge"
             >
               <Download className="size-4 shrink-0" />
               <span>Download Result as Image</span>

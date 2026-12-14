@@ -1,7 +1,12 @@
 'use client'
 
 import { type FormEvent, useEffect, useState } from 'react'
-import { type CalculatorMode, type Gender, getModeSlug } from '@/lib/calculator'
+import {
+  type CalculatorMode,
+  type Gender,
+  getModeSlug,
+  validateCoupleNames,
+} from '@/lib/calculator'
 import { type LoveResultDetails, getLoveResultDetails } from '@/lib/resultDetails'
 
 export function useCalculator(initialMode: CalculatorMode = 'Love') {
@@ -28,19 +33,32 @@ export function useCalculator(initialMode: CalculatorMode = 'Love') {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
 
-    if (!firstName.trim() || !secondName.trim()) {
-      setValidationError('Please enter both names to calculate your score.')
+    const error = validateCoupleNames(firstName, secondName)
+    if (error) {
+      setValidationError(error)
       return
     }
 
+    const trimmedFirst = firstName.trim().replace(/\s+/g, ' ')
+    const trimmedSecond = secondName.trim().replace(/\s+/g, ' ')
+
     setValidationError(null)
+    setFirstName(trimmedFirst)
+    setSecondName(trimmedSecond)
     setSubmittedPair({
-      firstName,
-      secondName,
+      firstName: trimmedFirst,
+      secondName: trimmedSecond,
       firstGender,
       secondGender,
       mode,
     })
+  }
+
+  function handleReset() {
+    setFirstName('')
+    setSecondName('')
+    setValidationError(null)
+    setSubmittedPair(null)
   }
 
   function handleFirstNameChange(value: string) {
@@ -110,5 +128,6 @@ export function useCalculator(initialMode: CalculatorMode = 'Love') {
     handleSecondGenderChange,
     handleSelectMode,
     handleSubmit,
+    handleReset,
   }
 }

@@ -28,6 +28,7 @@ export function LoveCalculatorPage() {
     handleSecondGenderChange,
     handleSelectMode,
     handleSubmit,
+    handleReset,
   } = useCalculator('Love')
 
   return (
@@ -46,6 +47,7 @@ export function LoveCalculatorPage() {
         onFirstGenderChange={handleFirstGenderChange}
         onSecondGenderChange={handleSecondGenderChange}
         onSubmit={handleSubmit}
+        onReset={handleReset}
       />
       <ScoreMeaningsSection />
       <HowItWorksSection />

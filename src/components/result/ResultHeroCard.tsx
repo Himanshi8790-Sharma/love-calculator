@@ -1,10 +1,11 @@
 'use client'
 
-import { Heart, RotateCcw, Sparkles } from 'lucide-react'
+import { Heart, RotateCcw, Sparkles, Star } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { AnimatedCounter } from '@/components/result/AnimatedCounter'
 import { CONTAINER_CLASS, MODE_SECOND_LABELS, PRIMARY_BUTTON_CLASS } from '@/data/content'
+import { getStarRating } from '@/lib/calculator'
 import type { LoveResultDetails } from '@/lib/resultDetails'
 
 type ResultHeroCardProps = {
@@ -114,6 +115,21 @@ export function ResultHeroCard({ details }: ResultHeroCardProps) {
             </div>
 
             <div className="mt-6 max-w-xl rounded-2xl border border-border-soft bg-surface-tint px-5 py-4 sm:px-7 sm:py-5">
+              <div
+                className="mb-2 flex items-center justify-center gap-1 text-brand"
+                aria-label={`${getStarRating(details.overallScore)} out of 5 stars`}
+              >
+                {Array.from({ length: 5 }).map((_, index) => {
+                  const filled = index < getStarRating(details.overallScore)
+                  return (
+                    <Star
+                      key={index}
+                      className={`size-4 ${filled ? 'fill-brand text-brand' : 'text-border-badge'}`}
+                      aria-hidden="true"
+                    />
+                  )
+                })}
+              </div>
               <p className="text-xl font-bold text-brand sm:text-2xl">
                 {details.bandLabel}!
               </p>

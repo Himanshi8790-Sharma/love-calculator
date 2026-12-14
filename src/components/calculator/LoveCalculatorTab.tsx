@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowRight, CheckCircle2, Heart, Palette, Sparkles } from 'lucide-react'
+import { ArrowRight, CheckCircle2, Heart, Palette, RotateCcw, Sparkles } from 'lucide-react'
 import Link from 'next/link'
 import type { FormEvent } from 'react'
 import { AnimatedCounter } from '@/components/result/AnimatedCounter'
@@ -22,6 +22,7 @@ type LoveCalculatorTabProps = {
   onFirstGenderChange: (gender: Gender) => void
   onSecondGenderChange: (gender: Gender) => void
   onSubmit: (event: FormEvent<HTMLFormElement>) => void
+  onReset?: () => void
 }
 
 function GenderSelector({
@@ -76,6 +77,7 @@ export function LoveCalculatorTab({
   onFirstGenderChange,
   onSecondGenderChange,
   onSubmit,
+  onReset,
 }: LoveCalculatorTabProps) {
   const fields = [
     {
@@ -119,7 +121,7 @@ export function LoveCalculatorTab({
             </div>
           </div>
 
-          <form onSubmit={onSubmit} className="mt-6 min-w-0 space-y-4">
+          <form onSubmit={onSubmit} noValidate className="mt-6 min-w-0 space-y-4">
             {fields.map(
               ({
                 id,
@@ -192,11 +194,24 @@ export function LoveCalculatorTab({
                 <CheckCircle2 className="size-4 shrink-0" />
                 <span>Compatibility Ready!</span>
               </span>
-              <span className="max-w-full truncate rounded-full bg-white px-3 py-0.5 text-xs font-semibold text-ink">
-                {previewDetails.firstName} ({previewDetails.firstGender === 'male' ? 'M' : 'F'})
-                {' & '}
-                {previewDetails.secondName} ({previewDetails.secondGender === 'male' ? 'M' : 'F'})
-              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="max-w-full truncate rounded-full bg-white px-3 py-0.5 text-xs font-semibold text-ink">
+                  {previewDetails.firstName} ({previewDetails.firstGender === 'male' ? 'M' : 'F'})
+                  {' & '}
+                  {previewDetails.secondName} ({previewDetails.secondGender === 'male' ? 'M' : 'F'})
+                </span>
+                {onReset && (
+                  <button
+                    type="button"
+                    onClick={onReset}
+                    aria-label="Reset calculator"
+                    className="inline-flex items-center gap-1 rounded-full border border-border-soft bg-white px-2.5 py-0.5 text-xs font-semibold text-ink-muted transition hover:border-brand hover:text-brand"
+                  >
+                    <RotateCcw className="size-3 shrink-0" aria-hidden="true" />
+                    <span>Reset</span>
+                  </button>
+                )}
+              </div>
             </div>
 
             {/* Score + Description */}

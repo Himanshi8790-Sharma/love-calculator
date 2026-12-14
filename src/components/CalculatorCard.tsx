@@ -34,6 +34,7 @@ type CalculatorCardProps = {
   onFirstGenderChange: (gender: Gender) => void
   onSecondGenderChange: (gender: Gender) => void
   onSubmit: (event: FormEvent<HTMLFormElement>) => void
+  onReset?: () => void
 }
 
 export function CalculatorCard({
@@ -50,6 +51,7 @@ export function CalculatorCard({
   onFirstGenderChange,
   onSecondGenderChange,
   onSubmit,
+  onReset,
 }: CalculatorCardProps) {
   const [activeTab, setActiveTab] = useState<TabId>('love')
 
@@ -115,6 +117,7 @@ export function CalculatorCard({
             onFirstGenderChange={onFirstGenderChange}
             onSecondGenderChange={onSecondGenderChange}
             onSubmit={onSubmit}
+            onReset={onReset}
           />
         )}
 

@@ -47,7 +47,39 @@ export function getModeSlug(mode: CalculatorMode): string {
 }
 
 function normalizeName(name: string): string {
-  return name.trim().normalize('NFC').toLowerCase().replace(/\s+/g, ' ')
+  const withoutAccents = name
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+  const lettersOnly = withoutAccents.replace(/[^\p{L}\s]/gu, ' ').trim().replace(/\s+/g, ' ')
+  return lettersOnly || withoutAccents.trim().replace(/\s+/g, ' ')
+}
+
+export function countNameLetters(name: string): number {
+  return (name.match(/\p{L}/gu) ?? []).length
+}
+
+export function validateCoupleNames(firstName: string, secondName: string): string | null {
+  const trimmedFirst = firstName.trim()
+  const trimmedSecond = secondName.trim()
+
+  if (!trimmedFirst || !trimmedSecond) {
+    return 'Please enter both names to calculate your score.'
+  }
+
+  if (countNameLetters(trimmedFirst) < 2 || countNameLetters(trimmedSecond) < 2) {
+    return 'Please enter full names (at least 2 letters each).'
+  }
+
+  return null
+}
+
+export function getStarRating(score: number): number {
+  if (score <= 0) return 0
+  if (score < 40) return 2
+  if (score < 70) return 3
+  if (score < 90) return 4
+  return 5
 }
 
 export function buildCoupleKey(

@@ -31,6 +31,7 @@ function CalculatorView({ initialMode }: { initialMode: CalculatorMode }) {
     handleSecondGenderChange,
     handleSelectMode,
     handleSubmit,
+    handleReset,
   } = useCalculator(initialMode)
 
   return (
@@ -49,6 +50,7 @@ function CalculatorView({ initialMode }: { initialMode: CalculatorMode }) {
         onFirstGenderChange={handleFirstGenderChange}
         onSecondGenderChange={handleSecondGenderChange}
         onSubmit={handleSubmit}
+        onReset={handleReset}
       />
       <ScoreMeaningsSection />
       <HowItWorksSection />
