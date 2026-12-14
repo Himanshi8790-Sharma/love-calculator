@@ -97,7 +97,7 @@ function FlamesPageView({
         onClearHistory={clearHistory}
         result={result}
       />
-      {!result && <FlamesResultSection result={null} />}
+      {/* {!result && <FlamesResultSection result={null} />} */}
       <FlamesHowItWorksSection />
       <FlamesLettersMeaningSection
         activeLetter={result?.outcome.letter}
