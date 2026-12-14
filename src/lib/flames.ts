@@ -2,6 +2,22 @@ import { generateShipName } from '@/lib/shipName'
 
 export type FlamesLetter = 'F' | 'L' | 'A' | 'M' | 'E' | 'S'
 
+export const FLAMES_LETTERS: readonly FlamesLetter[] = ['F', 'L', 'A', 'M', 'E', 'S']
+
+export const FLAMES_SCORE_PERCENT: Record<FlamesLetter, number> = {
+  F: 82,
+  L: 94,
+  A: 88,
+  M: 96,
+  E: 74,
+  S: 80,
+}
+
+export type LetterChip = {
+  char: string
+  cancelled: boolean
+}
+
 export type FlamesOutcome = {
   letter: FlamesLetter
   title: string
@@ -79,6 +95,34 @@ function extractLetters(name: string): string[] {
     .toLowerCase()
     .replace(/[^a-z]/g, '')
     .split('')
+}
+
+export function traceLetterCancellation(
+  nameA: string,
+  nameB: string,
+): {
+  chipsA: LetterChip[]
+  chipsB: LetterChip[]
+} {
+  const lettersA = extractLetters(nameA).map((c) => c.toUpperCase())
+  const lettersB = extractLetters(nameB).map((c) => c.toUpperCase())
+  const usedB = new Array<boolean>(lettersB.length).fill(false)
+
+  const chipsA = lettersA.map((ch) => {
+    const matchIndex = lettersB.findIndex((other, idx) => !usedB[idx] && other === ch)
+    if (matchIndex !== -1) {
+      usedB[matchIndex] = true
+      return { char: ch, cancelled: true }
+    }
+    return { char: ch, cancelled: false }
+  })
+
+  const chipsB = lettersB.map((ch, idx) => ({
+    char: ch,
+    cancelled: usedB[idx],
+  }))
+
+  return { chipsA, chipsB }
 }
 
 export function calculateFlamesResult(firstName: string, secondName: string): FlamesResultDetails {

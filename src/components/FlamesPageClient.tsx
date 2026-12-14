@@ -1,7 +1,7 @@
 'use client'
 
 import { useRouter, useSearchParams } from 'next/navigation'
-import { type FormEvent, useEffect, useRef, useState } from 'react'
+import { type FormEvent, useEffect, useState } from 'react'
 import { FlamesBenefitsSection } from '@/components/flames/FlamesBenefitsSection'
 import { FlamesExampleSection } from '@/components/flames/FlamesExampleSection'
 import { FlamesHeroCalculatorSection } from '@/components/flames/FlamesHeroCalculatorSection'
@@ -29,6 +29,7 @@ function FlamesPageView({
   const router = useRouter()
   const [firstName, setFirstName] = useState(initialFirst)
   const [secondName, setSecondName] = useState(initialSecond)
+  const [validationError, setValidationError] = useState<string | null>(null)
   const [activePair, setActivePair] = useState<{
     first: string
     second: string
@@ -38,37 +39,38 @@ function FlamesPageView({
       : null,
   )
   const { history, saveNames, clearHistory } = useNameHistory()
-  const shouldScrollRef = useRef(false)
 
   useEffect(() => {
     setFirstName(initialFirst)
     setSecondName(initialSecond)
     if (initialFirst.trim() && initialSecond.trim()) {
       setActivePair({ first: initialFirst, second: initialSecond })
+    } else {
+      setActivePair(null)
     }
   }, [initialFirst, initialSecond])
-
-  useEffect(() => {
-    if (activePair && shouldScrollRef.current) {
-      shouldScrollRef.current = false
-      document
-        .getElementById('flames-result')
-        ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
-  }, [activePair])
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const trimmedFirst = firstName.trim().replace(/\s+/g, ' ')
     const trimmedSecond = secondName.trim().replace(/\s+/g, ' ')
-    if (!trimmedFirst || !trimmedSecond) return
+    if (!trimmedFirst || !trimmedSecond) {
+      setValidationError('Please enter both names to calculate your FLAMES result.')
+      return
+    }
+    setValidationError(null)
     saveNames(trimmedFirst, trimmedSecond)
-    shouldScrollRef.current = true
     setActivePair({ first: trimmedFirst, second: trimmedSecond })
     router.replace(
       `/flames-calculator?${new URLSearchParams({ first: trimmedFirst, second: trimmedSecond }).toString()}`,
       { scroll: false },
     )
+  }
+
+  function handleReset() {
+    setActivePair(null)
+    setValidationError(null)
+    router.replace('/flames-calculator', { scroll: false })
   }
 
   const result = activePair
@@ -80,14 +82,22 @@ function FlamesPageView({
       <FlamesHeroCalculatorSection
         firstName={firstName}
         secondName={secondName}
-        onFirstNameChange={setFirstName}
-        onSecondNameChange={setSecondName}
+        onFirstNameChange={(value) => {
+          setFirstName(value)
+          if (validationError) setValidationError(null)
+        }}
+        onSecondNameChange={(value) => {
+          setSecondName(value)
+          if (validationError) setValidationError(null)
+        }}
         onSubmit={handleSubmit}
+        onReset={handleReset}
+        validationError={validationError}
         nameHistory={history}
         onClearHistory={clearHistory}
         result={result}
       />
-      <FlamesResultSection result={result} />
+      {!result && <FlamesResultSection result={null} />}
       <FlamesHowItWorksSection />
       <FlamesLettersMeaningSection
         activeLetter={result?.outcome.letter}

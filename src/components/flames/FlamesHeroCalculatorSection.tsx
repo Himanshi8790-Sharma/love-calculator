@@ -1,11 +1,14 @@
 'use client'
 
-import { ArrowDown, ArrowLeft, Flame } from 'lucide-react'
-import Link from 'next/link'
+import { ArrowDown, Flame } from 'lucide-react'
 import type { FormEvent } from 'react'
-import { NameHistoryInput } from '@/components/ui/NameHistoryInput'
-import { CONTAINER_CLASS, PRIMARY_BUTTON_CLASS } from '@/data/content'
-import type { FlamesResultDetails } from '@/lib/flames'
+import { FlamesInteractiveCard } from '@/components/flames/FlamesInteractiveCard'
+import { CONTAINER_CLASS } from '@/data/content'
+import {
+  FLAMES_LETTERS,
+  FLAMES_OUTCOMES,
+  type FlamesResultDetails,
+} from '@/lib/flames'
 
 type FlamesHeroCalculatorSectionProps = {
   firstName: string
@@ -13,18 +16,22 @@ type FlamesHeroCalculatorSectionProps = {
   onFirstNameChange: (value: string) => void
   onSecondNameChange: (value: string) => void
   onSubmit: (event: FormEvent<HTMLFormElement>) => void
+  onReset: () => void
+  validationError?: string | null
   nameHistory?: readonly string[]
   onClearHistory?: () => void
   result: FlamesResultDetails | null
 }
 
-/** Fold 1 hero and main FLAMES Calculator form. */
+/** Fold 1 hero and main in-place FLAMES Calculator box. */
 export function FlamesHeroCalculatorSection({
   firstName,
   secondName,
   onFirstNameChange,
   onSecondNameChange,
   onSubmit,
+  onReset,
+  validationError,
   nameHistory = [],
   onClearHistory,
   result,
@@ -65,78 +72,67 @@ export function FlamesHeroCalculatorSection({
 
             <p className="mt-4 max-w-[54ch] text-base leading-relaxed text-ink-muted">
               Friends, Lovers, Affection, Marriage, Enemies or Siblings. Just put in two names and
-              watch the letters disappear, leaving you with your classic FLAMES result. A fun name
-              love game for crushes, couples and friends.
+              watch the letters disappear, leaving you with your classic FLAMES result right inside
+              the calculator card.
             </p>
+
+            <div className="mt-5 grid grid-cols-3 gap-2 sm:grid-cols-6">
+              {FLAMES_LETTERS.map((letter) => {
+                const outcome = FLAMES_OUTCOMES[letter]
+                const isActive = result?.outcome.letter === letter
+                return (
+                  <div
+                    key={letter}
+                    className={`rounded-xl border px-2 py-2.5 text-center transition ${
+                      isActive
+                        ? 'border-brand bg-brand text-white shadow-sm'
+                        : 'border-border-soft bg-white/85 text-ink'
+                    }`}
+                  >
+                    <span
+                      className={`text-base font-extrabold ${
+                        isActive ? 'text-white' : 'text-brand'
+                      }`}
+                    >
+                      {letter}
+                    </span>
+                    <p
+                      className={`mt-0.5 truncate text-[11px] font-semibold ${
+                        isActive ? 'text-white/95' : 'text-ink-muted'
+                      }`}
+                    >
+                      {outcome.title}
+                    </p>
+                  </div>
+                )
+              })}
+            </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
-                href="#flames-result"
+                href={result ? '#flames-example' : '#flames-result'}
                 className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border-soft bg-surface-card px-5 text-sm font-semibold text-ink transition hover:border-brand/40 hover:bg-surface-tint"
               >
-                <span>{result ? 'Jump to Result' : 'See Sample Result'}</span>
+                <span>{result ? 'See Step-by-Step Math' : 'See Sample Result'}</span>
                 <ArrowDown className="size-4 text-brand" aria-hidden="true" />
               </a>
-
-              {/* <Link
-                href="/"
-                className="inline-flex min-h-11 items-center gap-2 px-3 text-sm font-semibold text-brand transition hover:underline"
-              >
-                <ArrowLeft className="size-4 shrink-0" aria-hidden="true" />
-                <span>Back to Love Calculator</span>
-              </Link> */}
             </div>
           </div>
 
           <div className="min-w-0 rounded-[24px] border border-white bg-surface-card p-6 shadow-calculator sm:rounded-[30px] sm:p-8">
-            <h2 className="text-xl font-bold text-ink sm:text-2xl">Enter Both Names</h2>
-            <p className="mt-1 text-sm text-ink-muted">
-              Type two names to run the classic FLAMES letter elimination.
-            </p>
-
-            <form onSubmit={onSubmit} className="mt-5 space-y-4">
-              <label className="block min-w-0 text-sm font-semibold text-ink">
-                Your Name
-                <div className="mt-1.5">
-                  <NameHistoryInput
-                    required
-                    pattern=".*\S.*"
-                    maxLength={60}
-                    value={firstName}
-                    onChange={onFirstNameChange}
-                    history={nameHistory}
-                    onClearHistory={onClearHistory}
-                    placeholder="e.g. Alex"
-                    className="block w-full min-w-0 rounded-xl border border-border-input bg-surface-input px-4 py-3.5 text-base font-normal text-ink placeholder:text-ink-placeholder transition focus:border-brand focus:bg-white focus:outline-none"
-                  />
-                </div>
-              </label>
-
-              <label className="block min-w-0 text-sm font-semibold text-ink">
-                Partner Name
-                <div className="mt-1.5">
-                  <NameHistoryInput
-                    required
-                    pattern=".*\S.*"
-                    maxLength={60}
-                    value={secondName}
-                    onChange={onSecondNameChange}
-                    history={nameHistory}
-                    onClearHistory={onClearHistory}
-                    placeholder="e.g. Jamie"
-                    className="block w-full min-w-0 rounded-xl border border-border-input bg-surface-input px-4 py-3.5 text-base font-normal text-ink placeholder:text-ink-placeholder transition focus:border-brand focus:bg-white focus:outline-none"
-                  />
-                </div>
-              </label>
-
-              <button
-                type="submit"
-                className={`${PRIMARY_BUTTON_CLASS} w-full rounded-xl px-4 py-3.5 text-center text-sm sm:px-6 sm:text-base`}
-              >
-                <Flame className="size-5 shrink-0" aria-hidden="true" />
-                <span>Calculate FLAMES Result</span>
-              </button>
-            </form>
+            <FlamesInteractiveCard
+              variant="card"
+              firstName={firstName}
+              secondName={secondName}
+              onFirstNameChange={onFirstNameChange}
+              onSecondNameChange={onSecondNameChange}
+              result={result}
+              validationError={validationError}
+              onSubmit={onSubmit}
+              onReset={onReset}
+              nameHistory={nameHistory}
+              onClearHistory={onClearHistory}
+            />
           </div>
         </div>
       </div>

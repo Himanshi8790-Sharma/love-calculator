@@ -11,19 +11,13 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { Section } from "@/components/ui/Section";
-import type { FlamesLetter, FlamesResultDetails } from "@/lib/flames";
+import {
+  FLAMES_SCORE_PERCENT,
+  type FlamesResultDetails,
+} from "@/lib/flames";
 
 const RING_RADIUS = 50;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
-
-const LETTER_SCORE_PERCENT: Record<FlamesLetter, number> = {
-  F: 82,
-  L: 94,
-  A: 88,
-  M: 96,
-  E: 74,
-  S: 80,
-};
 
 function ResultRing({ value, label }: { value: number; label: string }) {
   const offset =
@@ -157,7 +151,7 @@ export function FlamesResultSection({
     );
   }
 
-  const vibePercent = LETTER_SCORE_PERCENT[result.outcome.letter];
+  const vibePercent = FLAMES_SCORE_PERCENT[result.outcome.letter];
   const shareSummary = `${result.firstName} ♥ ${result.secondName} got "${result.outcome.letter} — ${result.outcome.title}" (${result.outcome.badge}) on LoveCalculator FLAMES!`;
 
   return (

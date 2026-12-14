@@ -1,36 +1,6 @@
 import { CheckCircle2, X } from 'lucide-react'
 import { Section } from '@/components/ui/Section'
-import { calculateFlamesResult } from '@/lib/flames'
-
-type LetterChip = {
-  char: string
-  cancelled: boolean
-}
-
-function traceLetterCancellation(nameA: string, nameB: string): {
-  chipsA: LetterChip[]
-  chipsB: LetterChip[]
-} {
-  const lettersA = nameA.toUpperCase().replace(/[^A-Z]/g, '').split('')
-  const lettersB = nameB.toUpperCase().replace(/[^A-Z]/g, '').split('')
-  const usedB = new Array<boolean>(lettersB.length).fill(false)
-
-  const chipsA = lettersA.map((ch) => {
-    const matchIndex = lettersB.findIndex((other, idx) => !usedB[idx] && other === ch)
-    if (matchIndex !== -1) {
-      usedB[matchIndex] = true
-      return { char: ch, cancelled: true }
-    }
-    return { char: ch, cancelled: false }
-  })
-
-  const chipsB = lettersB.map((ch, idx) => ({
-    char: ch,
-    cancelled: usedB[idx],
-  }))
-
-  return { chipsA, chipsB }
-}
+import { calculateFlamesResult, traceLetterCancellation } from '@/lib/flames'
 
 /** Fold 5 visual letter-cancellation and elimination example walkthrough. */
 export function FlamesExampleSection({
