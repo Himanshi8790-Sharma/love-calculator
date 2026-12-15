@@ -33,12 +33,13 @@ function ZodiacPageView({
     your: ZodiacSign
     their: ZodiacSign
   } | null>(hasQuery ? { your: initialYour, their: initialTheir } : null)
-  const shouldScrollRef = useRef(false)
+  const shouldScrollRef = useRef(hasQuery)
 
   useEffect(() => {
     setYourSign(initialYour)
     setTheirSign(initialTheir)
     if (hasQuery) {
+      shouldScrollRef.current = true
       setActivePair({ your: initialYour, their: initialTheir })
     }
   }, [initialYour, initialTheir, hasQuery])
@@ -46,9 +47,12 @@ function ZodiacPageView({
   useEffect(() => {
     if (activePair && shouldScrollRef.current) {
       shouldScrollRef.current = false
-      document
-        .getElementById('zodiac-result')
-        ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      const frameId = requestAnimationFrame(() => {
+        document
+          .getElementById('zodiac-result')
+          ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      })
+      return () => cancelAnimationFrame(frameId)
     }
   }, [activePair])
 
