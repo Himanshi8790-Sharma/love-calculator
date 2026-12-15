@@ -1,7 +1,7 @@
 'use client'
 
-import { useRouter, useSearchParams } from 'next/navigation'
-import { type FormEvent, useEffect, useState } from 'react'
+import { useSearchParams } from 'next/navigation'
+import { type FormEvent, useEffect, useRef, useState } from 'react'
 import { CtaBannerSection } from '@/components/sections/CtaBannerSection'
 import { FaqSection } from '@/components/sections/FaqSection'
 import { RelatedCalculatorsSection } from '@/components/sections/RelatedCalculatorsSection'
@@ -26,7 +26,6 @@ function ZodiacPageView({
   initialTheir: ZodiacSign
   hasQuery: boolean
 }) {
-  const router = useRouter()
   const [yourSign, setYourSign] = useState<ZodiacSign>(initialYour)
   const [theirSign, setTheirSign] = useState<ZodiacSign>(initialTheir)
   const [pickTarget, setPickTarget] = useState<'your' | 'their'>('your')
@@ -34,6 +33,7 @@ function ZodiacPageView({
     your: ZodiacSign
     their: ZodiacSign
   } | null>(hasQuery ? { your: initialYour, their: initialTheir } : null)
+  const shouldScrollRef = useRef(false)
 
   useEffect(() => {
     setYourSign(initialYour)
@@ -43,13 +43,19 @@ function ZodiacPageView({
     }
   }, [initialYour, initialTheir, hasQuery])
 
+  useEffect(() => {
+    if (activePair && shouldScrollRef.current) {
+      shouldScrollRef.current = false
+      document
+        .getElementById('zodiac-result')
+        ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }, [activePair])
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    shouldScrollRef.current = true
     setActivePair({ your: yourSign, their: theirSign })
-    router.replace(
-      `/zodiac-compatibility?${new URLSearchParams({ your: yourSign, their: theirSign }).toString()}`,
-      { scroll: false },
-    )
   }
 
   function handlePickSignFromGrid(sign: ZodiacSign) {

@@ -1,7 +1,6 @@
 'use client'
 
-import { ArrowDown, ArrowLeft, Heart, MoonStar, Sparkles } from 'lucide-react'
-import Link from 'next/link'
+import { ArrowDown, MoonStar, Sparkles } from 'lucide-react'
 import type { FormEvent } from 'react'
 import { CONTAINER_CLASS, PRIMARY_BUTTON_CLASS } from '@/data/content'
 import { ZODIAC_META, ZODIAC_SIGNS, type ZodiacResultDetails, type ZodiacSign } from '@/lib/zodiac'
@@ -27,7 +26,7 @@ type ZodiacHeroCalculatorSectionProps = {
   onYourSignChange: (sign: ZodiacSign) => void
   onTheirSignChange: (sign: ZodiacSign) => void
   onSubmit: (event: FormEvent<HTMLFormElement>) => void
-  result: ZodiacResultDetails | null
+  result?: ZodiacResultDetails | null
 }
 
 /** Fold 1 hero and main Zodiac Compatibility Calculator form. */
@@ -37,7 +36,6 @@ export function ZodiacHeroCalculatorSection({
   onYourSignChange,
   onTheirSignChange,
   onSubmit,
-  result,
 }: ZodiacHeroCalculatorSectionProps) {
   const yourMeta = ZODIAC_META[yourSign]
   const theirMeta = ZODIAC_META[theirSign]
@@ -56,20 +54,8 @@ export function ZodiacHeroCalculatorSection({
             </span>
 
             <h1 className="mt-4 break-words text-3xl font-extrabold leading-tight tracking-[-0.025em] text-ink sm:text-4xl lg:text-[2.75rem]">
-              {result ? (
-                <>
-                  {result.yourSign}{' '}
-                  <span className="inline-flex align-middle text-brand" aria-hidden="true">
-                    <Heart className="size-7 fill-current sm:size-8" />
-                  </span>{' '}
-                  {result.theirSign}
-                </>
-              ) : (
-                <>
-                  Zodiac Compatibility{' '}
-                  <em className="font-semibold italic text-brand-accent">Love Calculator</em>
-                </>
-              )}
+              Zodiac Compatibility{' '}
+              <em className="font-semibold italic text-brand-accent">Love Calculator</em>
             </h1>
 
             <p className="mt-4 max-w-[54ch] text-base leading-relaxed text-ink-muted">
@@ -84,17 +70,9 @@ export function ZodiacHeroCalculatorSection({
                 href="#zodiac-result"
                 className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border-soft bg-surface-card px-5 text-sm font-semibold text-ink transition hover:border-brand/40 hover:bg-surface-tint"
               >
-                <span>{result ? 'Jump to Full Breakdown' : 'See Sample Result'}</span>
+                <span>See Sample Result</span>
                 <ArrowDown className="size-4 text-brand" aria-hidden="true" />
               </a>
-
-              {/* <Link
-                href="/"
-                className="inline-flex min-h-11 items-center gap-2 px-3 text-sm font-semibold text-brand transition hover:underline"
-              >
-                <ArrowLeft className="size-4 shrink-0" aria-hidden="true" />
-                <span>Back to Love Calculator</span>
-              </Link> */}
             </div>
           </div>
 

@@ -50,24 +50,8 @@ export function FlamesHeroCalculatorSection({
             </span>
 
             <h1 className="mt-4 break-words text-3xl font-extrabold leading-tight tracking-[-0.025em] text-ink sm:text-4xl lg:text-[2.75rem]">
-              {result ? (
-                <>
-                  <span className="whitespace-pre-wrap [overflow-wrap:anywhere]">
-                    {result.firstName}
-                  </span>{' '}
-                  <span className="inline-flex align-middle text-brand" aria-hidden="true">
-                    <Flame className="size-7 sm:size-8" />
-                  </span>{' '}
-                  <span className="whitespace-pre-wrap [overflow-wrap:anywhere]">
-                    {result.secondName}
-                  </span>
-                </>
-              ) : (
-                <>
-                  FLAMES{' '}
-                  <em className="font-semibold italic text-brand-accent">Love Calculator</em>
-                </>
-              )}
+              FLAMES{' '}
+              <em className="font-semibold italic text-brand-accent">Love Calculator</em>
             </h1>
 
             <p className="mt-4 max-w-[54ch] text-base leading-relaxed text-ink-muted">
@@ -79,28 +63,13 @@ export function FlamesHeroCalculatorSection({
             <div className="mt-5 grid grid-cols-3 gap-2 sm:grid-cols-6">
               {FLAMES_LETTERS.map((letter) => {
                 const outcome = FLAMES_OUTCOMES[letter]
-                const isActive = result?.outcome.letter === letter
                 return (
                   <div
                     key={letter}
-                    className={`rounded-xl border px-2 py-2.5 text-center transition ${
-                      isActive
-                        ? 'border-brand bg-brand text-white shadow-sm'
-                        : 'border-border-soft bg-white/85 text-ink'
-                    }`}
+                    className="rounded-xl border border-border-soft bg-white/85 px-2 py-2.5 text-center text-ink"
                   >
-                    <span
-                      className={`text-base font-extrabold ${
-                        isActive ? 'text-white' : 'text-brand'
-                      }`}
-                    >
-                      {letter}
-                    </span>
-                    <p
-                      className={`mt-0.5 truncate text-[11px] font-semibold ${
-                        isActive ? 'text-white/95' : 'text-ink-muted'
-                      }`}
-                    >
+                    <span className="text-base font-extrabold text-brand">{letter}</span>
+                    <p className="mt-0.5 truncate text-[11px] font-semibold text-ink-muted">
                       {outcome.title}
                     </p>
                   </div>
@@ -113,7 +82,7 @@ export function FlamesHeroCalculatorSection({
                 href={result ? '#flames-example' : '#flames-result'}
                 className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border-soft bg-surface-card px-5 text-sm font-semibold text-ink transition hover:border-brand/40 hover:bg-surface-tint"
               >
-                <span>{result ? 'See Step-by-Step Math' : 'See Sample Result'}</span>
+                <span>See Sample Result</span>
                 <ArrowDown className="size-4 text-brand" aria-hidden="true" />
               </a>
             </div>

@@ -4,8 +4,6 @@ import {
   ArrowRight,
   Check,
   CheckCircle2,
-  ChevronDown,
-  ChevronUp,
   Copy,
   Flame,
   Hash,
@@ -177,7 +175,6 @@ export function FlamesInteractiveCard({
   variant = 'card',
 }: FlamesInteractiveCardProps) {
   const [copied, setCopied] = useState(false)
-  const [showTrace, setShowTrace] = useState(false)
   const [scoreFilled, setScoreFilled] = useState(false)
   const containerRef = useRef<HTMLDivElement | null>(null)
   const prevResultKeyRef = useRef<string | null>(null)
@@ -185,7 +182,6 @@ export function FlamesInteractiveCard({
   useEffect(() => {
     if (!result) {
       setScoreFilled(false)
-      setShowTrace(false)
       setCopied(false)
       prevResultKeyRef.current = null
       return
@@ -301,7 +297,7 @@ export function FlamesInteractiveCard({
           </div>
         </div>
 
-        {/* Verdict Quote Box */}
+        {/* Playful Verdict */}
         <div className="rounded-2xl border border-border-soft bg-surface-input/75 p-4 text-left">
           <p className="text-[11px] font-bold tracking-wider text-brand uppercase">
             Playful Verdict
@@ -311,35 +307,7 @@ export function FlamesInteractiveCard({
           </p>
         </div>
 
-        {variant === 'card' && (
-          <div className="space-y-3">
-            <button
-              type="button"
-              onClick={() => setShowTrace((prev) => !prev)}
-              aria-expanded={showTrace}
-              className="flex min-h-10 w-full items-center justify-between gap-2 rounded-xl border border-border-soft bg-surface-page px-4 py-2 text-xs font-semibold text-ink transition hover:border-brand/35 hover:bg-surface-tint sm:text-sm"
-            >
-              <span className="inline-flex items-center gap-2">
-                <Hash className="size-4 text-brand" aria-hidden="true" />
-                <span>
-                  {showTrace
-                    ? 'Hide Letter Elimination Steps'
-                    : 'View Letter Elimination Steps'}
-                </span>
-              </span>
-              {showTrace ? (
-                <ChevronUp className="size-4 text-ink-muted" aria-hidden="true" />
-              ) : (
-                <ChevronDown
-                  className="size-4 text-ink-muted"
-                  aria-hidden="true"
-                />
-              )}
-            </button>
-
-            {showTrace && <FlamesBreakdownPanel result={result} compact />}
-          </div>
-        )}
+        {/* Letter elimination steps are shown in the detailed section further down the page */}
 
         {/* Action Buttons */}
         <div className="grid gap-2.5 sm:grid-cols-2">
