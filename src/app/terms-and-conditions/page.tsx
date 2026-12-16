@@ -11,7 +11,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: "Terms and Conditions | LoveCalculator",
   description:
     "Read the terms for using LoveCalculator’s free love calculator, name compatibility, zodiac, and FLAMES tools.",
-  path: "/terms",
+  path: "/terms-and-conditions/",
   keywords: [
     "love calculator",
     "love name",
@@ -85,7 +85,7 @@ export default function TermsPage() {
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Terms and Conditions", path: "/terms" },
+          { name: "Terms and Conditions", path: "/terms-and-conditions/" },
         ])}
       />
       <InfoPageShell

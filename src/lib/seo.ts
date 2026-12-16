@@ -9,6 +9,14 @@ export const SITE_NAME = "LoveCalculator";
 export const CONTACT_EMAIL = "hello@lovecalculatorname.com.co";
 export const DEFAULT_OG_IMAGE = "/images/blog/love-score-guide.jpg";
 
+/** Normalizes site routes to canonical trailing-slash paths (matching `trailingSlash: true`). */
+export function normalizeCanonicalPath(path: string): string {
+  const trimmed = path.trim();
+  if (!trimmed || trimmed === "/") return "/";
+  const withLeading = trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
+  return withLeading.endsWith("/") ? withLeading : `${withLeading}/`;
+}
+
 type PageMetadataInput = {
   title: string;
   description: string;
@@ -35,7 +43,7 @@ export function buildPageMetadata({
   modifiedTime,
   authorName,
 }: PageMetadataInput): Metadata {
-  const canonicalPath = path.startsWith("/") ? path : `/${path}`;
+  const canonicalPath = normalizeCanonicalPath(path);
 
   return {
     title,
@@ -121,7 +129,7 @@ export function buildWebApplicationJsonLd({
     "@type": "WebApplication",
     name,
     description,
-    url: `${SITE_URL}${path}`,
+    url: `${SITE_URL}${normalizeCanonicalPath(path)}`,
     applicationCategory: "EntertainmentApplication",
     operatingSystem: "Any",
     browserRequirements: "Requires JavaScript",
@@ -143,7 +151,7 @@ export function buildBreadcrumbJsonLd(
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
-      item: `${SITE_URL}${item.path}`,
+      item: `${SITE_URL}${normalizeCanonicalPath(item.path)}`,
     })),
   };
 }
@@ -189,7 +197,7 @@ export function buildBlogPostingJsonLd(post: BlogPost) {
     },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `${SITE_URL}/blog/${post.slug}`,
+      "@id": `${SITE_URL}${normalizeCanonicalPath(`/category/blog/${post.slug}`)}`,
     },
   };
 }

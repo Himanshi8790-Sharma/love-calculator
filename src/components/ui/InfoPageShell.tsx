@@ -52,20 +52,20 @@ export function InfoPageShell({
                 <Mail className="size-4 shrink-0 text-brand" aria-hidden="true" />
                 <span>
                   Questions?{' '}
-                  <Link href="/contact" className="font-semibold text-brand hover:underline">
+                  <Link href="/contact-us/" className="font-semibold text-brand hover:underline">
                     Contact Us
                   </Link>
                 </span>
               </div>
 
               <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-ink-muted sm:text-sm">
-                <Link href="/privacy-policy" className="hover:text-brand">
+                <Link href="/privacy-policy/" className="hover:text-brand">
                   Privacy Policy
                 </Link>
-                <Link href="/terms" className="hover:text-brand">
+                <Link href="/terms-and-conditions/" className="hover:text-brand">
                   Terms &amp; Conditions
                 </Link>
-                <Link href="/disclaimer" className="hover:text-brand">
+                <Link href="/disclaimer/" className="hover:text-brand">
                   Disclaimer
                 </Link>
               </div>

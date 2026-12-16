@@ -8,7 +8,7 @@ export function BlogCard({ post }: { post: BlogPost }) {
   return (
     <article className="group flex min-w-0 flex-col overflow-hidden rounded-[24px] border border-border-soft bg-surface-card shadow-card transition duration-200 hover:-translate-y-0.5 hover:shadow-calculator">
       <Link
-        href={`/blog/${post.slug}`}
+        href={`/category/blog/${post.slug}/`}
         className="relative block aspect-[16/9] w-full overflow-hidden border-b border-border-soft bg-surface-tint"
       >
         <Image
@@ -38,7 +38,7 @@ export function BlogCard({ post }: { post: BlogPost }) {
 
           <h3 className="mt-3 text-lg font-bold leading-snug text-ink sm:text-xl">
             <Link
-              href={`/blog/${post.slug}`}
+              href={`/category/blog/${post.slug}/`}
               className="transition hover:text-brand"
             >
               {post.title}
@@ -61,7 +61,7 @@ export function BlogCard({ post }: { post: BlogPost }) {
           </div>
 
           <Link
-            href={`/blog/${post.slug}`}
+            href={`/category/blog/${post.slug}/`}
             className="inline-flex shrink-0 items-center gap-1 font-semibold text-brand transition hover:text-brand-hover"
           >
             <span>Read More</span>

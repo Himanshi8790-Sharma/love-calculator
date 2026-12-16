@@ -9,7 +9,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: "Contact Us | LoveCalculator",
   description:
     "Have feedback about LoveCalculator, spotted a layout issue or want to suggest a playful new feature for our love calculator? Send our team a message and we'll get back to you.",
-  path: "/contact",
+  path: "/contact-us/",
 });
 
 export default function ContactPage() {
@@ -18,7 +18,7 @@ export default function ContactPage() {
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Contact Us", path: "/contact" },
+          { name: "Contact Us", path: "/contact-us/" },
         ])}
       />
       <ContactHeroSection />

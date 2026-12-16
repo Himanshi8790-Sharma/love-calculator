@@ -12,10 +12,14 @@ import {
   PRIMARY_BUTTON_CLASS,
 } from '@/data/content'
 
+function normalizeRoute(path: string) {
+  return path.length > 1 ? path.replace(/\/$/, '') : path
+}
+
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [calculatorOpen, setCalculatorOpen] = useState(false)
-  const pathname = usePathname()
+  const pathname = normalizeRoute(usePathname())
 
   return (
     <header className="sticky top-0 z-20 border-b border-border-header bg-surface-page/95 backdrop-blur-sm">
@@ -37,10 +41,11 @@ export function Header() {
         <nav aria-label="Main navigation" className="hidden items-center gap-5 lg:flex xl:gap-7">
           {NAV_LINKS.map((item) => {
             const hasChildren = 'children' in item
+            const normalizedHref = normalizeRoute(item.href)
             const isActive =
-              pathname === item.href ||
+              pathname === normalizedHref ||
               (hasChildren &&
-                item.children.some((child) => pathname === child.href))
+                item.children.some((child) => pathname === normalizeRoute(child.href)))
 
             if (hasChildren) {
               return (
@@ -68,7 +73,7 @@ export function Header() {
                           key={child.href}
                           href={child.href}
                           className={`flex min-h-11 items-center rounded-lg px-3 text-sm font-medium transition hover:bg-surface-soft hover:text-brand ${
-                            pathname === child.href
+                            pathname === normalizeRoute(child.href)
                               ? 'bg-surface-soft text-brand'
                               : 'text-ink'
                           }`}
@@ -87,9 +92,9 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                aria-current={pathname === item.href ? 'page' : undefined}
+                aria-current={pathname === normalizedHref ? 'page' : undefined}
                 className={`inline-flex min-h-11 items-center whitespace-nowrap text-sm font-semibold transition hover:text-brand ${
-                  pathname === item.href ? 'text-brand' : 'text-ink'
+                  pathname === normalizedHref ? 'text-brand' : 'text-ink'
                 }`}
               >
                 {item.label}
@@ -128,10 +133,11 @@ export function Header() {
         >
           {NAV_LINKS.map((item) => {
             const hasChildren = 'children' in item
+            const normalizedHref = normalizeRoute(item.href)
             const isActive =
-              pathname === item.href ||
+              pathname === normalizedHref ||
               (hasChildren &&
-                item.children.some((child) => pathname === child.href))
+                item.children.some((child) => pathname === normalizeRoute(child.href)))
 
             if (hasChildren) {
               return (
@@ -159,7 +165,7 @@ export function Header() {
                           key={child.href}
                           href={child.href}
                           className={`flex min-h-10 items-center rounded-lg px-3 text-sm transition hover:bg-surface-soft hover:text-brand ${
-                            pathname === child.href
+                            pathname === normalizeRoute(child.href)
                               ? 'font-semibold text-brand'
                               : 'text-ink'
                           }`}
@@ -181,9 +187,9 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                aria-current={pathname === item.href ? 'page' : undefined}
+                aria-current={pathname === normalizedHref ? 'page' : undefined}
                 className={`flex min-h-11 items-center rounded-lg px-2 text-sm font-medium transition hover:bg-surface-soft ${
-                  pathname === item.href
+                  pathname === normalizedHref
                     ? 'font-semibold text-brand'
                     : 'text-ink'
                 }`}

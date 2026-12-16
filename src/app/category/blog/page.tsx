@@ -8,7 +8,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: "LoveCalculator Playbook & Stories | LoveCalculator",
   description:
     "Lighthearted reads on nostalgic schoolyard games, name-matching fun, sign chemistry, and date-night sparks kept clean, quick, and ad-free.",
-  path: "/blog",
+  path: "/category/blog/",
 });
 
 export default function BlogPage() {
@@ -17,7 +17,7 @@ export default function BlogPage() {
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Blog", path: "/blog" },
+          { name: "Blog", path: "/category/blog/" },
         ])}
       />
       <BlogExplorerClient />

@@ -1,5 +1,6 @@
 import { AboutSection } from '@/components/sections/AboutSection'
 import { AlgorithmJournalSection } from '@/components/sections/AlgorithmJournalSection'
+import { BlogGuidesSliderSection } from '@/components/sections/BlogGuidesSliderSection'
 import { CtaBannerSection } from '@/components/sections/CtaBannerSection'
 import { FaqSection } from '@/components/sections/FaqSection'
 import { HomeHeroCalculatorClient } from '@/components/sections/HomeHeroCalculatorClient'
@@ -17,6 +18,7 @@ export function LoveCalculatorPage() {
       <HowItWorksSection />
       <WhyUseSection />
       <AlgorithmJournalSection />
+      <BlogGuidesSliderSection />
       <RelatedCalculatorsSection />
       <AboutSection />
       <FaqSection />

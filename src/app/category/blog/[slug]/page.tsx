@@ -32,7 +32,7 @@ export async function generateMetadata({
     return buildPageMetadata({
       title: "Article Not Found | LoveCalculator",
       description: "The requested blog article could not be found.",
-      path: `/blog/${slug}`,
+      path: `/category/blog/${slug}/`,
       noIndex: true,
     });
   }
@@ -40,7 +40,7 @@ export async function generateMetadata({
   return buildPageMetadata({
     title: `${post.title} | LoveCalculator Blog`,
     description: post.excerpt,
-    path: `/blog/${post.slug}`,
+    path: `/category/blog/${post.slug}/`,
     type: "article",
     ogImage: post.image.src,
     publishedTime: new Date(post.publishedAt).toISOString(),
@@ -65,8 +65,8 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
         data={[
           buildBreadcrumbJsonLd([
             { name: "Home", path: "/" },
-            { name: "Blog", path: "/blog" },
-            { name: post.title, path: `/blog/${post.slug}` },
+            { name: "Blog", path: "/category/blog/" },
+            { name: post.title, path: `/category/blog/${post.slug}/` },
           ]),
           buildBlogPostingJsonLd(post),
         ]}

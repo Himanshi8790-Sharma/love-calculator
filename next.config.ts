@@ -2,10 +2,35 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  trailingSlash: true,
   poweredByHeader: false,
   compress: true,
   images: {
     formats: ["image/avif", "image/webp"],
+  },
+  async redirects() {
+    return [
+      {
+        source: "/blog/",
+        destination: "/category/blog/",
+        permanent: true,
+      },
+      {
+        source: "/blog/:slug/",
+        destination: "/category/blog/:slug/",
+        permanent: true,
+      },
+      {
+        source: "/contact/",
+        destination: "/contact-us/",
+        permanent: true,
+      },
+      {
+        source: "/terms/",
+        destination: "/terms-and-conditions/",
+        permanent: true,
+      },
+    ];
   },
   async headers() {
     return [

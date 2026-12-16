@@ -173,7 +173,7 @@ export function BlogExplorerClient() {
               <div className="grid lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:items-stretch">
                 {/* Left Cover Image */}
                 <Link
-                  href={`/blog/${featuredPost.slug}`}
+                  href={`/category/blog/${featuredPost.slug}/`}
                   className="relative block aspect-[16/9] w-full overflow-hidden border-b border-border-soft bg-surface-tint lg:aspect-auto lg:min-h-[300px] lg:border-b-0 lg:border-r"
                 >
                   <Image
@@ -215,7 +215,7 @@ export function BlogExplorerClient() {
 
                     <h2 className="mt-4 text-2xl font-bold leading-snug tracking-tight text-ink sm:text-3xl">
                       <Link
-                        href={`/blog/${featuredPost.slug}`}
+                        href={`/category/blog/${featuredPost.slug}/`}
                         className="transition hover:text-brand"
                       >
                         {featuredPost.title}
@@ -243,7 +243,7 @@ export function BlogExplorerClient() {
                     </div>
 
                     <Link
-                      href={`/blog/${featuredPost.slug}`}
+                      href={`/category/blog/${featuredPost.slug}/`}
                       className={`${PRIMARY_BUTTON_CLASS} px-6 text-sm`}
                     >
                       <span>Read More</span>

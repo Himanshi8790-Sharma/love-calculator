@@ -10,12 +10,12 @@ export function AlgorithmJournalSection() {
       title="How Does Love Calculator Calculate a Score?"
       subtitle="Take a closer look at the name formula that turns two names into your love percentages."
     >
-      <div className="mx-auto max-w-4xl rounded-[28px] border border-border-soft bg-surface-soft/70 p-4 sm:p-6">
-        <div className="space-y-4">
+      <div className="mx-auto w-full max-w-[1168px] rounded-[28px] border border-border-soft bg-surface-soft/70 p-4 sm:p-7">
+        <div className="space-y-4 sm:space-y-5">
           {FORMULA_GUIDE_ITEMS.map(({ icon, title, paragraphs }) => (
             <article
               key={title}
-              className="rounded-2xl border border-border-soft bg-surface-card p-5 shadow-card sm:p-7"
+              className="rounded-2xl border border-border-soft bg-surface-card p-5 shadow-card sm:p-8"
             >
               <div className="flex items-start gap-3.5 sm:gap-4">
                 <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-xl bg-surface-badge text-brand">

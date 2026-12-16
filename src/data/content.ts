@@ -5,13 +5,7 @@ export const PRIMARY_BUTTON_BASE_CLASS =
   "min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-white transition hover:bg-brand-hover";
 export const PRIMARY_BUTTON_CLASS = `inline-flex ${PRIMARY_BUTTON_BASE_CLASS}`;
 
-// export const NAV_LINKS = [
-//   { label: 'Home', href: '/' },
-//   { label: 'Calculator', href: '/calculator' },
-//   { label: 'How It Works', href: '/how-it-works' },
-//   { label: 'About Us', href: '/about' },
-//   { label: 'Blog', href: '/blog' },
-// ] as const
+
 export const NAV_LINKS = [
   { label: "Home", href: "/" },
   {
@@ -28,11 +22,11 @@ export const NAV_LINKS = [
       },
     ],
   },
-  { label: "How It Works", href: "/how-it-works" },
-  { label: "About Us", href: "/about-us" },
-  { label: "Blog", href: "/blog" },
-  { label: "FAQ", href: "/faq" },
-  { label: "Contact", href: "/contact" },
+  { label: "How It Works", href: "/how-it-works/" },
+  { label: "About Us", href: "/about-us/" },
+  { label: "Blog", href: "/category/blog/" },
+  { label: "FAQ", href: "/faq/" },
+  { label: "Contact", href: "/contact-us/" },
 ] as const;
 
 export const LOVE_SCORE_BANDS = [
@@ -510,9 +504,9 @@ export const TESTIMONIALS = [
 ] as const;
 
 export const FOOTER_INFO_ITEMS = [
-  { label: "FAQ", href: "/faq" },
-  { label: "Contact", href: "/contact" },
-  { label: "Privacy Policy", href: "/privacy-policy" },
-  { label: "Terms & Conditions", href: "/terms" },
-  { label: "Disclaimer", href: "/disclaimer" },
+  { label: "FAQ", href: "/faq/" },
+  { label: "Contact", href: "/contact-us/" },
+  { label: "Privacy Policy", href: "/privacy-policy/" },
+  { label: "Terms & Conditions", href: "/terms-and-conditions/" },
+  { label: "Disclaimer", href: "/disclaimer/" },
 ] as const;

@@ -64,7 +64,7 @@ export function BlogDetailView({ post, relatedPosts }: BlogDetailViewProps) {
               <span>Home</span>
             </Link>
             <ChevronRight className="size-3.5 shrink-0" aria-hidden="true" />
-            <Link href="/blog" className="hover:text-brand">
+            <Link href="/category/blog/" className="hover:text-brand">
               Blog
             </Link>
             <ChevronRight className="size-3.5 shrink-0" aria-hidden="true" />
@@ -319,7 +319,7 @@ export function BlogDetailView({ post, relatedPosts }: BlogDetailViewProps) {
               {/* Article Footer Actions */}
               <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-border-soft pt-6">
                 <Link
-                  href="/blog"
+                  href="/category/blog/"
                   className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-brand transition hover:underline"
                 >
                   <ArrowLeft className="size-4 shrink-0" aria-hidden="true" />
@@ -364,7 +364,7 @@ export function BlogDetailView({ post, relatedPosts }: BlogDetailViewProps) {
                 </p>
               </div>
               <Link
-                href="/blog"
+                href="/category/blog/"
                 className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-border-soft bg-surface-card px-4 text-xs font-semibold text-brand transition hover:border-brand/40 hover:bg-surface-tint sm:text-sm"
               >
                 <ArrowLeft className="size-3.5" aria-hidden="true" />
