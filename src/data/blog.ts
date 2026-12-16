@@ -1,5 +1,11 @@
 export type BlogCategory = "Name Games" | "Zodiac Guides" | "Love Tips";
 
+export type BlogAuthor = {
+  name: string;
+  role: string;
+  bio: string;
+};
+
 export type BlogArticleSection = {
   id: string;
   heading: string;
@@ -18,11 +24,35 @@ export type BlogPost = {
   excerpt: string;
   category: BlogCategory;
   publishedAt: string;
+  updatedAt: string;
   readTime: string;
-  author: string;
+  author: BlogAuthor;
+  image: {
+    src: string;
+    alt: string;
+  };
+  topics: readonly string[];
   featured?: boolean;
   highlights: readonly string[];
   sections: readonly BlogArticleSection[];
+};
+
+const AUTHORS: Record<"ananya" | "rohan" | "meera", BlogAuthor> = {
+  ananya: {
+    name: "Ananya Sharma",
+    role: "Editorial Contributor",
+    bio: "Ananya writes compatibility explainers and playful UX guides at LoveCalculator, focusing on clear mechanics and privacy-first browser tools.",
+  },
+  rohan: {
+    name: "Rohan Verma",
+    role: "Astrology & Signs Writer",
+    bio: "Rohan explores elemental astrology pairings, zodiac communication habits, and fun star-sign insights for couples and friends.",
+  },
+  meera: {
+    name: "Meera Kapoor",
+    role: "Lifestyle & Features Writer",
+    bio: "Meera curates conversation starters, nostalgic schoolyard games, and relaxed date-night ideas for LoveCalculator readers.",
+  },
 };
 
 export const BLOG_CATEGORIES: readonly BlogCategory[] = [
@@ -38,9 +68,20 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     excerpt:
       "Ever wondered why Alex + Jamie and Jamie + Alex always return the exact same score? Learn how name normalization, sorting, and hashing work under the hood.",
     category: "Name Games",
-    publishedAt: "December 12, 2026",
+    publishedAt: "Dec 12, 2026",
+    updatedAt: "Dec 14, 2026",
     readTime: "4 min read",
-    author: "LoveCalculator Editorial",
+    author: AUTHORS.ananya,
+    image: {
+      src: "/images/blog/love-score-guide.jpg",
+      alt: "Illustration showing how two entered names convert into a compatibility percentage card",
+    },
+    topics: [
+      "love calculator",
+      "name matching",
+      "deterministic score",
+      "compatibility guide",
+    ],
     featured: true,
     highlights: [
       "Both names are lowercased, stripped of accents, and trimmed before matching.",
@@ -94,9 +135,20 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     excerpt:
       "Discover how the four classical zodiac elements interact in love and friendship, and why both harmonious and contrasting signs can spark great chemistry.",
     category: "Zodiac Guides",
-    publishedAt: "December 10, 2026",
+    publishedAt: "Dec 10, 2026",
+    updatedAt: "Dec 12, 2026",
     readTime: "5 min read",
-    author: "LoveCalculator Editorial",
+    author: AUTHORS.rohan,
+    image: {
+      src: "/images/blog/zodiac-elements-guide.jpg",
+      alt: "Celestial illustration depicting Fire, Earth, Air, and Water zodiac compatibility elements",
+    },
+    topics: [
+      "zodiac compatibility",
+      "four elements",
+      "astrology pairings",
+      "star signs",
+    ],
     highlights: [
       "Fire & Air amplify energy, curiosity, and fast-moving conversation.",
       "Earth & Water build grounded emotional safety, patience, and devotion.",
@@ -147,9 +199,20 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     excerpt:
       "Curious how crossing out shared letters in two names lands on Friends, Lovers, Affection, Marriage, Enemies, or Siblings? Here is the full walkthrough.",
     category: "Name Games",
-    publishedAt: "December 07, 2026",
+    publishedAt: "Dec 07, 2026",
+    updatedAt: "Dec 10, 2026",
     readTime: "4 min read",
-    author: "LoveCalculator Editorial",
+    author: AUTHORS.ananya,
+    image: {
+      src: "/images/blog/flames-game-guide.jpg",
+      alt: "Notebook paper editorial illustration featuring F L A M E S letter tiles and paper hearts",
+    },
+    topics: [
+      "flames game",
+      "letter cancellation",
+      "name compatibility",
+      "step-by-step rules",
+    ],
     highlights: [
       "Shared letters between both cleaned names cancel out one pair at a time.",
       "The count of leftover letters becomes your elimination step around F-L-A-M-E-S.",
@@ -196,9 +259,20 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     excerpt:
       "Skip awkward small talk with playful name-score challenges, FLAMES throwbacks, and zodiac trivia you can try together in under two minutes.",
     category: "Love Tips",
-    publishedAt: "December 04, 2026",
+    publishedAt: "Dec 04, 2026",
+    updatedAt: "Dec 06, 2026",
     readTime: "3 min read",
-    author: "LoveCalculator Editorial",
+    author: AUTHORS.meera,
+    image: {
+      src: "/images/blog/date-night-icebreakers.jpg",
+      alt: "Illustration of two coffee cups with heart latte art and playful conversation starter cards",
+    },
+    topics: [
+      "date night ideas",
+      "icebreakers",
+      "couple games",
+      "conversation prompts",
+    ],
     highlights: [
       "Compare Love vs. Friends scores for the same names to spark laughs.",
       "Use Zodiac date-vibe cards as spontaneous weekend activity prompts.",

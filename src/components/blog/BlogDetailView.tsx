@@ -2,20 +2,23 @@
 
 import {
   ArrowLeft,
-  ArrowRight,
   Calendar,
   Check,
   ChevronRight,
   Clock,
   Copy,
+  Home,
   List,
+  RefreshCw,
   Sparkles,
+  Tag,
   User,
 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { BlogCard } from "@/components/blog/BlogCard";
 import type { BlogPost } from "@/data/blog";
-import { CONTAINER_CLASS, PRIMARY_BUTTON_CLASS } from "@/data/content";
+import { CONTAINER_CLASS } from "@/data/content";
 
 type BlogDetailViewProps = {
   post: BlogPost;
@@ -26,7 +29,7 @@ function formatTocLabel(heading: string): string {
   return heading.replace(/^\d+\.\s*/, "");
 }
 
-/** Clean editorial blog detail view with left TOC sidebar, right article body, and related guides. */
+/** Editorial blog detail view matching reference split hero, left TOC sidebar, cover artwork, author card, and related articles. */
 export function BlogDetailView({ post, relatedPosts }: BlogDetailViewProps) {
   const [copied, setCopied] = useState(false);
   const [activeSectionId, setActiveSectionId] = useState<string>(
@@ -45,50 +48,86 @@ export function BlogDetailView({ post, relatedPosts }: BlogDetailViewProps) {
 
   return (
     <>
-      {/* Article Header */}
-      <section className="border-b border-border-hero bg-[radial-gradient(ellipse_at_85%_20%,#f9dce7,transparent_58%),linear-gradient(125deg,#fff8f7,#fff0f4)] py-10 sm:py-14">
+      {/* Split Article Header: Metadata Left, Cover Image Right */}
+      <section className="overflow-hidden border-b border-border-hero bg-[radial-gradient(ellipse_at_85%_20%,#f9dce7,transparent_58%),linear-gradient(125deg,#fff8f7,#fff0f4)] py-10 sm:py-14">
         <div className={CONTAINER_CLASS}>
-          <div className="mx-auto max-w-4xl">
-            <nav
-              aria-label="Breadcrumb"
-              className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-ink-muted sm:text-sm"
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-ink-muted sm:text-sm"
+          >
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1 hover:text-brand"
             >
-              <Link href="/" className="hover:text-brand">
-                Home
-              </Link>
-              <ChevronRight className="size-3.5 shrink-0" aria-hidden="true" />
-              <Link href="/blog" className="hover:text-brand">
-                Blog
-              </Link>
-              <ChevronRight className="size-3.5 shrink-0" aria-hidden="true" />
-              <span className="text-brand">{post.category}</span>
-            </nav>
+              <Home className="size-3.5 text-brand" aria-hidden="true" />
+              <span>Home</span>
+            </Link>
+            <ChevronRight className="size-3.5 shrink-0" aria-hidden="true" />
+            <Link href="/blog" className="hover:text-brand">
+              Blog
+            </Link>
+            <ChevronRight className="size-3.5 shrink-0" aria-hidden="true" />
+            <span className="truncate text-ink">{post.title}</span>
+          </nav>
 
-            <div className="mt-5 flex flex-wrap items-center gap-3 text-xs font-semibold text-ink-muted sm:text-sm">
-              <span className="rounded-full border border-border-badge bg-white/85 px-3.5 py-1 text-brand">
+          <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center lg:gap-10">
+            {/* Left Info */}
+            <div className="min-w-0">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-border-badge bg-white/90 px-3.5 py-1 text-xs font-bold text-brand shadow-xs">
                 {post.category}
               </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Calendar className="size-3.5 text-brand" aria-hidden="true" />
-                {post.publishedAt}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Clock className="size-3.5 text-brand" aria-hidden="true" />
-                {post.readTime}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <User className="size-3.5 text-brand" aria-hidden="true" />
-                {post.author}
-              </span>
+
+              <h1 className="mt-4 break-words text-3xl font-extrabold leading-tight tracking-[-0.025em] text-ink sm:text-4xl lg:text-[2.5rem]">
+                {post.title}
+              </h1>
+
+              <p className="mt-3.5 max-w-[58ch] text-base leading-relaxed text-ink-muted sm:text-lg">
+                {post.excerpt}
+              </p>
+
+              {/* Author + Date + Read Time Strip */}
+              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-border-soft/80 pt-5 text-xs text-ink-muted sm:text-sm">
+                <div className="flex items-center gap-2.5">
+                  <span className="grid size-9 shrink-0 place-items-center text-brand ">
+                    <User className="size-4" aria-hidden="true" />
+                  </span>
+                  <div className="leading-tight">
+                    <p className="font-bold text-ink">{post.author.name}</p>
+                    <p className="text-[11px] text-ink-muted sm:text-xs">
+                      {post.author.role}
+                    </p>
+                  </div>
+                </div>
+
+                <span className="inline-flex items-center gap-1.5 font-medium">
+                  <Clock className="size-3.5 text-brand" aria-hidden="true" />
+                  {post.readTime}
+                </span>
+
+                <span className="inline-flex items-center gap-1.5 font-medium">
+                  <Calendar className="size-3.5 text-brand" aria-hidden="true" />
+                  Published: {post.publishedAt}
+                </span>
+
+                <span className="inline-flex items-center gap-1.5 font-medium">
+                  <RefreshCw className="size-3.5 text-brand" aria-hidden="true" />
+                  Updated: {post.updatedAt}
+                </span>
+              </div>
             </div>
 
-            <h1 className="mt-4 break-words text-3xl font-extrabold leading-tight tracking-[-0.025em] text-ink sm:text-4xl lg:text-[2.65rem]">
-              {post.title}
-            </h1>
-
-            <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-ink-muted sm:text-lg">
-              {post.excerpt}
-            </p>
+            {/* Right Framed Cover Image */}
+            <div className="min-w-0">
+              <div className="overflow-hidden rounded-[24px] border border-white bg-surface-card p-2 shadow-calculator sm:rounded-[28px]">
+                <div className="aspect-[16/9] overflow-hidden rounded-[18px] bg-surface-tint sm:rounded-[20px]">
+                  <img
+                    src={post.image.src}
+                    alt={post.image.alt}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -97,9 +136,8 @@ export function BlogDetailView({ post, relatedPosts }: BlogDetailViewProps) {
       <section className="bg-surface-page py-10 sm:py-14">
         <div className={CONTAINER_CLASS}>
           <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-            {/* Left Sidebar (Desktop Left, Stacks Cleanly Below Article on Mobile) */}
+            {/* Left Sticky Table of Contents Sidebar */}
             <aside className="order-2 min-w-0 space-y-6 lg:sticky lg:top-24 lg:order-1 lg:col-span-4">
-              {/* Structured Table of Contents Card */}
               <div className="rounded-[24px] border border-border-soft bg-surface-card p-6 shadow-card">
                 <div className="flex items-center gap-2.5 border-b border-border-soft pb-3.5">
                   <List
@@ -171,30 +209,6 @@ export function BlogDetailView({ post, relatedPosts }: BlogDetailViewProps) {
                   })}
                 </nav>
               </div>
-
-              {/* Try LoveCalculator Card */}
-              {/* <div className="rounded-[24px] border border-border-soft bg-surface-tint p-6 shadow-card">
-                <p className="text-xs font-bold tracking-[0.08em] text-brand uppercase">
-                  Try LoveCalculator
-                </p>
-                <h2 className="mt-2 text-xl font-bold text-ink">Ready to Test Your Score?</h2>
-                <p className="mt-2 text-sm leading-6 text-ink-muted">
-                  Put these concepts to the test right now with our free Love, Zodiac, or FLAMES
-                  calculators.
-                </p>
-                <div className="mt-5 flex flex-col gap-2.5">
-                  <Link href="/calculator" className={`${PRIMARY_BUTTON_CLASS} w-full text-sm`}>
-                    <span>Open Love Calculator</span>
-                    <ArrowRight className="size-4" aria-hidden="true" />
-                  </Link>
-                  <Link
-                    href="/flames-calculator"
-                    className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-border-soft bg-surface-card px-4 text-sm font-semibold text-brand transition hover:bg-surface-soft"
-                  >
-                    Play FLAMES Game
-                  </Link>
-                </div>
-              </div> */}
             </aside>
 
             {/* Right Article Body */}
@@ -257,8 +271,49 @@ export function BlogDetailView({ post, relatedPosts }: BlogDetailViewProps) {
                 ))}
               </div>
 
+              {/* Topics / Tags Strip */}
+              {post.topics.length > 0 && (
+                <div className="mt-9 flex flex-wrap items-center gap-2 border-t border-border-soft pt-6">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-ink-muted uppercase">
+                    <Tag className="size-3.5 text-brand" aria-hidden="true" />
+                    <span>Topics:</span>
+                  </span>
+                  {post.topics.map((topic) => (
+                    <span
+                      key={topic}
+                      className="rounded-full border border-border-soft bg-surface-page px-3 py-1 text-xs font-medium text-ink"
+                    >
+                      {topic}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              {/* About the Author Card */}
+              <div className="mt-6 rounded-2xl border border-border-soft bg-surface-page p-5 sm:p-6">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+                  <span className="grid size-12 shrink-0 place-items-center rounded-full bg-surface-tint text-brand ring-1 ring-border-soft">
+                    <User className="size-5" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-bold tracking-[0.12em] text-brand uppercase">
+                      About the Author
+                    </p>
+                    <p className="mt-0.5 text-base font-bold text-ink">
+                      {post.author.name}
+                    </p>
+                    <p className="text-xs font-semibold text-ink-muted">
+                      {post.author.role}
+                    </p>
+                    <p className="mt-2 text-sm leading-6 text-ink-muted">
+                      {post.author.bio}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
               {/* Article Footer Actions */}
-              <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-border-soft pt-6">
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-border-soft pt-6">
                 <Link
                   href="/blog"
                   className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-brand transition hover:underline"
@@ -296,56 +351,26 @@ export function BlogDetailView({ post, relatedPosts }: BlogDetailViewProps) {
           <div className={CONTAINER_CLASS}>
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="text-xs font-bold tracking-[0.08em] text-brand uppercase">
-                  Keep Reading
-                </p>
-                <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-                  More From the LoveCalculator Blog
+                <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+                  Related Articles
                 </h2>
+                <p className="mt-1 text-sm text-ink-muted sm:text-base">
+                  Continue exploring compatibility rules, star signs, and playful
+                  name games.
+                </p>
               </div>
               <Link
                 href="/blog"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:underline"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-border-soft bg-surface-card px-4 text-xs font-semibold text-brand transition hover:border-brand/40 hover:bg-surface-tint sm:text-sm"
               >
-                <span>View all articles</span>
-                <ArrowRight className="size-4" aria-hidden="true" />
+                <ArrowLeft className="size-3.5" aria-hidden="true" />
+                <span>Back to Blogs</span>
               </Link>
             </div>
 
-            <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {relatedPosts.map((item) => (
-                <article
-                  key={item.slug}
-                  className="flex min-w-0 flex-col justify-between rounded-[24px] border border-border-soft bg-surface-card p-6 shadow-card transition hover:-translate-y-0.5"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 text-xs font-semibold">
-                      <span className="rounded-full bg-surface-pill px-3 py-1 text-brand">
-                        {item.category}
-                      </span>
-                      <span className="text-ink-muted">{item.readTime}</span>
-                    </div>
-                    <h3 className="mt-4 text-lg font-bold leading-snug text-ink">
-                      <Link
-                        href={`/blog/${item.slug}`}
-                        className="hover:text-brand"
-                      >
-                        {item.title}
-                      </Link>
-                    </h3>
-                    <p className="mt-2 text-sm leading-6 text-ink-muted">
-                      {item.excerpt}
-                    </p>
-                  </div>
-
-                  <Link
-                    href={`/blog/${item.slug}`}
-                    className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-brand-hover"
-                  >
-                    <span>Read Guide</span>
-                    <ArrowRight className="size-3.5" aria-hidden="true" />
-                  </Link>
-                </article>
+                <BlogCard key={item.slug} post={item} />
               ))}
             </div>
           </div>

@@ -4,24 +4,28 @@ import {
   ArrowRight,
   BookOpen,
   Calendar,
+  ChevronRight,
   Clock,
+  Home,
   Search,
   Sparkles,
+  User,
 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { BlogCard } from "@/components/blog/BlogCard";
 import { BLOG_CATEGORIES, BLOG_POSTS, type BlogCategory } from "@/data/blog";
 import { CONTAINER_CLASS, PRIMARY_BUTTON_CLASS } from "@/data/content";
 
 type FilterOption = "All" | BlogCategory;
 
 const CATEGORY_LABELS: Record<BlogCategory, string> = {
-  "Name Games": "Name Match",
-  "Zodiac Guides": "Star Signs",
-  "Love Tips": "Date Ideas",
+  "Name Games": "Name Games",
+  "Zodiac Guides": "Zodiac Guides",
+  "Love Tips": "Love & Date Tips",
 };
 
-/** Blog hero with search/category filtering plus featured & grid article listing. */
+/** Blog hero with search/category filtering plus featured image-split spotlight & grid article listing. */
 export function BlogExplorerClient() {
   const [selectedCategory, setSelectedCategory] = useState<FilterOption>("All");
   const [query, setQuery] = useState("");
@@ -35,7 +39,9 @@ export function BlogExplorerClient() {
       !normalizedQuery ||
       post.title.toLowerCase().includes(normalizedQuery) ||
       post.excerpt.toLowerCase().includes(normalizedQuery) ||
-      post.category.toLowerCase().includes(normalizedQuery);
+      post.category.toLowerCase().includes(normalizedQuery) ||
+      post.author.name.toLowerCase().includes(normalizedQuery) ||
+      post.topics.some((topic) => topic.includes(normalizedQuery));
     return matchesCategory && matchesQuery;
   });
 
@@ -54,67 +60,105 @@ export function BlogExplorerClient() {
   return (
     <>
       {/* Hero & Filters */}
-      <section className="overflow-hidden border-b border-border-hero bg-[radial-gradient(ellipse_at_85%_20%,#f9dce7,transparent_58%),linear-gradient(125deg,#fff8f7,#fff0f4)] py-12 sm:py-16 lg:py-20">
+      <section className="overflow-hidden border-b border-border-hero bg-[radial-gradient(ellipse_at_85%_20%,#f9dce7,transparent_58%),linear-gradient(125deg,#fff8f7,#fff0f4)] py-8">
         <div className={CONTAINER_CLASS}>
           <div className="mx-auto max-w-3xl text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-border-badge bg-white/85 px-4 py-1.5 text-xs font-bold tracking-[0.06em] text-brand uppercase shadow-sm">
-              <BookOpen className="size-3.5 shrink-0" aria-hidden="true" />
-              <span>Learning Center &amp; Blog</span>
-            </span>
+            <nav
+              aria-label="Breadcrumb"
+              className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-ink-muted sm:text-sm"
+            >
+              <Link
+                href="/"
+                className="inline-flex items-center gap-1 hover:text-brand"
+              >
+                <Home className="size-3.5 text-brand" aria-hidden="true" />
+                <span>Home</span>
+              </Link>
+              <ChevronRight className="size-3.5 shrink-0" aria-hidden="true" />
+              <span className="text-ink">Blog</span>
+            </nav>
 
-            <h1 className="mt-5 text-3xl font-extrabold leading-tight tracking-[-0.03em] text-ink sm:text-5xl">
+            <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-[-0.03em] text-ink sm:text-5xl">
               LoveCalculator{" "}
               <em className="font-semibold italic text-brand-accent">
-                Playbook &amp; Stories
+                Blog &amp; Practical Guides
               </em>
             </h1>
 
             <p className="mx-auto mt-4 max-w-[56ch] text-base leading-relaxed text-ink-muted sm:text-[1.0625rem]">
-              Lighthearted reads on nostalgic schoolyard games, name-matching
-              fun, sign chemistry, and date-night sparks kept clean, quick, and
-              ad-free.
+              Explore friendly guides, clear explanations, and playful examples
+              covering name compatibility, classic FLAMES rules, zodiac
+              elements, and date-night ideas.
             </p>
 
-            {/* Search Input */}
+            {/* Search Pill with Count Badge */}
             <div className="mx-auto mt-7 max-w-xl">
-              <label className="relative block">
-                <span className="sr-only">Search blog articles</span>
-                <Search
-                  className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-ink-muted"
-                  aria-hidden="true"
-                />
-                <input
-                  type="search"
-                  value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Search name games, match tips, zodiac notes..."
-                  className="block w-full rounded-full border border-border-soft bg-surface-card py-3.5 pl-11 pr-5 text-sm text-ink shadow-sm placeholder:text-ink-placeholder transition focus:border-brand focus:outline-none sm:text-base"
-                />
-              </label>
+              <div className="relative flex items-center rounded-full border border-border-soft bg-surface-card p-1.5 shadow-sm transition focus-within:border-brand">
+                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-brand text-white">
+                  <Search className="size-4" aria-hidden="true" />
+                </span>
+                <label className="min-w-0 flex-1">
+                  <span className="sr-only">Search blog articles</span>
+                  <input
+                    type="search"
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                    placeholder="Search guides by title, topic, or author..."
+                    className="block w-full bg-transparent px-3.5 py-2 text-sm text-ink placeholder:text-ink-placeholder focus:outline-none sm:text-base"
+                  />
+                </label>
+                <span className="mr-1 shrink-0 rounded-full bg-surface-tint px-3 py-1 text-xs font-bold text-brand">
+                  {filteredPosts.length}{" "}
+                  {filteredPosts.length === 1 ? "Guide" : "Guides"}
+                </span>
+              </div>
             </div>
 
-            {/* Category Pills */}
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-              {(["All", ...BLOG_CATEGORIES] as const).map((category) => {
-                const active = selectedCategory === category;
-                return (
-                  <button
-                    key={category}
-                    type="button"
-                    onClick={() => setSelectedCategory(category)}
-                    aria-pressed={active}
-                    className={`min-h-10 rounded-full px-4 text-xs font-semibold transition sm:text-sm ${
-                      active
-                        ? "bg-brand text-white shadow-sm"
-                        : "border border-border-soft bg-surface-card text-ink hover:border-brand/40 hover:bg-surface-tint"
-                    }`}
-                  >
-                    {category === "All"
-                      ? "All Posts"
-                      : CATEGORY_LABELS[category]}
-                  </button>
-                );
-              })}
+            {/* Topic Label & Category Pills */}
+            <div className="mt-6">
+              <p className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.12em] text-ink-muted uppercase">
+                <BookOpen className="size-3.5 text-brand" aria-hidden="true" />
+                <span>Browse by Topic</span>
+              </p>
+
+              <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+                {(["All", ...BLOG_CATEGORIES] as const).map((category) => {
+                  const active = selectedCategory === category;
+                  const count =
+                    category === "All"
+                      ? BLOG_POSTS.length
+                      : BLOG_POSTS.filter((p) => p.category === category).length;
+
+                  return (
+                    <button
+                      key={category}
+                      type="button"
+                      onClick={() => setSelectedCategory(category)}
+                      aria-pressed={active}
+                      className={`inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-xs font-semibold transition sm:text-sm ${
+                        active
+                          ? "bg-brand text-white shadow-sm"
+                          : "border border-border-soft bg-surface-card text-ink hover:border-brand/40 hover:bg-surface-tint"
+                      }`}
+                    >
+                      <span>
+                        {category === "All"
+                          ? "All"
+                          : CATEGORY_LABELS[category]}
+                      </span>
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                          active
+                            ? "bg-white/20 text-white"
+                            : "bg-surface-tint text-brand"
+                        }`}
+                      >
+                        {count}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
@@ -124,20 +168,43 @@ export function BlogExplorerClient() {
       <section className="bg-surface-page py-12 sm:py-16">
         <div className={CONTAINER_CLASS}>
           {featuredPost && (
-            <article className="mb-10 overflow-hidden rounded-[28px] border border-border-soft bg-surface-card shadow-calculator">
-              <div className="grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+            <article className="group mb-12 overflow-hidden rounded-[28px] border border-border-soft bg-surface-card shadow-calculator">
+              <div className="grid lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:items-stretch">
+                {/* Left Cover Image */}
+                <Link
+                  href={`/blog/${featuredPost.slug}`}
+                  className="relative block aspect-[16/9] w-full overflow-hidden border-b border-border-soft bg-surface-tint lg:aspect-auto lg:min-h-[300px] lg:border-b-0 lg:border-r"
+                >
+                  <img
+                    src={featuredPost.image.src}
+                    alt={featuredPost.image.alt}
+                    className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+                  />
+                  <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-brand px-3.5 py-1 text-xs font-bold text-white shadow-sm">
+                    <Sparkles className="size-3.5" aria-hidden="true" />
+                    <span>Featured Article</span>
+                  </span>
+                </Link>
+
+                {/* Right Content */}
                 <div className="flex flex-col justify-between p-6 sm:p-9">
                   <div>
-                    <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
-                      <span className="inline-flex items-center gap-1 rounded-full bg-brand px-3 py-1 text-white">
-                        <Sparkles className="size-3" aria-hidden="true" />
-                        <span>Featured</span>
-                      </span>
+                    <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-ink-muted">
                       <span className="rounded-full bg-surface-pill px-3 py-1 text-brand">
                         {featuredPost.category}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-ink-muted">
-                        <Clock className="size-3.5" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-1.5">
+                        <Calendar
+                          className="size-3.5 text-brand"
+                          aria-hidden="true"
+                        />
+                        {featuredPost.publishedAt}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <Clock
+                          className="size-3.5 text-brand"
+                          aria-hidden="true"
+                        />
                         {featuredPost.readTime}
                       </span>
                     </div>
@@ -157,91 +224,57 @@ export function BlogExplorerClient() {
                   </div>
 
                   <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border-soft pt-5">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted sm:text-sm">
-                      <Calendar
-                        className="size-3.5 text-brand"
-                        aria-hidden="true"
-                      />
-                      {featuredPost.publishedAt}
-                    </span>
+                    <div className="flex min-w-0 items-center gap-3">
+                      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-surface-tint text-brand ring-1 ring-border-soft">
+                        <User className="size-4" aria-hidden="true" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-bold text-ink">
+                          {featuredPost.author.name}
+                        </p>
+                        <p className="truncate text-xs text-ink-muted">
+                          {featuredPost.author.role}
+                        </p>
+                      </div>
+                    </div>
 
                     <Link
                       href={`/blog/${featuredPost.slug}`}
                       className={`${PRIMARY_BUTTON_CLASS} px-6 text-sm`}
                     >
-                      <span>Read Full Guide</span>
+                      <span>Read More</span>
                       <ArrowRight className="size-4" aria-hidden="true" />
                     </Link>
                   </div>
-                </div>
-
-                <div className="flex flex-col justify-center border-t border-border-soft bg-surface-tint p-6 sm:p-9 lg:border-l lg:border-t-0">
-                  <p className="text-xs font-bold tracking-[0.08em] text-brand uppercase">
-                    Inside This Guide
-                  </p>
-                  <ul className="mt-4 space-y-3">
-                    {featuredPost.highlights.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2.5 rounded-2xl border border-border-soft bg-surface-card p-3.5 text-xs leading-relaxed text-ink sm:text-sm"
-                      >
-                        <span
-                          className="mt-1 size-2 shrink-0 rounded-full bg-brand"
-                          aria-hidden="true"
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
               </div>
             </article>
           )}
 
+          {/* Section Heading + Articles Grid */}
           {gridPosts.length > 0 ? (
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {gridPosts.map((post) => (
-                <article
-                  key={post.slug}
-                  className="flex min-w-0 flex-col justify-between rounded-[24px] border border-border-soft bg-surface-card p-6 shadow-card transition hover:-translate-y-0.5"
-                >
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
-                      <span className="rounded-full bg-surface-pill px-3 py-1 text-brand">
-                        {post.category}
-                      </span>
-                      <span className="inline-flex items-center gap-1 text-ink-muted">
-                        <Clock className="size-3.5" aria-hidden="true" />
-                        {post.readTime}
-                      </span>
-                    </div>
+            <div>
+              <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+                    Latest Articles &amp; Guides
+                  </h2>
+                  <p className="mt-1 text-sm text-ink-muted sm:text-base">
+                    Explore more guides on name compatibility, zodiac elements,
+                    and fun relationship games.
+                  </p>
+                </div>
+                <span className="text-xs font-semibold text-ink-muted sm:text-sm">
+                  {gridPosts.length}{" "}
+                  {gridPosts.length === 1 ? "article" : "articles"}
+                </span>
+              </div>
 
-                    <h2 className="mt-4 text-xl font-bold leading-snug text-ink">
-                      <Link
-                        href={`/blog/${post.slug}`}
-                        className="transition hover:text-brand"
-                      >
-                        {post.title}
-                      </Link>
-                    </h2>
-
-                    <p className="mt-2.5 text-sm leading-6 text-ink-muted">
-                      {post.excerpt}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 flex items-center justify-between gap-3 border-t border-border-soft pt-4 text-xs sm:text-sm">
-                    <span className="text-ink-muted">{post.publishedAt}</span>
-                    <Link
-                      href={`/blog/${post.slug}`}
-                      className="inline-flex items-center gap-1 font-semibold text-brand transition hover:text-brand-hover"
-                    >
-                      <span>Read More</span>
-                      <ArrowRight className="size-3.5" aria-hidden="true" />
-                    </Link>
-                  </div>
-                </article>
-              ))}
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {gridPosts.map((post) => (
+                  <BlogCard key={post.slug} post={post} />
+                ))}
+              </div>
             </div>
           ) : (
             !featuredPost && (
@@ -250,18 +283,17 @@ export function BlogExplorerClient() {
                   No matching articles found
                 </p>
                 <p className="mt-2 text-sm text-ink-muted">
-                  Try clearing your search or switching back to all blog
-                  categories.
+                  Try clearing your search or switching back to all topics.
                 </p>
                 <button
                   type="button"
                   onClick={() => {
-                    setSelectedCategory("All");
                     setQuery("");
+                    setSelectedCategory("All");
                   }}
                   className={`${PRIMARY_BUTTON_CLASS} mt-5 px-6 text-sm`}
                 >
-                  Reset Filters
+                  Show All Articles
                 </button>
               </div>
             )
