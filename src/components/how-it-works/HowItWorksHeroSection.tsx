@@ -112,7 +112,7 @@ export function HowItWorksHeroSection() {
 
             <div className="mt-6 flex flex-col gap-2.5">
               <Link
-                href="/result?name1=Romeo&name2=Juliet"
+                href="/result?first=Romeo&second=Juliet"
                 className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-brand px-4 text-sm font-semibold text-white transition hover:bg-brand-hover"
               >
                 View Sample Result

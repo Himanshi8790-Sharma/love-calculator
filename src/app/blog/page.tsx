@@ -1,16 +1,25 @@
 import type { Metadata } from "next";
 import { BlogExplorerClient } from "@/components/blog/BlogExplorerClient";
 import { CtaBannerSection } from "@/components/sections/CtaBannerSection";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "LoveCalculator Playbook & Stories | LoveCalculator",
   description:
     "Lighthearted reads on nostalgic schoolyard games, name-matching fun, sign chemistry, and date-night sparks kept clean, quick, and ad-free.",
-};
+  path: "/blog",
+});
 
 export default function BlogPage() {
   return (
     <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Blog", path: "/blog" },
+        ])}
+      />
       <BlogExplorerClient />
       <CtaBannerSection
         title="Ready To Try A Quick Love Calculator?"

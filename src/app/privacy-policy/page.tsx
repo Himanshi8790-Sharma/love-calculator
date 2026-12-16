@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
 import {
   InfoPageShell,
   LegalDocumentBody,
   type LegalSectionItem,
 } from "@/components/ui/InfoPageShell";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy | LoveCalculator",
   description:
     "Learn how LoveCalculator’s free love calculator handles browser inputs, shared result links, and support inquiries.",
+  path: "/privacy-policy",
   keywords: [
     "love calculator",
     "love name",
@@ -17,7 +20,7 @@ export const metadata: Metadata = {
     "love calculator by name",
     "true love calculator soulmate",
   ],
-};
+});
 
 const PRIVACY_SECTIONS: readonly LegalSectionItem[] = [
   {
@@ -74,13 +77,21 @@ const PRIVACY_SECTIONS: readonly LegalSectionItem[] = [
 
 export default function PrivacyPolicyPage() {
   return (
-    <InfoPageShell
-      tag="Legal"
-      title="Privacy Policy"
-      subtitle="How LoveCalculator handles your browser inputs, shared links and support inquiries."
-      lastUpdated="December 12, 2026"
-    >
-      <LegalDocumentBody sections={PRIVACY_SECTIONS} />
-    </InfoPageShell>
+    <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Privacy Policy", path: "/privacy-policy" },
+        ])}
+      />
+      <InfoPageShell
+        tag="Legal"
+        title="Privacy Policy"
+        subtitle="How LoveCalculator handles your browser inputs, shared links and support inquiries."
+        lastUpdated="December 12, 2026"
+      >
+        <LegalDocumentBody sections={PRIVACY_SECTIONS} />
+      </InfoPageShell>
+    </>
   );
 }

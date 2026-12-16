@@ -1,4 +1,5 @@
 import { ArrowRight, Calendar, Clock, User } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import type { BlogPost } from "@/data/blog";
 
@@ -10,10 +11,12 @@ export function BlogCard({ post }: { post: BlogPost }) {
         href={`/blog/${post.slug}`}
         className="relative block aspect-[16/9] w-full overflow-hidden border-b border-border-soft bg-surface-tint"
       >
-        <img
+        <Image
           src={post.image.src}
           alt={post.image.alt}
-          className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className="object-cover transition duration-300 group-hover:scale-[1.03]"
         />
         <span className="absolute left-3.5 top-3.5 rounded-full border border-border-badge bg-white/95 px-3 py-1 text-xs font-bold text-brand shadow-xs backdrop-blur-xs">
           {post.category}

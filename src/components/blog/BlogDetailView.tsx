@@ -14,6 +14,7 @@ import {
   Tag,
   User,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { BlogCard } from "@/components/blog/BlogCard";
@@ -119,11 +120,14 @@ export function BlogDetailView({ post, relatedPosts }: BlogDetailViewProps) {
             {/* Right Framed Cover Image */}
             <div className="min-w-0">
               <div className="overflow-hidden rounded-[24px] border border-white bg-surface-card p-2 shadow-calculator sm:rounded-[28px]">
-                <div className="aspect-[16/9] overflow-hidden rounded-[18px] bg-surface-tint sm:rounded-[20px]">
-                  <img
+                <div className="relative aspect-[16/9] overflow-hidden rounded-[18px] bg-surface-tint sm:rounded-[20px]">
+                  <Image
                     src={post.image.src}
                     alt={post.image.alt}
-                    className="h-full w-full object-cover"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 45vw"
+                    className="object-cover"
                   />
                 </div>
               </div>

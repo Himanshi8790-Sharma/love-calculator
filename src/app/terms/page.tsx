@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
 import {
   InfoPageShell,
   LegalDocumentBody,
   type LegalSectionItem,
 } from "@/components/ui/InfoPageShell";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Terms and Conditions | LoveCalculator",
   description:
     "Read the terms for using LoveCalculator’s free love calculator, name compatibility, zodiac, and FLAMES tools.",
+  path: "/terms",
   keywords: [
     "love calculator",
     "love name",
@@ -17,7 +20,7 @@ export const metadata: Metadata = {
     "love calculator by name",
     "true love calculator soulmate",
   ],
-};
+});
 
 const TERMS_SECTIONS: readonly LegalSectionItem[] = [
   {
@@ -78,13 +81,21 @@ const TERMS_SECTIONS: readonly LegalSectionItem[] = [
 
 export default function TermsPage() {
   return (
-    <InfoPageShell
-      tag="Legal & Usage"
-      title="Terms and Conditions"
-      subtitle="The simple ground rules for using LoveCalculator's love calculator, zodiac and FLAMES tools."
-      lastUpdated="December 12, 2026"
-    >
-      <LegalDocumentBody sections={TERMS_SECTIONS} />
-    </InfoPageShell>
+    <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Terms and Conditions", path: "/terms" },
+        ])}
+      />
+      <InfoPageShell
+        tag="Legal & Usage"
+        title="Terms and Conditions"
+        subtitle="The simple ground rules for using LoveCalculator's love calculator, zodiac and FLAMES tools."
+        lastUpdated="December 12, 2026"
+      >
+        <LegalDocumentBody sections={TERMS_SECTIONS} />
+      </InfoPageShell>
+    </>
   );
 }

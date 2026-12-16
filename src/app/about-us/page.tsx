@@ -7,17 +7,33 @@ import { AboutWhyChooseSection } from "@/components/about/AboutWhyChooseSection"
 import { CtaBannerSection } from "@/components/sections/CtaBannerSection";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { ABOUT_FAQ_ITEMS, ABOUT_TESTIMONIALS } from "@/data/content";
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildPageMetadata,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "About Us | LoveCalculator",
   description:
     "Discover the story, mission, values, and privacy-first design behind LoveCalculator’s free Love, Zodiac, and FLAMES calculators.",
-};
+  path: "/about-us",
+});
 
 export default function AboutPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          buildBreadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "About Us", path: "/about-us" },
+          ]),
+          buildFaqJsonLd(ABOUT_FAQ_ITEMS),
+        ]}
+      />
       <AboutHeroSection />
       <AboutStorySection />
       <AboutMissionValuesSection />

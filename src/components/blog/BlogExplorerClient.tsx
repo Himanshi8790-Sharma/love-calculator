@@ -11,6 +11,7 @@ import {
   Sparkles,
   User,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { BlogCard } from "@/components/blog/BlogCard";
@@ -175,10 +176,13 @@ export function BlogExplorerClient() {
                   href={`/blog/${featuredPost.slug}`}
                   className="relative block aspect-[16/9] w-full overflow-hidden border-b border-border-soft bg-surface-tint lg:aspect-auto lg:min-h-[300px] lg:border-b-0 lg:border-r"
                 >
-                  <img
+                  <Image
                     src={featuredPost.image.src}
                     alt={featuredPost.image.alt}
-                    className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 52vw"
+                    className="object-cover transition duration-300 group-hover:scale-[1.02]"
                   />
                   <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-brand px-3.5 py-1 text-xs font-bold text-white shadow-sm">
                     <Sparkles className="size-3.5" aria-hidden="true" />

@@ -1,12 +1,27 @@
 'use client'
 
 import { Flame, Heart, MoonStar } from 'lucide-react'
+import dynamic from 'next/dynamic'
 import { type FormEvent, useEffect, useState } from 'react'
-import { FlamesCalculatorTab } from '@/components/calculator/FlamesCalculatorTab'
 import { LoveCalculatorTab } from '@/components/calculator/LoveCalculatorTab'
-import { ZodiacCompatibilityTab } from '@/components/calculator/ZodiacCompatibilityTab'
 import type { CalculatorMode, Gender } from '@/lib/calculator'
 import type { LoveResultDetails } from '@/lib/resultDetails'
+
+const ZodiacCompatibilityTab = dynamic(
+  () =>
+    import('@/components/calculator/ZodiacCompatibilityTab').then(
+      (mod) => mod.ZodiacCompatibilityTab,
+    ),
+  { ssr: true },
+)
+
+const FlamesCalculatorTab = dynamic(
+  () =>
+    import('@/components/calculator/FlamesCalculatorTab').then(
+      (mod) => mod.FlamesCalculatorTab,
+    ),
+  { ssr: true },
+)
 
 type TabId = 'love' | 'zodiac' | 'flames'
 

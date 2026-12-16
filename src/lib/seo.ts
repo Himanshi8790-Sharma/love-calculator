@@ -1,0 +1,195 @@
+import type { Metadata } from "next";
+import type { BlogPost } from "@/data/blog";
+
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://lovecalculatorname.com.co"
+).replace(/\/$/, "");
+
+export const SITE_NAME = "LoveCalculator";
+export const CONTACT_EMAIL = "hello@lovecalculatorname.com.co";
+export const DEFAULT_OG_IMAGE = "/images/blog/love-score-guide.jpg";
+
+type PageMetadataInput = {
+  title: string;
+  description: string;
+  path: string;
+  keywords?: string[];
+  noIndex?: boolean;
+  type?: "website" | "article";
+  ogImage?: string;
+  publishedTime?: string;
+  modifiedTime?: string;
+  authorName?: string;
+};
+
+/** Builds consistent Next.js Metadata with explicit canonical, robots, Open Graph, and Twitter tags. */
+export function buildPageMetadata({
+  title,
+  description,
+  path,
+  keywords,
+  noIndex = false,
+  type = "website",
+  ogImage = DEFAULT_OG_IMAGE,
+  publishedTime,
+  modifiedTime,
+  authorName,
+}: PageMetadataInput): Metadata {
+  const canonicalPath = path.startsWith("/") ? path : `/${path}`;
+
+  return {
+    title,
+    description,
+    ...(keywords ? { keywords } : {}),
+    alternates: {
+      canonical: canonicalPath,
+    },
+    robots: {
+      index: !noIndex,
+      follow: true,
+      googleBot: {
+        index: !noIndex,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonicalPath,
+      siteName: SITE_NAME,
+      locale: "en_US",
+      type,
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 675,
+          alt: title,
+        },
+      ],
+      ...(type === "article"
+        ? {
+            publishedTime,
+            modifiedTime,
+            authors: authorName ? [authorName] : undefined,
+          }
+        : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogImage],
+    },
+  };
+}
+
+export function buildOrganizationJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: SITE_NAME,
+    url: SITE_URL,
+    logo: `${SITE_URL}/favicon.png`,
+    email: CONTACT_EMAIL,
+  };
+}
+
+export function buildWebSiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE_NAME,
+    url: SITE_URL,
+  };
+}
+
+export function buildWebApplicationJsonLd({
+  name,
+  description,
+  path,
+}: {
+  name: string;
+  description: string;
+  path: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name,
+    description,
+    url: `${SITE_URL}${path}`,
+    applicationCategory: "EntertainmentApplication",
+    operatingSystem: "Any",
+    browserRequirements: "Requires JavaScript",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
+  };
+}
+
+export function buildBreadcrumbJsonLd(
+  items: ReadonlyArray<{ name: string; path: string }>,
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: `${SITE_URL}${item.path}`,
+    })),
+  };
+}
+
+export function buildFaqJsonLd(
+  items: ReadonlyArray<{ question: string; answer: string }>,
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: answer,
+      },
+    })),
+  };
+}
+
+export function buildBlogPostingJsonLd(post: BlogPost) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    image: [`${SITE_URL}${post.image.src}`],
+    datePublished: new Date(post.publishedAt).toISOString(),
+    dateModified: new Date(post.updatedAt).toISOString(),
+    author: {
+      "@type": "Person",
+      name: post.author.name,
+      jobTitle: post.author.role,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/favicon.png`,
+      },
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/blog/${post.slug}`,
+    },
+  };
+}

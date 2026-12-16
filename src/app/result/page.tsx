@@ -4,12 +4,15 @@ import {
   ResultPageClient,
   ResultPageFallback,
 } from "@/components/ResultPageClient";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Your Love Score Result | LoveCalculator",
   description:
     "View your LoveCalculator name compatibility percentage and playful match message.",
-};
+  path: "/result",
+  noIndex: true,
+});
 
 export default function ResultPage() {
   return (

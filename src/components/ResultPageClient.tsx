@@ -24,8 +24,16 @@ export function ResultPageFallback() {
 
 export function ResultPageClient() {
   const searchParams = useSearchParams()
-  const firstName = (searchParams.get('first') ?? '').trim()
-  const secondName = (searchParams.get('second') ?? '').trim()
+  const firstName = (
+    searchParams.get('first') ??
+    searchParams.get('name1') ??
+    ''
+  ).trim()
+  const secondName = (
+    searchParams.get('second') ??
+    searchParams.get('name2') ??
+    ''
+  ).trim()
   const firstGender = parseGender(searchParams.get('fg'), 'male')
   const secondGender = parseGender(searchParams.get('sg'), 'female')
   const mode = parseCalculatorMode(searchParams.get('mode'))

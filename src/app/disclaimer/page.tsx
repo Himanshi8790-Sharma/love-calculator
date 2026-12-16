@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
 import {
   InfoPageShell,
   LegalDocumentBody,
   type LegalSectionItem,
 } from "@/components/ui/InfoPageShell";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Disclaimer | LoveCalculator",
   description:
     "Understand the playful nature of LoveCalculator’s love calculator, compatibility scores, and soulmate predictions, which are designed for entertainment purposes only.",
-};
+  path: "/disclaimer",
+});
 
 const DISCLAIMER_SECTIONS: readonly LegalSectionItem[] = [
   {
@@ -51,13 +54,21 @@ const DISCLAIMER_SECTIONS: readonly LegalSectionItem[] = [
 
 export default function DisclaimerPage() {
   return (
-    <InfoPageShell
-      tag="LEGAL"
-      title="Disclaimer"
-      subtitle="Understand the playful nature of LoveCalculator’s love calculator, compatibility scores, and soulmate predictions, which are designed for entertainment purposes only."
-      lastUpdated="December 12, 2026"
-    >
-      <LegalDocumentBody sections={DISCLAIMER_SECTIONS} />
-    </InfoPageShell>
+    <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Disclaimer", path: "/disclaimer" },
+        ])}
+      />
+      <InfoPageShell
+        tag="LEGAL"
+        title="Disclaimer"
+        subtitle="Understand the playful nature of LoveCalculator’s love calculator, compatibility scores, and soulmate predictions, which are designed for entertainment purposes only."
+        lastUpdated="December 12, 2026"
+      >
+        <LegalDocumentBody sections={DISCLAIMER_SECTIONS} />
+      </InfoPageShell>
+    </>
   );
 }
