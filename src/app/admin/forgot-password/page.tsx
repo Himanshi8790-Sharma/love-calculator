@@ -1,13 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { ArrowLeft, KeyRound, Mail } from "lucide-react";
 import { adminFetch } from "@/lib/adminApi";
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
+  const [hydrated, setHydrated] = useState(false);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [devResetPath, setDevResetPath] = useState("");
@@ -77,7 +82,7 @@ export default function ForgotPasswordPage() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+        <form method="post" onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
             <label
               htmlFor="reset-email"
@@ -100,8 +105,8 @@ export default function ForgotPasswordPage() {
           </div>
 
           <button
-            type="submit"
-            disabled={loading}
+            type={hydrated ? "submit" : "button"}
+            disabled={loading || !hydrated}
             className="w-full rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500 disabled:opacity-60"
           >
             {loading ? "Generating Reset Link..." : "Request Password Reset"}

@@ -1,34 +1,47 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Eye, EyeOff, Lock, Mail, ShieldCheck } from "lucide-react";
 import { adminFetch } from "@/lib/adminApi";
 
 export default function AdminLoginPage() {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
+  const [hydrated, setHydrated] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+  useEffect(() => {
+    setHydrated(true);
+    if (typeof window !== "undefined" && window.location.search === "?") {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+  }, []);
+
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!hydrated || loading) return;
+
+    const cleanEmail = email.trim();
+    if (!cleanEmail || !password) {
+      setError("Please enter both your email address and password.");
+      return;
+    }
+
     setError("");
     setLoading(true);
     try {
       await adminFetch("/api/auth/login", {
         method: "POST",
-        body: JSON.stringify({ email, password, rememberMe }),
+        body: JSON.stringify({ email: cleanEmail, password, rememberMe }),
       });
-      router.replace("/admin/");
-      router.refresh();
+      // Full browser navigation guarantees the new HttpOnly session cookie is sent and bypasses stale RSC router cache
+      window.location.assign("/admin/");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to sign in.");
-    } finally {
       setLoading(false);
     }
   }
@@ -54,7 +67,7 @@ export default function AdminLoginPage() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+        <form method="post" onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
             <label
               htmlFor="admin-email"
@@ -131,8 +144,8 @@ export default function AdminLoginPage() {
           </div>
 
           <button
-            type="submit"
-            disabled={loading}
+            type={hydrated ? "submit" : "button"}
+            disabled={loading || !hydrated}
             className="w-full rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/20 transition hover:bg-indigo-500 disabled:opacity-60"
           >
             {loading ? "Signing in..." : "Sign In to Dashboard"}

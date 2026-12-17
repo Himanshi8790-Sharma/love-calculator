@@ -38,18 +38,31 @@ export async function adminFetch<T>(
     }
   }
 
-  const res = await fetch(url, {
-    ...options,
-    headers,
-    credentials: "include",
-    cache: "no-store",
-  });
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      ...options,
+      headers,
+      credentials: "include",
+      cache: "no-store",
+    });
+  } catch {
+    throw new AdminApiError(
+      "Network error while contacting the server. Please refresh and try again.",
+      0,
+    );
+  }
 
-  const payload = await res.json().catch(() => ({}));
+  const contentType = res.headers.get("content-type") || "";
+  const payload = contentType.includes("application/json")
+    ? await res.json().catch(() => ({}))
+    : {};
   if (!res.ok) {
     const msg =
       (payload as { error?: string })?.error ||
-      `Request failed (${res.status})`;
+      (res.status === 404
+        ? "Login service endpoint was not found (404). Please refresh the page."
+        : `Request failed (${res.status}). Please try again.`);
     if (res.status === 401 && typeof window !== "undefined") {
       const path = window.location.pathname;
       if (path.startsWith("/admin") && !path.startsWith("/admin/login")) {

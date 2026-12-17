@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useState, type FormEvent } from "react";
+import { Suspense, useEffect, useState, type FormEvent } from "react";
 import { Eye, EyeOff, Lock } from "lucide-react";
 import { adminFetch } from "@/lib/adminApi";
 
@@ -14,7 +14,12 @@ function ResetPasswordInner() {
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
   const [error, setError] = useState("");
   const [done, setDone] = useState(false);
 
@@ -61,7 +66,7 @@ function ResetPasswordInner() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+        <form method="post" onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
             <label className="mb-1.5 block text-xs font-semibold tracking-wide text-slate-300 uppercase">
               New Password
@@ -105,8 +110,8 @@ function ResetPasswordInner() {
           </div>
 
           <button
-            type="submit"
-            disabled={loading || !token}
+            type={hydrated ? "submit" : "button"}
+            disabled={loading || !token || !hydrated}
             className="w-full rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500 disabled:opacity-60"
           >
             {loading ? "Saving..." : "Update Password"}

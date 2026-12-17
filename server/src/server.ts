@@ -154,7 +154,22 @@ async function bootstrap() {
     nextFn();
   });
 
-  // 4. Delegate all remaining requests (Public website + /admin UI + sitemap/robots) to Next.js
+  // 4. Prevent proxy/browser stale HTML caching on /admin routes and guard accidental POST /admin/login
+  app.use("/admin", (req, res, nextFn) => {
+    res.setHeader(
+      "Cache-Control",
+      "private, no-store, no-cache, must-revalidate, max-age=0",
+    );
+    res.setHeader("Pragma", "no-cache");
+    res.setHeader("Expires", "0");
+    if (req.method === "POST") {
+      res.redirect(303, "/admin/login/");
+      return;
+    }
+    nextFn();
+  });
+
+  // 5. Delegate all remaining requests (Public website + /admin UI + sitemap/robots) to Next.js
   app.use((req, res) => {
     return handle(req, res);
   });
