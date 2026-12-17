@@ -4,11 +4,12 @@ import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { type TouchEvent, useRef, useState } from 'react'
-import { BLOG_POSTS, type BlogPost } from '@/data/blog'
+import { BLOG_POSTS } from '@/data/blog'
 import { CONTAINER_CLASS } from '@/data/content'
+import type { CmsBlogPost } from '@/lib/cms'
 
 type BlogGuidesSliderSectionProps = {
-  posts?: readonly BlogPost[]
+  posts?: readonly CmsBlogPost[]
 }
 
 /** Responsive 3-card blog guides carousel placed after AlgorithmJournalSection on the homepage. */
@@ -121,7 +122,7 @@ export function BlogGuidesSliderSection({
                       >
                         <div>
                           <Link
-                            href={`/category/blog/${post.slug}/`}
+                            href={`/blog/category/${post.slug}/`}
                             tabIndex={post.clone ? -1 : undefined}
                             className="relative block aspect-[16/9] w-full overflow-hidden rounded-2xl border border-border-soft bg-surface-tint"
                           >
@@ -129,6 +130,10 @@ export function BlogGuidesSliderSection({
                               src={post.image.src}
                               alt={post.image.alt}
                               fill
+                              unoptimized={
+                                post.image.src.startsWith('http') ||
+                                post.image.src.startsWith('/uploads/')
+                              }
                               loading={!post.clone && post.originalIndex < 3 ? 'eager' : undefined}
                               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                               className="object-cover transition duration-300 group-hover:scale-[1.03]"
@@ -137,7 +142,7 @@ export function BlogGuidesSliderSection({
 
                           <h3 className="mt-5 text-lg font-bold leading-snug text-brand sm:text-xl">
                             <Link
-                              href={`/category/blog/${post.slug}/`}
+                              href={`/blog/category/${post.slug}/`}
                               tabIndex={post.clone ? -1 : undefined}
                               className="transition hover:text-brand-hover"
                             >
@@ -155,7 +160,7 @@ export function BlogGuidesSliderSection({
                             {post.category}
                           </span>
                           <Link
-                            href={`/category/blog/${post.slug}/`}
+                            href={`/blog/category/${post.slug}/`}
                             tabIndex={post.clone ? -1 : undefined}
                             className="inline-flex shrink-0 items-center gap-1 font-semibold text-brand transition hover:text-brand-hover"
                           >
@@ -228,7 +233,7 @@ export function BlogGuidesSliderSection({
           </div>
 
           <Link
-            href="/category/blog/"
+            href="/blog/"
             className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-border-soft bg-surface-card px-5 text-xs font-semibold text-brand shadow-xs transition hover:border-brand/40 hover:bg-surface-tint sm:text-sm"
           >
             <span>Explore All Blog Guides</span>

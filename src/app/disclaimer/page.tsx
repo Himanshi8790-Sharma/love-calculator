@@ -5,14 +5,20 @@ import {
   LegalDocumentBody,
   type LegalSectionItem,
 } from "@/components/ui/InfoPageShell";
-import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { resolveCmsPageMetadata } from "@/lib/cms";
+import { buildBreadcrumbJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Disclaimer | LoveCalculator",
-  description:
-    "Understand the playful nature of LoveCalculator’s love calculator, compatibility scores, and soulmate predictions, which are designed for entertainment purposes only.",
-  path: "/disclaimer",
-});
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return resolveCmsPageMetadata({
+    pageKey: "disclaimer",
+    fallbackTitle: "Disclaimer | LoveCalculator",
+    fallbackDescription:
+      "Understand the playful nature of LoveCalculator’s love calculator, compatibility scores, and soulmate predictions, which are designed for entertainment purposes only.",
+    fallbackPath: "/disclaimer",
+  });
+}
 
 const DISCLAIMER_SECTIONS: readonly LegalSectionItem[] = [
   {

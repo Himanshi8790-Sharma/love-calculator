@@ -1,16 +1,26 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/seo";
+import { getGlobalSeoSettings } from "@/lib/cms";
 
-export default function robots(): MetadataRoute.Robots {
+export const dynamic = "force-dynamic";
+
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const globalSeo = await getGlobalSeoSettings();
+  const baseUrl = globalSeo.canonicalBaseUrl;
+
+  const extraDisallow = globalSeo.robotsTxtExtra
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line.startsWith("/"));
+
   return {
     rules: [
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/result"],
+        disallow: ["/admin", "/api", "/result", ...extraDisallow],
       },
     ],
-    sitemap: `${SITE_URL}/sitemap.xml`,
-    host: SITE_URL,
+    sitemap: `${baseUrl}/sitemap.xml`,
+    host: baseUrl,
   };
 }

@@ -4,15 +4,20 @@ import {
   ResultPageClient,
   ResultPageFallback,
 } from "@/components/ResultPageClient";
-import { buildPageMetadata } from "@/lib/seo";
+import { resolveCmsPageMetadata } from "@/lib/cms";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Your Love Score Result | LoveCalculator",
-  description:
-    "View your LoveCalculator name compatibility percentage and playful match message.",
-  path: "/result",
-  noIndex: true,
-});
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return resolveCmsPageMetadata({
+    pageKey: "result",
+    fallbackTitle: "Your Love Score Result | LoveCalculator",
+    fallbackDescription:
+      "View your LoveCalculator name compatibility percentage and playful match message.",
+    fallbackPath: "/result",
+    noIndex: true,
+  });
+}
 
 export default function ResultPage() {
   return (

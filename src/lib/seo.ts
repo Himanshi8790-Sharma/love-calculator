@@ -23,8 +23,16 @@ type PageMetadataInput = {
   path: string;
   keywords?: string[];
   noIndex?: boolean;
+  noFollow?: boolean;
   type?: "website" | "article";
   ogImage?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  twitterTitle?: string;
+  twitterDescription?: string;
+  twitterImage?: string;
+  canonicalOverride?: string;
+  siteNameOverride?: string;
   publishedTime?: string;
   modifiedTime?: string;
   authorName?: string;
@@ -37,13 +45,27 @@ export function buildPageMetadata({
   path,
   keywords,
   noIndex = false,
+  noFollow = false,
   type = "website",
   ogImage = DEFAULT_OG_IMAGE,
+  ogTitle,
+  ogDescription,
+  twitterTitle,
+  twitterDescription,
+  twitterImage,
+  canonicalOverride,
+  siteNameOverride,
   publishedTime,
   modifiedTime,
   authorName,
 }: PageMetadataInput): Metadata {
-  const canonicalPath = normalizeCanonicalPath(path);
+  const canonicalPath = canonicalOverride || normalizeCanonicalPath(path);
+  const resolvedOgTitle = ogTitle || title;
+  const resolvedOgDesc = ogDescription || description;
+  const resolvedTwTitle = twitterTitle || resolvedOgTitle;
+  const resolvedTwDesc = twitterDescription || resolvedOgDesc;
+  const resolvedTwImg = twitterImage || ogImage;
+  const resolvedSiteName = siteNameOverride || SITE_NAME;
 
   return {
     title,
@@ -54,20 +76,20 @@ export function buildPageMetadata({
     },
     robots: {
       index: !noIndex,
-      follow: true,
+      follow: !noFollow,
       googleBot: {
         index: !noIndex,
-        follow: true,
+        follow: !noFollow,
         "max-image-preview": "large",
         "max-snippet": -1,
         "max-video-preview": -1,
       },
     },
     openGraph: {
-      title,
-      description,
+      title: resolvedOgTitle,
+      description: resolvedOgDesc,
       url: canonicalPath,
-      siteName: SITE_NAME,
+      siteName: resolvedSiteName,
       locale: "en_US",
       type,
       images: [
@@ -75,7 +97,7 @@ export function buildPageMetadata({
           url: ogImage,
           width: 1200,
           height: 675,
-          alt: title,
+          alt: resolvedOgTitle,
         },
       ],
       ...(type === "article"
@@ -88,9 +110,9 @@ export function buildPageMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title,
-      description,
-      images: [ogImage],
+      title: resolvedTwTitle,
+      description: resolvedTwDesc,
+      images: [resolvedTwImg],
     },
   };
 }
@@ -173,13 +195,18 @@ export function buildFaqJsonLd(
   };
 }
 
-export function buildBlogPostingJsonLd(post: BlogPost) {
+export function buildBlogPostingJsonLd(
+  post: Omit<BlogPost, "category"> & { category: string },
+) {
+  const imageUrl = post.image.src.startsWith("http")
+    ? post.image.src
+    : `${SITE_URL}${post.image.src}`;
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
     description: post.excerpt,
-    image: [`${SITE_URL}${post.image.src}`],
+    image: [imageUrl],
     datePublished: new Date(post.publishedAt).toISOString(),
     dateModified: new Date(post.updatedAt).toISOString(),
     author: {
@@ -197,7 +224,7 @@ export function buildBlogPostingJsonLd(post: BlogPost) {
     },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `${SITE_URL}${normalizeCanonicalPath(`/category/blog/${post.slug}`)}`,
+      "@id": `${SITE_URL}${normalizeCanonicalPath(`/blog/category/${post.slug}`)}`,
     },
   };
 }

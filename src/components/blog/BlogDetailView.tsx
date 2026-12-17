@@ -18,23 +18,87 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { BlogCard } from "@/components/blog/BlogCard";
-import type { BlogPost } from "@/data/blog";
+import { renderMarkdownParagraphs } from "@/components/blog/MarkdownRenderer";
 import { CONTAINER_CLASS } from "@/data/content";
+import type { CmsBlogPost } from "@/lib/cms";
 
 type BlogDetailViewProps = {
-  post: BlogPost;
-  relatedPosts: readonly BlogPost[];
+  post: CmsBlogPost;
+  relatedPosts: readonly CmsBlogPost[];
 };
 
 function formatTocLabel(heading: string): string {
   return heading.replace(/^\d+\.\s*/, "");
 }
 
+function prepareHtmlAndToc(html: string): {
+  headings: Array<{ id: string; heading: string }>;
+  processedHtml: string;
+} {
+  const headings: Array<{ id: string; heading: string }> = [];
+  const usedIds = new Set<string>();
+  let idx = 1;
+
+  const processedHtml = html.replace(
+    /<h2([^>]*)>([\s\S]*?)<\/h2>/gi,
+    (_full, attrs: string, inner: string) => {
+      const plain = inner
+        .replace(/<[^>]+>/g, "")
+        .replace(/&nbsp;/gi, " ")
+        .replace(/&rsquo;/gi, "’")
+        .replace(/&amp;/gi, "&")
+        .replace(/\s+/g, " ")
+        .trim();
+      const existingIdMatch = attrs.match(/\bid=["']([^"']+)["']/i);
+      const baseId =
+        existingIdMatch?.[1] ||
+        plain
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "") ||
+        `section-${idx}`;
+
+      let id = baseId;
+      let suffix = 2;
+      while (usedIds.has(id)) {
+        id = `${baseId}-${suffix++}`;
+      }
+      usedIds.add(id);
+
+      if (plain) {
+        headings.push({ id, heading: plain });
+      }
+      idx += 1;
+
+      if (existingIdMatch) {
+        return `<h2${attrs}>${inner}</h2>`;
+      }
+      return `<h2 id="${id}"${attrs}>${inner}</h2>`;
+    },
+  );
+
+  return { headings, processedHtml };
+}
+
 /** Editorial blog detail view matching reference split hero, left TOC sidebar, cover artwork, author card, and related articles. */
 export function BlogDetailView({ post, relatedPosts }: BlogDetailViewProps) {
+  const htmlData =
+    post.sections.length === 0 && post.contentHtml
+      ? prepareHtmlAndToc(post.contentHtml)
+      : null;
+
+  const tocSections =
+    post.sections.length > 0
+      ? post.sections
+      : (htmlData?.headings || []).map((h) => ({
+          id: h.id,
+          heading: h.heading,
+          tocSubitems: undefined,
+        }));
+
   const [copied, setCopied] = useState(false);
   const [activeSectionId, setActiveSectionId] = useState<string>(
-    post.sections[0]?.id ?? "",
+    tocSections[0]?.id ?? "",
   );
 
   async function handleCopyLink() {
@@ -64,7 +128,7 @@ export function BlogDetailView({ post, relatedPosts }: BlogDetailViewProps) {
               <span>Home</span>
             </Link>
             <ChevronRight className="size-3.5 shrink-0" aria-hidden="true" />
-            <Link href="/category/blog/" className="hover:text-brand">
+            <Link href="/blog/" className="hover:text-brand">
               Blog
             </Link>
             <ChevronRight className="size-3.5 shrink-0" aria-hidden="true" />
@@ -125,11 +189,20 @@ export function BlogDetailView({ post, relatedPosts }: BlogDetailViewProps) {
                     src={post.image.src}
                     alt={post.image.alt}
                     fill
+                    unoptimized={
+                      post.image.src.startsWith("http") ||
+                      post.image.src.startsWith("/uploads/")
+                    }
                     priority
                     sizes="(max-width: 1024px) 100vw, 45vw"
                     className="object-cover"
                   />
                 </div>
+                {post.imageCaption && (
+                  <p className="px-3 pt-2.5 pb-1 text-center text-xs text-ink-muted">
+                    {post.imageCaption}
+                  </p>
+                )}
               </div>
             </div>
           </div>
@@ -157,10 +230,15 @@ export function BlogDetailView({ post, relatedPosts }: BlogDetailViewProps) {
                   aria-label="Table of contents"
                   className="mt-4 space-y-2.5"
                 >
-                  {post.sections.map((section, index) => {
-                    const num = String(index + 1).padStart(2, "0");
-                    const label = formatTocLabel(section.heading);
-                    const isActive = activeSectionId === section.id;
+                  {tocSections.length === 0 ? (
+                    <p className="text-xs text-ink-muted">
+                      Full article overview
+                    </p>
+                  ) : (
+                    tocSections.map((section, index) => {
+                      const num = String(index + 1).padStart(2, "0");
+                      const label = formatTocLabel(section.heading);
+                      const isActive = activeSectionId === section.id;
 
                     return (
                       <div key={section.id} className="space-y-2">
@@ -210,7 +288,8 @@ export function BlogDetailView({ post, relatedPosts }: BlogDetailViewProps) {
                           )}
                       </div>
                     );
-                  })}
+                  })
+                  )}
                 </nav>
               </div>
             </aside>
@@ -218,62 +297,71 @@ export function BlogDetailView({ post, relatedPosts }: BlogDetailViewProps) {
             {/* Right Article Body */}
             <article className="order-1 min-w-0 rounded-[28px] border border-border-soft bg-surface-card p-6 shadow-sm sm:p-10 lg:order-2 lg:col-span-8">
               {/* Quick Highlights Box */}
-              <div className="rounded-2xl border border-border-soft bg-surface-tint p-5">
-                <p className="flex items-center gap-2 text-xs font-bold tracking-wider text-brand uppercase">
-                  <Sparkles className="size-3.5" aria-hidden="true" />
-                  <span>Quick Highlights</span>
-                </p>
-                <ul className="mt-3 space-y-2 text-sm leading-6 text-ink">
-                  {post.highlights.map((point) => (
-                    <li key={point} className="flex items-start gap-2.5">
-                      <span
-                        className="mt-2 size-1.5 shrink-0 rounded-full bg-brand"
-                        aria-hidden="true"
-                      />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              {post.highlights.length > 0 && (
+                <div className="rounded-2xl border border-border-soft bg-surface-tint p-5">
+                  <p className="flex items-center gap-2 text-xs font-bold tracking-wider text-brand uppercase">
+                    <Sparkles className="size-3.5" aria-hidden="true" />
+                    <span>Quick Highlights</span>
+                  </p>
+                  <ul className="mt-3 space-y-2 text-sm leading-6 text-ink">
+                    {post.highlights.map((point) => (
+                      <li key={point} className="flex items-start gap-2.5">
+                        <span
+                          className="mt-2 size-1.5 shrink-0 rounded-full bg-brand"
+                          aria-hidden="true"
+                        />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
-              <div className="mt-8 space-y-8 divide-y divide-border-soft/70">
-                {post.sections.map((section) => (
-                  <section
-                    key={section.id}
-                    id={section.id}
-                    className="scroll-mt-24 pt-7 first:pt-0"
-                  >
-                    <h2 className="text-xl font-bold tracking-tight text-ink sm:text-2xl">
-                      {section.heading}
-                    </h2>
+              {post.sections.length > 0 ? (
+                <div className="mt-8 space-y-8 divide-y divide-border-soft/70">
+                  {post.sections.map((section) => (
+                    <section
+                      key={section.id}
+                      id={section.id}
+                      className="scroll-mt-24 pt-7 first:pt-0"
+                    >
+                      <h2 className="text-xl font-bold tracking-tight text-ink sm:text-2xl">
+                        {section.heading}
+                      </h2>
 
-                    <div className="mt-3 space-y-3.5 text-sm leading-7 text-ink-muted sm:text-base">
-                      {section.paragraphs.map((paragraph, index) => (
-                        <p key={index}>{paragraph}</p>
-                      ))}
-                    </div>
-
-                    {section.bullets && section.bullets.length > 0 && (
-                      <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-ink-muted sm:text-base">
-                        {section.bullets.map((bullet) => (
-                          <li key={bullet}>{bullet}</li>
-                        ))}
-                      </ul>
-                    )}
-
-                    {section.callout && (
-                      <div className="mt-5 rounded-2xl border border-border-badge bg-surface-soft/70 p-4 sm:p-5">
-                        <p className="text-xs font-bold tracking-wider text-brand uppercase">
-                          {section.callout.title}
-                        </p>
-                        <p className="mt-1.5 text-sm leading-relaxed text-ink">
-                          {section.callout.text}
-                        </p>
+                      <div className="mt-3 space-y-3.5 text-sm leading-7 text-ink-muted sm:text-base">
+                        {renderMarkdownParagraphs(section.paragraphs)}
                       </div>
-                    )}
-                  </section>
-                ))}
-              </div>
+
+                      {section.bullets && section.bullets.length > 0 && (
+                        <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-ink-muted sm:text-base">
+                          {section.bullets.map((bullet) => (
+                            <li key={bullet}>{bullet}</li>
+                          ))}
+                        </ul>
+                      )}
+
+                      {section.callout && (
+                        <div className="mt-5 rounded-2xl border border-border-badge bg-surface-soft/70 p-4 sm:p-5">
+                          <p className="text-xs font-bold tracking-wider text-brand uppercase">
+                            {section.callout.title}
+                          </p>
+                          <p className="mt-1.5 text-sm leading-relaxed text-ink">
+                            {section.callout.text}
+                          </p>
+                        </div>
+                      )}
+                    </section>
+                  ))}
+                </div>
+              ) : (
+                <div
+                  className="mt-8 space-y-4 text-sm leading-7 text-ink-muted sm:text-base [&_a]:font-semibold [&_a]:text-brand [&_a]:underline [&_blockquote]:my-5 [&_blockquote]:rounded-2xl [&_blockquote]:border [&_blockquote]:border-border-badge [&_blockquote]:bg-surface-soft/70 [&_blockquote]:p-4 [&_h2]:scroll-mt-24 [&_h2]:mt-8 [&_h2]:mb-3 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-ink [&_h2]:sm:text-2xl [&_h3]:mt-6 [&_h3]:mb-2 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-ink [&_img]:my-5 [&_img]:rounded-2xl [&_li]:my-1.5 [&_ol]:my-3 [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:my-3 [&_ul]:list-disc [&_ul]:pl-5"
+                  dangerouslySetInnerHTML={{
+                    __html: htmlData?.processedHtml || post.contentHtml || "",
+                  }}
+                />
+              )}
 
               {/* Topics / Tags Strip */}
               {post.topics.length > 0 && (
@@ -319,7 +407,7 @@ export function BlogDetailView({ post, relatedPosts }: BlogDetailViewProps) {
               {/* Article Footer Actions */}
               <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-border-soft pt-6">
                 <Link
-                  href="/category/blog/"
+                  href="/blog/"
                   className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-brand transition hover:underline"
                 >
                   <ArrowLeft className="size-4 shrink-0" aria-hidden="true" />
@@ -364,7 +452,7 @@ export function BlogDetailView({ post, relatedPosts }: BlogDetailViewProps) {
                 </p>
               </div>
               <Link
-                href="/category/blog/"
+                href="/blog/"
                 className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-border-soft bg-surface-card px-4 text-xs font-semibold text-brand transition hover:border-brand/40 hover:bg-surface-tint sm:text-sm"
               >
                 <ArrowLeft className="size-3.5" aria-hidden="true" />

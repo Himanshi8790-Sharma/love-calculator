@@ -1,15 +1,10 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
+import Script from "next/script";
+import { SiteShell } from "@/components/layout/SiteShell";
 import { JsonLd } from "@/components/seo/JsonLd";
-import {
-  DEFAULT_OG_IMAGE,
-  SITE_NAME,
-  SITE_URL,
-  buildOrganizationJsonLd,
-  buildWebSiteJsonLd,
-} from "@/lib/seo";
+import { getGlobalSeoSettings } from "@/lib/cms";
+import { buildOrganizationJsonLd, buildWebSiteJsonLd } from "@/lib/seo";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -20,50 +15,89 @@ const poppins = Poppins({
   variable: "--font-poppins",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: "Love Calculator by Name | Free Love Percentage Test",
-  description:
-    "Try LoveCalculator’s free Love Calculator by Name. Enter two names to get an instant love percentage and a playful match message, just for fun.",
-  icons: {
-    icon: "/favicon.png",
-    apple: "/favicon.png",
-  },
-  openGraph: {
-    siteName: SITE_NAME,
-    locale: "en_US",
-    type: "website",
-    images: [
-      {
-        url: DEFAULT_OG_IMAGE,
-        width: 1200,
-        height: 675,
-        alt: SITE_NAME,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    images: [DEFAULT_OG_IMAGE],
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const globalSeo = await getGlobalSeoSettings();
 
-export default function RootLayout({
+  return {
+    metadataBase: new URL(globalSeo.canonicalBaseUrl),
+    title: globalSeo.defaultSeoTitle,
+    description: globalSeo.defaultMetaDescription,
+    ...(globalSeo.googleVerification
+      ? { verification: { google: globalSeo.googleVerification } }
+      : {}),
+    icons: {
+      icon: globalSeo.favicon || "/favicon.ico",
+      shortcut: globalSeo.favicon || "/favicon.ico",
+      apple: "/favicon.png",
+    },
+    openGraph: {
+      siteName: globalSeo.siteName,
+      locale: "en_US",
+      type: "website",
+      images: [
+        {
+          url: globalSeo.defaultOgImage,
+          width: 1200,
+          height: 675,
+          alt: globalSeo.siteName,
+        },
+      ],
+    },
+    twitter: {
+      card:
+        globalSeo.twitterCard === "summary" ? "summary" : "summary_large_image",
+      ...(globalSeo.twitterHandle ? { site: globalSeo.twitterHandle } : {}),
+      images: [globalSeo.defaultOgImage],
+    },
+  };
+}
+
+function tryParseJsonObject(raw: string | null): Record<string, unknown> | null {
+  if (!raw || !raw.trim()) return null;
+  try {
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object"
+      ? (parsed as Record<string, unknown>)
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const globalSeo = await getGlobalSeoSettings();
+  const orgJson =
+    tryParseJsonObject(globalSeo.organizationSchemaJson) ??
+    buildOrganizationJsonLd();
+  const webJson =
+    tryParseJsonObject(globalSeo.websiteSchemaJson) ?? buildWebSiteJsonLd();
+
+  const ga4Id =
+    globalSeo.ga4MeasurementId &&
+    /^G-[A-Z0-9]+$/i.test(globalSeo.ga4MeasurementId.trim())
+      ? globalSeo.ga4MeasurementId.trim()
+      : "";
+
   return (
     <html lang="en" data-scroll-behavior="smooth" className={poppins.variable}>
       <body>
-        <JsonLd
-          data={[buildOrganizationJsonLd(), buildWebSiteJsonLd()]}
-        />
-        <div className="min-h-screen overflow-x-clip bg-surface-page text-ink">
-          <Header />
-          <main className="min-w-0">{children}</main>
-          <Footer />
-        </div>
+        {ga4Id && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${ga4Id}');`}
+            </Script>
+          </>
+        )}
+        <JsonLd data={[orgJson, webJson]} />
+        <SiteShell>{children}</SiteShell>
       </body>
     </html>
   );

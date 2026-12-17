@@ -37,6 +37,7 @@ export type BlogPost = {
   sections: readonly BlogArticleSection[];
 };
 
+/* Commented out unused starter authors while using MySQL-published legacy blogs
 const AUTHORS: Record<"ananya" | "rohan" | "meera", BlogAuthor> = {
   ananya: {
     name: "Ananya Sharma",
@@ -54,6 +55,7 @@ const AUTHORS: Record<"ananya" | "rohan" | "meera", BlogAuthor> = {
     bio: "Meera curates conversation starters, nostalgic schoolyard games, and relaxed date-night ideas for LoveCalculator readers.",
   },
 };
+*/
 
 export const BLOG_CATEGORIES: readonly BlogCategory[] = [
   "Name Games",
@@ -62,6 +64,7 @@ export const BLOG_CATEGORIES: readonly BlogCategory[] = [
 ] as const;
 
 export const BLOG_POSTS: readonly BlogPost[] = [
+  /* Static starter blogs commented out — only the 3 published MySQL legacy blogs are active:
   {
     slug: "how-name-love-calculators-turn-two-names-into-a-score",
     title: "How Name Love Calculators Turn Two Names Into a Score",
@@ -309,6 +312,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       },
     ],
   },
+  */
 ] as const;
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {

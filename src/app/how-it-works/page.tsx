@@ -13,43 +13,59 @@ import {
   HOW_IT_WORKS_TESTIMONIALS,
 } from "@/data/content";
 import {
+  getApprovedTestimonials,
+  getCustomPageSchemas,
+  getPublishedFaqs,
+  resolveCmsPageMetadata,
+} from "@/lib/cms";
+import {
   buildBreadcrumbJsonLd,
   buildFaqJsonLd,
-  buildPageMetadata,
 } from "@/lib/seo";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "How It Works | LoveCalculator",
-  description:
-    "Learn how LoveCalculator cleans two names, compares compatibility modes, explains every love score band, and generates a repeatable love percentage.",
-  path: "/how-it-works",
-});
+export const dynamic = "force-dynamic";
 
-export default function HowItWorksPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  return resolveCmsPageMetadata({
+    pageKey: "how-it-works",
+    fallbackTitle: "How It Works | LoveCalculator",
+    fallbackDescription:
+      "Learn how LoveCalculator cleans two names, compares compatibility modes, explains every love score band, and generates a repeatable love percentage.",
+    fallbackPath: "/how-it-works",
+  });
+}
+
+export default async function HowItWorksPage() {
+  const [faqItems, testimonials, customSchemas] = await Promise.all([
+    getPublishedFaqs("how-it-works", HOW_IT_WORKS_FAQ_ITEMS),
+    getApprovedTestimonials("how-it-works", HOW_IT_WORKS_TESTIMONIALS),
+    getCustomPageSchemas("how-it-works"),
+  ]);
+
+  const jsonLdData = customSchemas ?? [
+    buildBreadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "How It Works", path: "/how-it-works" },
+    ]),
+    buildFaqJsonLd(faqItems),
+  ];
+
   return (
     <>
-      <JsonLd
-        data={[
-          buildBreadcrumbJsonLd([
-            { name: "Home", path: "/" },
-            { name: "How It Works", path: "/how-it-works" },
-          ]),
-          buildFaqJsonLd(HOW_IT_WORKS_FAQ_ITEMS),
-        ]}
-      />
+      <JsonLd data={jsonLdData} />
       <HowItWorksHeroSection />
       <HowItWorksThreeStepsSection />
       <HowItWorksScoreBandsSection />
       <HowItWorksFormulaSection />
       <HowItWorksModesSection />
       <TestimonialsSection
-        items={HOW_IT_WORKS_TESTIMONIALS}
+        items={testimonials}
         tag="TESTIMONIALS"
         title="What Do People Say About Our Love Calculator?"
         subtitle="See how couples, friends and crushes enjoy checking their love percentage with us."
       />
       <FaqSection
-        items={HOW_IT_WORKS_FAQ_ITEMS}
+        items={faqItems}
         tag="HOW THE LOVE CALCULATOR WORKS"
         title="Frequently Asked Questions"
         background="soft"

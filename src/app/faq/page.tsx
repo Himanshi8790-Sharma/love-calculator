@@ -5,33 +5,44 @@ import { FaqSection } from "@/components/sections/FaqSection";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { FAQ_PAGE_ITEMS } from "@/data/content";
 import {
-  buildBreadcrumbJsonLd,
-  buildFaqJsonLd,
-  buildPageMetadata,
-} from "@/lib/seo";
+  getCustomPageSchemas,
+  getPublishedFaqs,
+  resolveCmsPageMetadata,
+} from "@/lib/cms";
+import { buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Love Calculator FAQs | LoveCalculator",
-  description:
-    "Find clear answers about our love calculator by name, score bands, browser privacy, zodiac compatibility, and FLAMES.",
-  path: "/faq",
-});
+export const dynamic = "force-dynamic";
 
-export default function FaqPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  return resolveCmsPageMetadata({
+    pageKey: "faq",
+    fallbackTitle: "Love Calculator FAQs | LoveCalculator",
+    fallbackDescription:
+      "Find clear answers about our love calculator by name, score bands, browser privacy, zodiac compatibility, and FLAMES.",
+    fallbackPath: "/faq",
+  });
+}
+
+export default async function FaqPage() {
+  const [faqItems, customSchemas] = await Promise.all([
+    getPublishedFaqs("faq", FAQ_PAGE_ITEMS),
+    getCustomPageSchemas("faq"),
+  ]);
+
+  const jsonLdData = customSchemas ?? [
+    buildBreadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "FAQs", path: "/faq" },
+    ]),
+    buildFaqJsonLd(faqItems),
+  ];
+
   return (
     <>
-      <JsonLd
-        data={[
-          buildBreadcrumbJsonLd([
-            { name: "Home", path: "/" },
-            { name: "FAQs", path: "/faq" },
-          ]),
-          buildFaqJsonLd(FAQ_PAGE_ITEMS),
-        ]}
-      />
+      <JsonLd data={jsonLdData} />
       <FaqHeroSection />
       <FaqSection
-        items={FAQ_PAGE_ITEMS}
+        items={faqItems}
         tag="Good to Know"
         title="Everything You Need to Know"
         subtitle="Quick answers about our love calculators, score bands, zodiac and FLAMES calculators, and browser privacy."

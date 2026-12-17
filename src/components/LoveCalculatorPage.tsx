@@ -9,8 +9,17 @@ import { RelatedCalculatorsSection } from '@/components/sections/RelatedCalculat
 import { ScoreMeaningsSection } from '@/components/sections/ScoreMeaningsSection'
 import { TestimonialsSection } from '@/components/sections/TestimonialsSection'
 import { WhyUseSection } from '@/components/sections/WhyUseSection'
+import type { CmsBlogPost } from '@/lib/cms'
 
-export function LoveCalculatorPage() {
+export function LoveCalculatorPage({
+  blogPosts,
+  faqItems,
+  testimonials,
+}: {
+  blogPosts?: readonly CmsBlogPost[]
+  faqItems?: ReadonlyArray<{ question: string; answer: string }>
+  testimonials?: ReadonlyArray<{ quote: string; name: string; tag: string }>
+}) {
   return (
     <>
       <HomeHeroCalculatorClient />
@@ -18,11 +27,11 @@ export function LoveCalculatorPage() {
       <HowItWorksSection />
       <WhyUseSection />
       <AlgorithmJournalSection />
-      <BlogGuidesSliderSection />
+      <BlogGuidesSliderSection posts={blogPosts} />
       <RelatedCalculatorsSection />
       <AboutSection />
-      <FaqSection />
-      <TestimonialsSection />
+      <FaqSection items={faqItems} />
+      <TestimonialsSection items={testimonials} />
       <CtaBannerSection />
     </>
   )

@@ -6,22 +6,27 @@ import {
 } from "@/components/ZodiacPageClient";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ZODIAC_FAQ_ITEMS } from "@/data/content";
+import { resolveCmsPageMetadata } from "@/lib/cms";
 import {
   buildBreadcrumbJsonLd,
   buildFaqJsonLd,
-  buildPageMetadata,
   buildWebApplicationJsonLd,
 } from "@/lib/seo";
+
+export const dynamic = "force-dynamic";
 
 const TITLE = "Zodiac Compatibility | LoveCalculator";
 const DESCRIPTION =
   "Explore Zodiac Compatibility between two star signs with LoveCalculator.";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: TITLE,
-  description: DESCRIPTION,
-  path: "/zodiac-compatibility",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  return resolveCmsPageMetadata({
+    pageKey: "zodiac-compatibility",
+    fallbackTitle: TITLE,
+    fallbackDescription: DESCRIPTION,
+    fallbackPath: "/zodiac-compatibility",
+  });
+}
 
 export default function ZodiacCompatibilityPage() {
   return (

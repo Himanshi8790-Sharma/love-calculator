@@ -15,7 +15,7 @@ const FOOTER_SECTIONS = [
   {
     title: "Resources",
     links: [
-      { label: "Blogs", href: "/category/blog/" },
+      { label: "Blogs", href: "/blog/" },
       { label: "FAQ's", href: "/faq/" },
     ],
   },

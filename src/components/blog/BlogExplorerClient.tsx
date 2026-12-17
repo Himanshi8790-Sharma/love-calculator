@@ -15,25 +15,32 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { BlogCard } from "@/components/blog/BlogCard";
-import { BLOG_CATEGORIES, BLOG_POSTS, type BlogCategory } from "@/data/blog";
+import { BLOG_CATEGORIES, BLOG_POSTS } from "@/data/blog";
 import { CONTAINER_CLASS, PRIMARY_BUTTON_CLASS } from "@/data/content";
+import type { CmsBlogPost } from "@/lib/cms";
 
-type FilterOption = "All" | BlogCategory;
+type FilterOption = string;
 
-const CATEGORY_LABELS: Record<BlogCategory, string> = {
+const CATEGORY_LABELS: Record<string, string> = {
   "Name Games": "Name Games",
   "Zodiac Guides": "Zodiac Guides",
   "Love Tips": "Love & Date Tips",
 };
 
 /** Blog hero with search/category filtering plus featured image-split spotlight & grid article listing. */
-export function BlogExplorerClient() {
+export function BlogExplorerClient({
+  posts = BLOG_POSTS,
+  categories = BLOG_CATEGORIES,
+}: {
+  posts?: readonly CmsBlogPost[];
+  categories?: readonly string[];
+}) {
   const [selectedCategory, setSelectedCategory] = useState<FilterOption>("All");
   const [query, setQuery] = useState("");
 
   const normalizedQuery = query.trim().toLowerCase();
 
-  const filteredPosts = BLOG_POSTS.filter((post) => {
+  const filteredPosts = posts.filter((post) => {
     const matchesCategory =
       selectedCategory === "All" || post.category === selectedCategory;
     const matchesQuery =
@@ -42,7 +49,7 @@ export function BlogExplorerClient() {
       post.excerpt.toLowerCase().includes(normalizedQuery) ||
       post.category.toLowerCase().includes(normalizedQuery) ||
       post.author.name.toLowerCase().includes(normalizedQuery) ||
-      post.topics.some((topic) => topic.includes(normalizedQuery));
+      post.topics.some((topic) => topic.toLowerCase().includes(normalizedQuery));
     return matchesCategory && matchesQuery;
   });
 
@@ -123,12 +130,12 @@ export function BlogExplorerClient() {
               </p>
 
               <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-                {(["All", ...BLOG_CATEGORIES] as const).map((category) => {
+                {["All", ...categories].map((category) => {
                   const active = selectedCategory === category;
                   const count =
                     category === "All"
-                      ? BLOG_POSTS.length
-                      : BLOG_POSTS.filter((p) => p.category === category).length;
+                      ? posts.length
+                      : posts.filter((p) => p.category === category).length;
 
                   return (
                     <button
@@ -145,7 +152,7 @@ export function BlogExplorerClient() {
                       <span>
                         {category === "All"
                           ? "All"
-                          : CATEGORY_LABELS[category]}
+                          : CATEGORY_LABELS[category] || category}
                       </span>
                       <span
                         className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
@@ -173,13 +180,17 @@ export function BlogExplorerClient() {
               <div className="grid lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:items-stretch">
                 {/* Left Cover Image */}
                 <Link
-                  href={`/category/blog/${featuredPost.slug}/`}
+                  href={`/blog/category/${featuredPost.slug}/`}
                   className="relative block aspect-[16/9] w-full overflow-hidden border-b border-border-soft bg-surface-tint lg:aspect-auto lg:min-h-[300px] lg:border-b-0 lg:border-r"
                 >
                   <Image
                     src={featuredPost.image.src}
                     alt={featuredPost.image.alt}
                     fill
+                    unoptimized={
+                      featuredPost.image.src.startsWith("http") ||
+                      featuredPost.image.src.startsWith("/uploads/")
+                    }
                     priority
                     sizes="(max-width: 1024px) 100vw, 52vw"
                     className="object-cover transition duration-300 group-hover:scale-[1.02]"
@@ -215,7 +226,7 @@ export function BlogExplorerClient() {
 
                     <h2 className="mt-4 text-2xl font-bold leading-snug tracking-tight text-ink sm:text-3xl">
                       <Link
-                        href={`/category/blog/${featuredPost.slug}/`}
+                        href={`/blog/category/${featuredPost.slug}/`}
                         className="transition hover:text-brand"
                       >
                         {featuredPost.title}
@@ -243,7 +254,7 @@ export function BlogExplorerClient() {
                     </div>
 
                     <Link
-                      href={`/category/blog/${featuredPost.slug}/`}
+                      href={`/blog/category/${featuredPost.slug}/`}
                       className={`${PRIMARY_BUTTON_CLASS} px-6 text-sm`}
                     >
                       <span>Read More</span>

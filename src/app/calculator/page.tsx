@@ -6,22 +6,27 @@ import {
 } from "@/components/CalculatorPageClient";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { FAQ_ITEMS } from "@/data/content";
+import { resolveCmsPageMetadata } from "@/lib/cms";
 import {
   buildBreadcrumbJsonLd,
   buildFaqJsonLd,
-  buildPageMetadata,
   buildWebApplicationJsonLd,
 } from "@/lib/seo";
+
+export const dynamic = "force-dynamic";
 
 const TITLE = "Love Calculator | LoveCalculator";
 const DESCRIPTION =
   "Enter two names in LoveCalculator’s free Love Calculator to get an instant compatibility percentage and playful match message.";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: TITLE,
-  description: DESCRIPTION,
-  path: "/calculator",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  return resolveCmsPageMetadata({
+    pageKey: "calculator",
+    fallbackTitle: TITLE,
+    fallbackDescription: DESCRIPTION,
+    fallbackPath: "/calculator",
+  });
+}
 
 export default function CalculatorPage() {
   return (

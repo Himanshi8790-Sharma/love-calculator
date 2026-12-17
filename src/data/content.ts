@@ -24,7 +24,7 @@ export const NAV_LINKS = [
   },
   { label: "How It Works", href: "/how-it-works/" },
   { label: "About Us", href: "/about-us/" },
-  { label: "Blog", href: "/category/blog/" },
+  { label: "Blog", href: "/blog/" },
   { label: "FAQ", href: "/faq/" },
   { label: "Contact", href: "/contact-us/" },
 ] as const;

@@ -1,6 +1,6 @@
 'use client'
 
-import { CheckCircle2, Send } from 'lucide-react'
+import { AlertCircle, CheckCircle2, Send } from 'lucide-react'
 import { type FormEvent, useState } from 'react'
 import { PRIMARY_BUTTON_CLASS } from '@/data/content'
 
@@ -19,16 +19,44 @@ export function ContactFormCard() {
   const [topic, setTopic] = useState<(typeof TOPIC_OPTIONS)[number]>('General Question')
   const [message, setMessage] = useState('')
   const [sent, setSent] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [errorMsg, setErrorMsg] = useState('')
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!firstName.trim() || !lastName.trim() || !email.trim() || !message.trim()) return
-    setSent(true)
-    setFirstName('')
-    setLastName('')
-    setEmail('')
-    setTopic('General Question')
-    setMessage('')
+    setSubmitting(true)
+    setErrorMsg('')
+    setSent(false)
+
+    try {
+      const res = await fetch('/api/public/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          firstName: firstName.trim(),
+          lastName: lastName.trim(),
+          email: email.trim(),
+          topic,
+          message: message.trim(),
+        }),
+      })
+      const payload = await res.json().catch(() => ({}))
+      if (!res.ok) {
+        throw new Error((payload as { error?: string })?.error || 'Could not send your message.')
+      }
+
+      setSent(true)
+      setFirstName('')
+      setLastName('')
+      setEmail('')
+      setTopic('General Question')
+      setMessage('')
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Unable to send your message right now.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -127,12 +155,23 @@ export function ContactFormCard() {
 
         <button
           type="submit"
-          className={`${PRIMARY_BUTTON_CLASS} w-full rounded-xl px-4 py-3.5 text-sm sm:px-6 sm:text-base`}
+          disabled={submitting}
+          className={`${PRIMARY_BUTTON_CLASS} w-full rounded-xl px-4 py-3.5 text-sm sm:px-6 sm:text-base disabled:opacity-60`}
         >
           <Send className="size-4 shrink-0" aria-hidden="true" />
-          <span>Send Message →</span>
+          <span>{submitting ? 'Sending Message...' : 'Send Message →'}</span>
         </button>
       </form>
+
+      {errorMsg && (
+        <div
+          aria-live="polite"
+          className="flex items-center justify-center gap-2 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-center text-sm font-semibold text-rose-700"
+        >
+          <AlertCircle className="size-5 shrink-0" aria-hidden="true" />
+          <span>{errorMsg}</span>
+        </div>
+      )}
 
       {sent && (
         <div

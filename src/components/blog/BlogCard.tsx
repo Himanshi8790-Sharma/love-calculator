@@ -1,20 +1,24 @@
 import { ArrowRight, Calendar, Clock, User } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import type { BlogPost } from "@/data/blog";
+import type { CmsBlogPost } from "@/lib/cms";
 
 /** Reusable editorial article card with 16:9 cover image, category badge, author, and Read More link. */
-export function BlogCard({ post }: { post: BlogPost }) {
+export function BlogCard({ post }: { post: CmsBlogPost }) {
+  const isCustomUpload =
+    post.image.src.startsWith("http") || post.image.src.startsWith("/uploads/");
+
   return (
     <article className="group flex min-w-0 flex-col overflow-hidden rounded-[24px] border border-border-soft bg-surface-card shadow-card transition duration-200 hover:-translate-y-0.5 hover:shadow-calculator">
       <Link
-        href={`/category/blog/${post.slug}/`}
+        href={`/blog/category/${post.slug}/`}
         className="relative block aspect-[16/9] w-full overflow-hidden border-b border-border-soft bg-surface-tint"
       >
         <Image
           src={post.image.src}
           alt={post.image.alt}
           fill
+          unoptimized={isCustomUpload}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="object-cover transition duration-300 group-hover:scale-[1.03]"
         />
@@ -38,7 +42,7 @@ export function BlogCard({ post }: { post: BlogPost }) {
 
           <h3 className="mt-3 text-lg font-bold leading-snug text-ink sm:text-xl">
             <Link
-              href={`/category/blog/${post.slug}/`}
+              href={`/blog/category/${post.slug}/`}
               className="transition hover:text-brand"
             >
               {post.title}
@@ -61,7 +65,7 @@ export function BlogCard({ post }: { post: BlogPost }) {
           </div>
 
           <Link
-            href={`/category/blog/${post.slug}/`}
+            href={`/blog/category/${post.slug}/`}
             className="inline-flex shrink-0 items-center gap-1 font-semibold text-brand transition hover:text-brand-hover"
           >
             <span>Read More</span>

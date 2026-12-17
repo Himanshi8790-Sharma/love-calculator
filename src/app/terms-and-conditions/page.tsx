@@ -5,22 +5,28 @@ import {
   LegalDocumentBody,
   type LegalSectionItem,
 } from "@/components/ui/InfoPageShell";
-import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { resolveCmsPageMetadata } from "@/lib/cms";
+import { buildBreadcrumbJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Terms and Conditions | LoveCalculator",
-  description:
-    "Read the terms for using LoveCalculator’s free love calculator, name compatibility, zodiac, and FLAMES tools.",
-  path: "/terms-and-conditions/",
-  keywords: [
-    "love calculator",
-    "love name",
-    "love generator",
-    "calculator love",
-    "love calculator by name",
-    "true love calculator soulmate",
-  ],
-});
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return resolveCmsPageMetadata({
+    pageKey: "terms-and-conditions",
+    fallbackTitle: "Terms and Conditions | LoveCalculator",
+    fallbackDescription:
+      "Read the terms for using LoveCalculator’s free love calculator, name compatibility, zodiac, and FLAMES tools.",
+    fallbackPath: "/terms-and-conditions/",
+    keywords: [
+      "love calculator",
+      "love name",
+      "love generator",
+      "calculator love",
+      "love calculator by name",
+      "true love calculator soulmate",
+    ],
+  });
+}
 
 const TERMS_SECTIONS: readonly LegalSectionItem[] = [
   {

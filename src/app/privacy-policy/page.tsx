@@ -5,22 +5,28 @@ import {
   LegalDocumentBody,
   type LegalSectionItem,
 } from "@/components/ui/InfoPageShell";
-import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { resolveCmsPageMetadata } from "@/lib/cms";
+import { buildBreadcrumbJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Privacy Policy | LoveCalculator",
-  description:
-    "Learn how LoveCalculator’s free love calculator handles browser inputs, shared result links, and support inquiries.",
-  path: "/privacy-policy",
-  keywords: [
-    "love calculator",
-    "love name",
-    "love generator",
-    "calculator love",
-    "love calculator by name",
-    "true love calculator soulmate",
-  ],
-});
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return resolveCmsPageMetadata({
+    pageKey: "privacy-policy",
+    fallbackTitle: "Privacy Policy | LoveCalculator",
+    fallbackDescription:
+      "Learn how LoveCalculator’s free love calculator handles browser inputs, shared result links, and support inquiries.",
+    fallbackPath: "/privacy-policy",
+    keywords: [
+      "love calculator",
+      "love name",
+      "love generator",
+      "calculator love",
+      "love calculator by name",
+      "true love calculator soulmate",
+    ],
+  });
+}
 
 const PRIVACY_SECTIONS: readonly LegalSectionItem[] = [
   {

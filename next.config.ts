@@ -11,13 +11,18 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        source: "/blog/",
-        destination: "/category/blog/",
+        source: "/category/blog/",
+        destination: "/blog/",
         permanent: true,
       },
       {
-        source: "/blog/:slug/",
-        destination: "/category/blog/:slug/",
+        source: "/category/blog/:slug/",
+        destination: "/blog/category/:slug/",
+        permanent: true,
+      },
+      {
+        source: "/blog/category/",
+        destination: "/blog/",
         permanent: true,
       },
       {
@@ -36,6 +41,15 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/images/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/favicon.ico",
         headers: [
           {
             key: "Cache-Control",
