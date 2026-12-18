@@ -1,9 +1,9 @@
 'use client'
 
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
-import Image from 'next/image'
 import Link from 'next/link'
 import { type TouchEvent, useRef, useState } from 'react'
+import { BlogCoverImage } from '@/components/blog/BlogImage'
 import { BLOG_POSTS } from '@/data/blog'
 import { CONTAINER_CLASS } from '@/data/content'
 import type { CmsBlogPost } from '@/lib/cms'
@@ -12,28 +12,44 @@ type BlogGuidesSliderSectionProps = {
   posts?: readonly CmsBlogPost[]
 }
 
-/** Responsive 3-card blog guides carousel placed after AlgorithmJournalSection on the homepage. */
+/** Responsive blog guides carousel placed after AlgorithmJournalSection on the homepage. */
 export function BlogGuidesSliderSection({
   posts = BLOG_POSTS,
 }: BlogGuidesSliderSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0)
   const touchStartX = useRef<number | null>(null)
-  const total = posts.length
 
+  const uniquePosts: CmsBlogPost[] = []
+  const seenSlugs = new Set<string>()
+  for (const post of posts) {
+    if (!seenSlugs.has(post.slug)) {
+      seenSlugs.add(post.slug)
+      uniquePosts.push(post)
+    }
+  }
+
+  const total = uniquePosts.length
   if (total === 0) return null
 
-  const cloneCount = Math.min(2, total)
-  const trackPosts = [
-    ...posts.map((post, index) => ({ ...post, originalIndex: index, clone: false })),
-    ...posts.slice(0, cloneCount).map((post, index) => ({
-      ...post,
-      originalIndex: index,
-      clone: true,
-    })),
-  ]
+  const maxDesktopIndex = Math.max(0, total - 3)
+  const desktopIndex = Math.min(activeIndex, maxDesktopIndex)
+  const showDesktopNav = total > 3
+  const showMobileNav = total > 1
 
   function goTo(index: number) {
     setActiveIndex(((index % total) + total) % total)
+  }
+
+  function handleDesktopStep(delta: number) {
+    if (maxDesktopIndex === 0) return
+    const next = desktopIndex + delta
+    if (next < 0) {
+      setActiveIndex(maxDesktopIndex)
+    } else if (next > maxDesktopIndex) {
+      setActiveIndex(0)
+    } else {
+      setActiveIndex(next)
+    }
   }
 
   function handleTouchStart(event: TouchEvent<HTMLDivElement>) {
@@ -41,7 +57,7 @@ export function BlogGuidesSliderSection({
   }
 
   function handleTouchEnd(event: TouchEvent<HTMLDivElement>) {
-    if (touchStartX.current === null) return
+    if (touchStartX.current === null || total <= 1) return
     const endX = event.changedTouches[0]?.clientX ?? touchStartX.current
     const delta = touchStartX.current - endX
     touchStartX.current = null
@@ -51,7 +67,8 @@ export function BlogGuidesSliderSection({
     }
   }
 
-  const featuredCenterTrackIndex = total >= 3 ? activeIndex + 1 : activeIndex
+  const featuredCenterIndex =
+    total === 1 ? 0 : total === 2 ? activeIndex % 2 : desktopIndex + 1
 
   return (
     <section id="blog-guides" className="scroll-mt-24 py-16">
@@ -81,15 +98,17 @@ export function BlogGuidesSliderSection({
         />
 
         <div className="flex items-center gap-2 sm:gap-3">
-          {/* Desktop Left Arrow */}
-          <button
-            type="button"
-            onClick={() => goTo(activeIndex - 1)}
-            aria-label="Previous blog guide"
-            className="hidden size-11 shrink-0 place-items-center rounded-full border border-border-soft bg-surface-card text-ink shadow-sm transition hover:border-brand hover:text-brand md:grid"
-          >
-            <ChevronLeft className="size-5" aria-hidden="true" />
-          </button>
+          {/* Desktop Left Arrow (only when >3 posts exist) */}
+          {showDesktopNav && (
+            <button
+              type="button"
+              onClick={() => handleDesktopStep(-1)}
+              aria-label="Previous blog guide"
+              className="hidden size-11 shrink-0 place-items-center rounded-full border border-border-soft bg-surface-card text-ink shadow-sm transition hover:border-brand hover:text-brand lg:grid"
+            >
+              <ChevronLeft className="size-5" aria-hidden="true" />
+            </button>
+          )}
 
           {/* Carousel Track Viewport */}
           <div
@@ -97,22 +116,35 @@ export function BlogGuidesSliderSection({
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
           >
-            <div className="-mx-2.5">
+            <div className={total === 1 ? 'mx-auto max-w-md' : total === 2 ? 'mx-auto max-w-4xl -mx-2.5 sm:mx-auto' : '-mx-2.5'}>
               <div
-                className="flex transition-transform duration-500 ease-out [--slide-step:100%] sm:[--slide-step:50%] lg:[--slide-step:calc(100%/3)]"
+                className={`flex transition-transform duration-500 ease-out [--slide-step:100%] sm:[--slide-step:50%] lg:[--slide-step:calc(100%/3)] ${
+                  total === 1
+                    ? 'justify-center'
+                    : total === 2
+                      ? 'sm:[transform:none!important]'
+                      : total === 3
+                        ? 'lg:[transform:none!important]'
+                        : ''
+                }`}
                 style={{
-                  transform: `translateX(calc(-${activeIndex} * var(--slide-step)))`,
+                  transform:
+                    total === 1
+                      ? undefined
+                      : `translateX(calc(-${activeIndex} * var(--slide-step)))`,
                 }}
               >
-                {trackPosts.map((post, trackIndex) => {
-                  const isCenterHighlight = trackIndex === featuredCenterTrackIndex
+                {uniquePosts.map((post, index) => {
+                  const isCenterHighlight = index === featuredCenterIndex
+                  const cardWidthClass =
+                    total === 1
+                      ? 'w-full px-2.5'
+                      : total === 2
+                        ? 'w-full shrink-0 px-2.5 sm:w-1/2'
+                        : 'w-full shrink-0 px-2.5 sm:w-1/2 lg:w-1/3'
 
                   return (
-                    <div
-                      key={`${post.slug}-${trackIndex}`}
-                      className="w-full shrink-0 px-2.5 sm:w-1/2 lg:w-1/3"
-                      aria-hidden={post.clone ? true : undefined}
-                    >
+                    <div key={post.slug} className={cardWidthClass}>
                       <article
                         className={`group flex h-full min-w-0 flex-col justify-between rounded-[24px] bg-surface-card p-5 transition duration-300 sm:p-6 ${
                           isCenterHighlight
@@ -123,18 +155,12 @@ export function BlogGuidesSliderSection({
                         <div>
                           <Link
                             href={`/blog/category/${post.slug}/`}
-                            tabIndex={post.clone ? -1 : undefined}
                             className="relative block aspect-[16/9] w-full overflow-hidden rounded-2xl border border-border-soft bg-surface-tint"
                           >
-                            <Image
+                            <BlogCoverImage
                               src={post.image.src}
                               alt={post.image.alt}
-                              fill
-                              unoptimized={
-                                post.image.src.startsWith('http') ||
-                                post.image.src.startsWith('/uploads/')
-                              }
-                              loading={!post.clone && post.originalIndex < 3 ? 'eager' : undefined}
+                              loading={index < 3 ? 'eager' : undefined}
                               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                               className="object-cover transition duration-300 group-hover:scale-[1.03]"
                             />
@@ -143,7 +169,6 @@ export function BlogGuidesSliderSection({
                           <h3 className="mt-5 text-lg font-bold leading-snug text-brand sm:text-xl">
                             <Link
                               href={`/blog/category/${post.slug}/`}
-                              tabIndex={post.clone ? -1 : undefined}
                               className="transition hover:text-brand-hover"
                             >
                               {post.title}
@@ -161,7 +186,6 @@ export function BlogGuidesSliderSection({
                           </span>
                           <Link
                             href={`/blog/category/${post.slug}/`}
-                            tabIndex={post.clone ? -1 : undefined}
                             className="inline-flex shrink-0 items-center gap-1 font-semibold text-brand transition hover:text-brand-hover"
                           >
                             <span>Read Guide</span>
@@ -176,61 +200,65 @@ export function BlogGuidesSliderSection({
             </div>
           </div>
 
-          {/* Desktop Right Arrow */}
-          <button
-            type="button"
-            onClick={() => goTo(activeIndex + 1)}
-            aria-label="Next blog guide"
-            className="hidden size-11 shrink-0 place-items-center rounded-full border border-border-soft bg-surface-card text-ink shadow-sm transition hover:border-brand hover:text-brand md:grid"
-          >
-            <ChevronRight className="size-5" aria-hidden="true" />
-          </button>
+          {/* Desktop Right Arrow (only when >3 posts exist) */}
+          {showDesktopNav && (
+            <button
+              type="button"
+              onClick={() => handleDesktopStep(1)}
+              aria-label="Next blog guide"
+              className="hidden size-11 shrink-0 place-items-center rounded-full border border-border-soft bg-surface-card text-ink shadow-sm transition hover:border-brand hover:text-brand lg:grid"
+            >
+              <ChevronRight className="size-5" aria-hidden="true" />
+            </button>
+          )}
         </div>
 
         {/* Mobile Arrows + Pagination Dots + All Guides Link */}
         <div className="mt-4 flex flex-col items-center gap-4">
-          <div className="flex items-center justify-center gap-2 sm:gap-3">
-            <button
-              type="button"
-              onClick={() => goTo(activeIndex - 1)}
-              aria-label="Previous blog guide"
-              className="grid size-10 shrink-0 place-items-center rounded-full border border-border-soft bg-surface-card text-ink shadow-sm transition hover:border-brand hover:text-brand md:hidden"
-            >
-              <ChevronLeft className="size-4" aria-hidden="true" />
-            </button>
+          {showMobileNav && (
+            <div className={`flex items-center justify-center gap-2 sm:gap-3 ${total <= 3 ? 'lg:hidden' : ''}`}>
+              <button
+                type="button"
+                onClick={() => goTo(activeIndex - 1)}
+                aria-label="Previous blog guide"
+                className="grid size-10 shrink-0 place-items-center rounded-full border border-border-soft bg-surface-card text-ink shadow-sm transition hover:border-brand hover:text-brand lg:hidden"
+              >
+                <ChevronLeft className="size-4" aria-hidden="true" />
+              </button>
 
-            <div className="flex items-center gap-1.5" role="tablist" aria-label="Choose blog guide">
-              {posts.map((post, index) => {
-                const isActive = index === activeIndex
-                return (
-                  <button
-                    key={post.slug}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    aria-label={`Show guide ${index + 1} of ${total}`}
-                    onClick={() => goTo(index)}
-                    className="grid size-7 place-items-center"
-                  >
-                    <span
-                      className={`block h-2 rounded-full transition-all duration-300 ${
-                        isActive ? 'w-6 bg-brand' : 'w-2 bg-border-badge hover:bg-brand/50'
-                      }`}
-                    />
-                  </button>
-                )
-              })}
+              <div className="flex items-center gap-1.5" role="tablist" aria-label="Choose blog guide">
+                {uniquePosts.map((post, index) => {
+                  const isActive = index === activeIndex
+                  return (
+                    <button
+                      key={post.slug}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      aria-label={`Show guide ${index + 1} of ${total}`}
+                      onClick={() => goTo(index)}
+                      className="grid size-7 place-items-center"
+                    >
+                      <span
+                        className={`block h-2 rounded-full transition-all duration-300 ${
+                          isActive ? 'w-6 bg-brand' : 'w-2 bg-border-badge hover:bg-brand/50'
+                        }`}
+                      />
+                    </button>
+                  )
+                })}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => goTo(activeIndex + 1)}
+                aria-label="Next blog guide"
+                className="grid size-10 shrink-0 place-items-center rounded-full border border-border-soft bg-surface-card text-ink shadow-sm transition hover:border-brand hover:text-brand lg:hidden"
+              >
+                <ChevronRight className="size-4" aria-hidden="true" />
+              </button>
             </div>
-
-            <button
-              type="button"
-              onClick={() => goTo(activeIndex + 1)}
-              aria-label="Next blog guide"
-              className="grid size-10 shrink-0 place-items-center rounded-full border border-border-soft bg-surface-card text-ink shadow-sm transition hover:border-brand hover:text-brand md:hidden"
-            >
-              <ChevronRight className="size-4" aria-hidden="true" />
-            </button>
-          </div>
+          )}
 
           <Link
             href="/blog/"

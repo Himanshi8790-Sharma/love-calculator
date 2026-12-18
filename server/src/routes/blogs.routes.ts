@@ -18,6 +18,73 @@ router.use(requireCsrf);
 
 const VALID_STATUSES = new Set(["draft", "published", "scheduled"]);
 
+function normalizeArticleCanonicalUrl(
+  rawCanonical: unknown,
+  slug: string,
+  siteUrl: string,
+): string {
+  const cleanOrigin = siteUrl
+    .trim()
+    .replace(/^http:\/\//i, "https://")
+    .replace(/^https:\/\/www\./i, "https://")
+    .replace(/\/$/, "");
+  const defaultArticleUrl = `${cleanOrigin}/blog/category/${slug}/`;
+  const trimmed = String(rawCanonical || "").trim();
+  if (!trimmed) return defaultArticleUrl;
+
+  const ensureSlash = (p: string) => {
+    const clean = p.split(/[?#]/)[0] || "/";
+    const led = clean.startsWith("/") ? clean : `/${clean}`;
+    return led.endsWith("/") ? led : `${led}/`;
+  };
+
+  const isCategoryPath = (p: string) => {
+    const norm = ensureSlash(p).toLowerCase();
+    return (
+      norm === "/" ||
+      norm === "/blog/" ||
+      norm === "/blog/category/" ||
+      norm === "/category/blog/" ||
+      /^\/category\//.test(norm) ||
+      /^\/blog\/tag\//.test(norm) ||
+      /^\/blog\/page\//.test(norm)
+    );
+  };
+
+  if (trimmed.startsWith("/")) {
+    if (isCategoryPath(trimmed)) return defaultArticleUrl;
+    const norm = ensureSlash(trimmed);
+    if (/^\/category\/blog\/[^/]+\/$/i.test(norm)) {
+      return defaultArticleUrl;
+    }
+    return /^\/blog\/category\/[^/]+\/$/i.test(norm)
+      ? `${cleanOrigin}${norm}`
+      : defaultArticleUrl;
+  }
+
+  try {
+    const parsed = new URL(
+      trimmed
+        .replace(/^http:\/\//i, "https://")
+        .replace(/^https:\/\/www\./i, "https://"),
+    );
+    const siteHost = new URL(cleanOrigin).hostname.toLowerCase();
+    const host = parsed.hostname.replace(/^www\./i, "").toLowerCase();
+    if (host === siteHost) {
+      if (isCategoryPath(parsed.pathname)) return defaultArticleUrl;
+      const norm = ensureSlash(parsed.pathname);
+      return /^\/blog\/category\/[^/]+\/$/i.test(norm)
+        ? `${cleanOrigin}${norm}`
+        : defaultArticleUrl;
+    }
+    return parsed.protocol === "https:" || parsed.protocol === "http:"
+      ? parsed.toString()
+      : defaultArticleUrl;
+  } catch {
+    return defaultArticleUrl;
+  }
+}
+
 function parseJsonArray(raw: unknown): string[] {
   if (Array.isArray(raw)) return raw.map((x) => String(x).trim()).filter(Boolean);
   if (typeof raw === "string" && raw.trim()) {
@@ -381,9 +448,11 @@ router.post("/", async (req, res) => {
       String(body.seoTitle || "").trim().slice(0, 255) ||
       `${title} | LoveCalculator Blog`;
     const seoDescription = String(body.seoDescription || excerpt || "").trim();
-    const canonicalUrl =
-      String(body.canonicalUrl || "").trim() ||
-      `${env.siteUrl}/blog/category/${slug}/`;
+    const canonicalUrl = normalizeArticleCanonicalUrl(
+      body.canonicalUrl,
+      slug,
+      env.siteUrl,
+    );
 
     const sectionsJson =
       Array.isArray(body.sections) && body.sections.length > 0
@@ -536,9 +605,11 @@ router.put("/:id", async (req, res) => {
       String(body.seoTitle || "").trim().slice(0, 255) ||
       `${title} | LoveCalculator Blog`;
     const seoDescription = String(body.seoDescription || excerpt || "").trim();
-    const canonicalUrl =
-      String(body.canonicalUrl || "").trim() ||
-      `${env.siteUrl}/blog/category/${slug}/`;
+    const canonicalUrl = normalizeArticleCanonicalUrl(
+      body.canonicalUrl,
+      slug,
+      env.siteUrl,
+    );
 
     const sectionsJson =
       Array.isArray(body.sections) && body.sections.length > 0

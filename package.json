@@ -7,7 +7,7 @@
     "dev:next": "next dev --webpack",
     "build": "next build --webpack && tsc -p tsconfig.server.json",
     "build:server": "tsc -p tsconfig.server.json",
-    "start": "node server/dist/server.js",
+    "start": "node --v8-pool-size=2 server/dist/server.js",
     "db:migrate": "tsc -p tsconfig.server.json && node server/dist/cli/migrateAndSeed.js"
   },
   "dependencies": {

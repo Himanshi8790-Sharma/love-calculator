@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -62,10 +62,6 @@ export default function AdminCrawlPage() {
       setCrawling(false);
     }
   }
-
-  useEffect(() => {
-    void runCrawl();
-  }, []);
 
   const filtered = results.filter((r) => {
     const matchFilter =
@@ -210,6 +206,15 @@ export default function AdminCrawlPage() {
           <div className="flex items-center justify-center py-16 text-slate-500">
             <Loader2 className="mr-2 h-5 w-5 animate-spin" />
             Auditing routes...
+          </div>
+        ) : !summary ? (
+          <div className="flex flex-col items-center justify-center gap-2 py-16 text-center text-slate-500">
+            <p className="text-sm font-medium text-slate-700">
+              No live audit results loaded yet.
+            </p>
+            <p className="text-xs text-slate-500">
+              Click <span className="font-semibold text-indigo-600">Run Live Site Crawl</span> above to inspect all routes on demand.
+            </p>
           </div>
         ) : (
           <div className="overflow-x-auto">

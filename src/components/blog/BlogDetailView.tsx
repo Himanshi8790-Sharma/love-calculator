@@ -14,13 +14,17 @@ import {
   Tag,
   User,
 } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { BlogCard } from "@/components/blog/BlogCard";
-import { renderMarkdownParagraphs } from "@/components/blog/MarkdownRenderer";
+import { BlogCoverImage } from "@/components/blog/BlogImage";
+import {
+  renderInlineMarkdown,
+  renderMarkdownParagraphs,
+} from "@/components/blog/MarkdownRenderer";
 import { CONTAINER_CLASS } from "@/data/content";
 import type { CmsBlogPost } from "@/lib/cms";
+import { normalizeSectionsForDisplay } from "@/lib/markdown";
 
 type BlogDetailViewProps = {
   post: CmsBlogPost;
@@ -82,14 +86,15 @@ function prepareHtmlAndToc(html: string): {
 
 /** Editorial blog detail view matching reference split hero, left TOC sidebar, cover artwork, author card, and related articles. */
 export function BlogDetailView({ post, relatedPosts }: BlogDetailViewProps) {
+  const normalizedSections = normalizeSectionsForDisplay(post.sections);
   const htmlData =
-    post.sections.length === 0 && post.contentHtml
+    normalizedSections.length === 0 && post.contentHtml
       ? prepareHtmlAndToc(post.contentHtml)
       : null;
 
   const tocSections =
-    post.sections.length > 0
-      ? post.sections
+    normalizedSections.length > 0
+      ? normalizedSections
       : (htmlData?.headings || []).map((h) => ({
           id: h.id,
           heading: h.heading,
@@ -185,14 +190,9 @@ export function BlogDetailView({ post, relatedPosts }: BlogDetailViewProps) {
             <div className="min-w-0">
               <div className="overflow-hidden rounded-[24px] border border-white bg-surface-card p-2 shadow-calculator sm:rounded-[28px]">
                 <div className="relative aspect-[16/9] overflow-hidden rounded-[18px] bg-surface-tint sm:rounded-[20px]">
-                  <Image
+                  <BlogCoverImage
                     src={post.image.src}
                     alt={post.image.alt}
-                    fill
-                    unoptimized={
-                      post.image.src.startsWith("http") ||
-                      post.image.src.startsWith("/uploads/")
-                    }
                     priority
                     sizes="(max-width: 1024px) 100vw, 45vw"
                     className="object-cover"
@@ -317,9 +317,9 @@ export function BlogDetailView({ post, relatedPosts }: BlogDetailViewProps) {
                 </div>
               )}
 
-              {post.sections.length > 0 ? (
-                <div className="mt-8 space-y-8 divide-y divide-border-soft/70">
-                  {post.sections.map((section) => (
+              {normalizedSections.length > 0 ? (
+                <div className="blog-prose mt-8 space-y-8 divide-y divide-border-soft/70">
+                  {normalizedSections.map((section) => (
                     <section
                       key={section.id}
                       id={section.id}
@@ -329,14 +329,61 @@ export function BlogDetailView({ post, relatedPosts }: BlogDetailViewProps) {
                         {section.heading}
                       </h2>
 
-                      <div className="mt-3 space-y-3.5 text-sm leading-7 text-ink-muted sm:text-base">
-                        {renderMarkdownParagraphs(section.paragraphs)}
-                      </div>
+                      {section.paragraphs.length > 0 && (
+                        <div className="mt-3.5 space-y-4 text-[15px] leading-[1.8] text-ink-muted sm:text-base">
+                          {renderMarkdownParagraphs(section.paragraphs)}
+                        </div>
+                      )}
+
+                      {section.subsections && section.subsections.length > 0 && (
+                        <div className="mt-5 space-y-5">
+                          {section.subsections.map((sub) => (
+                            <div key={sub.id} id={sub.id} className="scroll-mt-24">
+                              <h3 className="text-lg font-bold tracking-tight text-ink sm:text-xl">
+                                {sub.title}
+                              </h3>
+                              <div className="mt-2 space-y-3 text-[15px] leading-[1.8] text-ink-muted sm:text-base">
+                                {renderMarkdownParagraphs(sub.paragraphs)}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+
+                      {section.tableData && section.tableData.headers.length > 0 && (
+                        <div className="my-5 overflow-x-auto rounded-2xl border border-border-soft">
+                          <table className="w-full border-collapse text-left text-xs sm:text-sm">
+                            <thead className="bg-surface-tint text-ink">
+                              <tr>
+                                {section.tableData.headers.map((header, idx) => (
+                                  <th
+                                    key={idx}
+                                    className="border-b border-border-soft px-4 py-2.5 font-bold"
+                                  >
+                                    {renderInlineMarkdown(header)}
+                                  </th>
+                                ))}
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-border-soft bg-white">
+                              {section.tableData.rows.map((row, rIdx) => (
+                                <tr key={rIdx}>
+                                  {row.map((cell, cIdx) => (
+                                    <td key={cIdx} className="px-4 py-2.5 text-ink-muted">
+                                      {renderInlineMarkdown(cell)}
+                                    </td>
+                                  ))}
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      )}
 
                       {section.bullets && section.bullets.length > 0 && (
-                        <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-ink-muted sm:text-base">
+                        <ul className="mt-4 list-disc space-y-2.5 pl-5 text-[15px] leading-7 text-ink-muted sm:text-base">
                           {section.bullets.map((bullet) => (
-                            <li key={bullet}>{bullet}</li>
+                            <li key={bullet}>{renderInlineMarkdown(bullet)}</li>
                           ))}
                         </ul>
                       )}
@@ -356,7 +403,7 @@ export function BlogDetailView({ post, relatedPosts }: BlogDetailViewProps) {
                 </div>
               ) : (
                 <div
-                  className="mt-8 space-y-4 text-sm leading-7 text-ink-muted sm:text-base [&_a]:font-semibold [&_a]:text-brand [&_a]:underline [&_blockquote]:my-5 [&_blockquote]:rounded-2xl [&_blockquote]:border [&_blockquote]:border-border-badge [&_blockquote]:bg-surface-soft/70 [&_blockquote]:p-4 [&_h2]:scroll-mt-24 [&_h2]:mt-8 [&_h2]:mb-3 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-ink [&_h2]:sm:text-2xl [&_h3]:mt-6 [&_h3]:mb-2 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-ink [&_img]:my-5 [&_img]:rounded-2xl [&_li]:my-1.5 [&_ol]:my-3 [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:my-3 [&_ul]:list-disc [&_ul]:pl-5"
+                  className="blog-prose mt-8 space-y-4 text-[15px] leading-[1.8] text-ink-muted sm:text-base [&_a]:font-semibold [&_a]:text-brand [&_a]:underline [&_blockquote]:my-5 [&_blockquote]:rounded-2xl [&_blockquote]:border [&_blockquote]:border-border-badge [&_blockquote]:bg-surface-soft/70 [&_blockquote]:p-4 [&_h2]:scroll-mt-24 [&_h2]:mt-8 [&_h2]:mb-3 [&_h2]:border-t [&_h2]:border-border-soft/70 [&_h2]:pt-6 [&_h2]:first:mt-0 [&_h2]:first:border-t-0 [&_h2]:first:pt-0 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-ink [&_h2]:sm:text-2xl [&_h3]:mt-6 [&_h3]:mb-2 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-ink [&_img]:my-5 [&_img]:rounded-2xl [&_li]:my-1.5 [&_ol]:my-3 [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:my-3 [&_ul]:list-disc [&_ul]:pl-5"
                   dangerouslySetInnerHTML={{
                     __html: htmlData?.processedHtml || post.contentHtml || "",
                   }}

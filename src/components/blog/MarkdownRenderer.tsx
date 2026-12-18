@@ -1,3 +1,4 @@
+import { normalizeBlogImageUrl } from "@/components/blog/BlogImage";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -79,12 +80,39 @@ export function renderMarkdownParagraphs(
   paragraphs: readonly string[],
   tableClassName = "w-full border-collapse text-left text-xs sm:text-sm",
 ) {
-  return paragraphs.map((rawBlock, idx) => {
-    const block = rawBlock.trim();
+  // Expand any embedded standalone image lines or single-line bullet groups mixed into a paragraph
+  const expanded: string[] = [];
+  for (const rawBlock of paragraphs) {
+    const trimmed = (rawBlock || "").trim();
+    if (!trimmed) continue;
+
+    if (
+      trimmed.includes("![") &&
+      trimmed.includes("\n") &&
+      !/^\|/.test(trimmed)
+    ) {
+      for (const part of trimmed.split(/(?=!\[[^\]]*\]\([^)]+\))|(?<=\))(?=\n)/)) {
+        const cleanPart = part.trim();
+        if (cleanPart) expanded.push(cleanPart);
+      }
+    } else {
+      expanded.push(trimmed);
+    }
+  }
+
+  return expanded.map((block, idx) => {
     if (!block) return null;
 
     if (block === "---") {
       return <hr key={idx} className="my-6 border-border-soft" />;
+    }
+
+    if (block.startsWith("### ")) {
+      return (
+        <h3 key={idx} className="mt-6 text-lg font-bold tracking-tight text-ink sm:text-xl">
+          {renderInlineMarkdown(block.replace(/^###\s+/, ""))}
+        </h3>
+      );
     }
 
     if (block.startsWith("#### ")) {
@@ -98,15 +126,17 @@ export function renderMarkdownParagraphs(
     // Markdown Image ![alt](src)
     const imgMatch = block.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
     if (imgMatch) {
+      const safeSrc = normalizeBlogImageUrl(imgMatch[2]);
       return (
-        <figure key={idx} className="my-5">
+        <figure key={idx} className="my-6 overflow-hidden rounded-2xl border border-border-soft bg-surface-tint/40 p-2">
           <img
-            src={imgMatch[2]}
+            src={safeSrc}
             alt={imgMatch[1] || "Article image"}
-            className="max-h-96 w-full rounded-2xl border border-border-soft object-cover"
+            loading="lazy"
+            className="max-h-[420px] w-full rounded-xl object-cover"
           />
           {imgMatch[1] && (
-            <figcaption className="mt-2 text-center text-xs text-ink-muted">
+            <figcaption className="mt-2 px-2 pb-1 text-center text-xs text-ink-muted">
               {imgMatch[1]}
             </figcaption>
           )}

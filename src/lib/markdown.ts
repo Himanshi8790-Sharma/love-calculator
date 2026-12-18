@@ -320,11 +320,257 @@ export function sectionsToMarkdown(sections: ParsedBlogSection[]): string {
     .join("\n\n");
 }
 
+const SINGLE_WORD_HEADINGS = new Set([
+  "introduction",
+  "conclusion",
+  "summary",
+  "overview",
+  "faq",
+  "faqs",
+  "benefits",
+  "features",
+]);
+
+function isTitleCaseHeading(line: string): boolean {
+  const words = line.split(/\s+/).filter(Boolean);
+  if (words.length === 0 || words.length > 12) return false;
+  if (words.length === 1) {
+    return SINGLE_WORD_HEADINGS.has(words[0].toLowerCase().replace(/[^a-z]/g, ""));
+  }
+  const minor = new Set([
+    "a",
+    "an",
+    "the",
+    "and",
+    "or",
+    "of",
+    "in",
+    "to",
+    "for",
+    "on",
+    "by",
+    "vs.",
+    "vs",
+    "with",
+    "as",
+    "at",
+    "from",
+    "into",
+  ]);
+  let capitalizedCount = 0;
+  let significantCount = 0;
+  for (let i = 0; i < words.length; i++) {
+    const clean = words[i].replace(/^["'“(]+|["'”):?!]+$/g, "");
+    if (!clean) continue;
+    if (i > 0 && minor.has(clean.toLowerCase())) continue;
+    significantCount++;
+    if (/^[A-Z0-9]/.test(clean)) capitalizedCount++;
+  }
+  return significantCount > 0 && capitalizedCount >= Math.ceil(significantCount * 0.75);
+}
+
+/**
+ * Formats pasted plain-text articles (e.g. Google Docs / Word single-newline dumps)
+ * into clean Markdown sections, subheadings, bolded bullets, and separated paragraphs.
+ */
+export function smartFormatPlainArticleText(raw: string): string {
+  const normalized = raw.replace(/\r\n?/g, "\n").trim();
+  if (!normalized) return "";
+  if (HTML_MARKUP_REGEX.test(normalized) || /^#{1,4}\s+/m.test(normalized)) {
+    return normalized;
+  }
+
+  const rawLines = normalized.split("\n").map((l) => l.trim());
+  const out: string[] = [];
+  let expectShortBullets = false;
+
+  for (let i = 0; i < rawLines.length; i++) {
+    const line = rawLines[i];
+    if (!line) {
+      expectShortBullets = false;
+      continue;
+    }
+
+    const nextLine = rawLines.slice(i + 1).find((l) => Boolean(l)) || "";
+    const afterNext =
+      rawLines
+        .slice(i + 1)
+        .filter(Boolean)
+        .slice(1)[0] || "";
+
+    // Detect pasted multi-column plain-text table (e.g. after a line ending with ":")
+    if (expectShortBullets && line.length <= 36 && !/[.!?]$/.test(line)) {
+      const remaining = rawLines.slice(i).filter(Boolean);
+      let tableCols = 0;
+      let tableRows: string[][] = [];
+      for (const candidateCols of [4, 3]) {
+        // Count how many consecutive short cell lines appear before the next paragraph/heading (>75 chars or blank)
+        let shortRun = 0;
+        while (
+          shortRun < remaining.length &&
+          remaining[shortRun].length <= 68 &&
+          !/[.!?]$/.test(remaining[shortRun]) &&
+          !/^Step\s+\d+/i.test(remaining[shortRun]) &&
+          !/^\d+\.\s+/.test(remaining[shortRun])
+        ) {
+          shortRun++;
+        }
+        if (
+          shortRun >= candidateCols * 3 &&
+          shortRun % candidateCols === 0 &&
+          remaining
+            .slice(0, candidateCols)
+            .every((h) => h.length <= 36 && isTitleCaseHeading(h) || h === "Depth" || h === "Method")
+        ) {
+          tableCols = candidateCols;
+          for (let r = 0; r < shortRun; r += candidateCols) {
+            tableRows.push(remaining.slice(r, r + candidateCols));
+          }
+          break;
+        }
+      }
+      if (tableCols > 0 && tableRows.length >= 3) {
+        const headers = tableRows[0];
+        const sep = headers.map(() => "---");
+        const mdTable = [
+          `| ${headers.join(" | ")} |`,
+          `| ${sep.join(" | ")} |`,
+          ...tableRows.slice(1).map((r) => `| ${r.join(" | ")} |`),
+        ].join("\n");
+        out.push(mdTable);
+        // Advance loop index past consumed table lines
+        let consumed = 0;
+        const targetCount = tableCols * tableRows.length;
+        while (i < rawLines.length && consumed < targetCount) {
+          if (rawLines[i]) consumed++;
+          i++;
+        }
+        i -= 1;
+        expectShortBullets = false;
+        continue;
+      }
+    }
+
+    // Preserve standalone Markdown image lines
+    if (/^!\[[^\]]*\]\([^)]+\)$/.test(line)) {
+      expectShortBullets = false;
+      out.push(line);
+      continue;
+    }
+
+    // Numbered FAQ or numbered subheading: "1. Elements" or "1. Is a score accurate?"
+    if (/^\d+\.\s+.+/.test(line)) {
+      expectShortBullets = line.endsWith(":");
+      const afterNum = line.replace(/^\d+\.\s+/, "");
+      if (line.endsWith("?") || (afterNum.length <= 55 && !/[.!,;]$/.test(line))) {
+        out.push(`### ${line}`);
+      } else {
+        out.push(line);
+      }
+      continue;
+    }
+
+    // "Step 1: Find Your Sign"
+    if (/^Step\s+\d+[:.\-]\s+.+/i.test(line) && line.length <= 85) {
+      expectShortBullets = false;
+      out.push(`### ${line}`);
+      continue;
+    }
+
+    // Title-Case Heading with a colon (e.g. "How to Use It: Step-by-Step Guide" — require 2+ words before ":" so "Water: Cancer, Scorpio, Pisces" stays a list item)
+    const colonPrefix = line.split(":")[0]?.trim() || "";
+    if (
+      line.length <= 80 &&
+      !line.endsWith(".") &&
+      line.includes(":") &&
+      colonPrefix.split(/\s+/).length >= 2 &&
+      isTitleCaseHeading(line.replace(/:/g, ""))
+    ) {
+      expectShortBullets = false;
+      out.push(`## ${line}`);
+      continue;
+    }
+
+    // Colon key-value line: "Quick results: You get..." -> "- **Quick results:** You get..."
+    const colonMatch = line.match(/^([A-Za-z0-9 &/'’"()-]{2,42}):\s+(.+)$/);
+    if (colonMatch && !/^https?$/i.test(colonMatch[1])) {
+      expectShortBullets = false;
+      out.push(`- **${colonMatch[1].trim()}:** ${colonMatch[2].trim()}`);
+      continue;
+    }
+
+    // Short list items immediately after a ":" intro line
+    if (
+      expectShortBullets &&
+      line.length <= 68 &&
+      !/[.!?]$/.test(line) &&
+      !isTitleCaseHeading(line)
+    ) {
+      out.push(`- ${line}`);
+      continue;
+    }
+    expectShortBullets = false;
+
+    const looksLikeHeading =
+      line.length >= 3 &&
+      line.length <= 85 &&
+      line.split(/\s+/).length <= 12 &&
+      !/[.,;:!]$/.test(line) &&
+      !line.startsWith("-") &&
+      !line.startsWith("*") &&
+      !line.startsWith(">") &&
+      !line.startsWith("|");
+
+    if (looksLikeHeading && nextLine) {
+      if (line.endsWith("?") || isTitleCaseHeading(line)) {
+        const nextIsParagraph = nextLine.length > 75 || /[.!?]$/.test(nextLine);
+        const nextIsSub = /^\d+\.\s+|^Step\s+\d+/i.test(nextLine) || /^!\[/.test(nextLine);
+        if (nextIsParagraph || nextIsSub || line.endsWith("?")) {
+          out.push(`## ${line}`);
+          continue;
+        }
+      } else if (
+        /^[A-Z]/.test(line) &&
+        line.length <= 65 &&
+        line.split(/\s+/).length <= 9 &&
+        nextLine.length > 50
+      ) {
+        out.push(`### ${line}`);
+        continue;
+      } else if (afterNext && line.length < 40 && nextLine.length < 40) {
+        out.push(`- ${line}`);
+        continue;
+      }
+    }
+
+    if (line.endsWith(":") || /\bcompare it all\.$/i.test(line)) {
+      expectShortBullets = true;
+    }
+    out.push(line);
+  }
+
+  // Group consecutive bullet lines cleanly without extra blank lines between them
+  const grouped: string[] = [];
+  for (let i = 0; i < out.length; i++) {
+    const cur = out[i];
+    const prev = grouped[grouped.length - 1];
+    if (cur.startsWith("- ") && prev && (prev.startsWith("- ") || prev.includes("\n- "))) {
+      grouped[grouped.length - 1] = `${prev}\n${cur}`;
+    } else {
+      grouped.push(cur);
+    }
+  }
+
+  return grouped.join("\n\n");
+}
+
 export function markdownToSections(text: string): ParsedBlogSection[] {
   if (!text.trim()) return [];
   let mdText = text.replace(/\r\n?/g, "\n");
   if (HTML_MARKUP_REGEX.test(mdText)) {
     mdText = htmlToMarkdown(mdText);
+  } else if (!/^#{1,4}\s+/m.test(mdText) && mdText.split("\n").length >= 6) {
+    mdText = smartFormatPlainArticleText(mdText);
   }
   mdText = stripCssBlocks(mdText);
   mdText = mdText.replace(/^[ \t]+(#{2,4}\s)/gm, "$1");
@@ -503,6 +749,119 @@ export function markdownToSections(text: string): ParsedBlogSection[] {
   });
 
   return sections.filter((s) => s.title || s.paragraphs.length > 0);
+}
+
+export type DisplayBlogSection = {
+  id: string;
+  heading: string;
+  tocSubitems?: readonly string[];
+  paragraphs: readonly string[];
+  bullets?: readonly string[];
+  subsections?: readonly ParsedSubSection[];
+  tableData?: {
+    headers: readonly string[];
+    rows: readonly (readonly string[])[];
+  };
+  callout?: {
+    title: string;
+    text: string;
+  };
+};
+
+function expandPlainSingleNewlines(paragraphs: readonly string[]): string[] {
+  const result: string[] = [];
+  for (const raw of paragraphs) {
+    const p = (raw || "").trim();
+    if (!p) continue;
+    const isTable = /^\|.+\|/.test(p);
+    const isList = p.split("\n").every((l) => /^([-*]|\d+\.)\s+/.test(l.trim()));
+    if (!isTable && !isList && p.includes("\n")) {
+      const subBlocks = smartFormatPlainArticleText(p).split(/\n\n+/);
+      for (const b of subBlocks) {
+        if (b.trim()) result.push(b.trim());
+      }
+    } else {
+      result.push(p);
+    }
+  }
+  return result;
+}
+
+/**
+ * Ensures stored `sections_json` arrays (including single-section unformatted pastes)
+ * always display with clean headings, TOC items, bullets, inline images, and spacing.
+ */
+export function normalizeSectionsForDisplay(
+  rawSections: readonly {
+    id: string;
+    heading?: string;
+    title?: string;
+    tocSubitems?: readonly string[];
+    paragraphs?: readonly string[];
+    bullets?: readonly string[];
+    subsections?: readonly ParsedSubSection[];
+    tableData?: { headers: readonly string[]; rows: readonly (readonly string[])[] };
+    callout?: { title: string; text: string };
+  }[],
+): DisplayBlogSection[] {
+  if (!rawSections || rawSections.length === 0) return [];
+
+  // Detect unformatted single-section dump pasted with single newlines
+  const isSingleWallOfText =
+    rawSections.length === 1 &&
+    !rawSections[0].bullets?.length &&
+    !rawSections[0].subsections?.length &&
+    (rawSections[0].paragraphs || []).some((p) => p.split("\n").length >= 5);
+
+  if (isSingleWallOfText) {
+    const sec = rawSections[0];
+    const headingText = (sec.heading || sec.title || "Introduction").trim();
+    let combined = (sec.paragraphs || []).join("\n\n").trim();
+    const lines = combined.split("\n");
+    if (
+      lines[0] &&
+      lines[0].trim().toLowerCase() === headingText.toLowerCase()
+    ) {
+      combined = lines.slice(1).join("\n").trim();
+    }
+    const parsed = markdownToSections(combined);
+    if (parsed.length > 1) {
+      return parsed.map((p) => ({
+        id: p.id,
+        heading: p.title,
+        tocSubitems: p.subsections?.slice(0, 4).map((s) => s.title),
+        paragraphs: p.paragraphs,
+        subsections: p.subsections,
+        tableData: p.tableData,
+        callout: p.keyTakeaway
+          ? { title: "Key Takeaway", text: p.keyTakeaway }
+          : p.quote
+            ? { title: "Note", text: p.quote }
+            : undefined,
+      }));
+    }
+  }
+
+  return rawSections.map((sec, idx) => {
+    const headingText = (sec.heading || sec.title || `Section ${idx + 1}`).trim();
+    const cleanedParas = [...(sec.paragraphs || [])];
+    if (cleanedParas[0]) {
+      const firstLines = cleanedParas[0].split("\n");
+      if (firstLines[0]?.trim().toLowerCase() === headingText.toLowerCase()) {
+        cleanedParas[0] = firstLines.slice(1).join("\n").trim();
+      }
+    }
+    return {
+      id: sec.id || `section-${idx + 1}`,
+      heading: headingText,
+      tocSubitems: sec.tocSubitems,
+      paragraphs: expandPlainSingleNewlines(cleanedParas),
+      bullets: sec.bullets,
+      subsections: sec.subsections,
+      tableData: sec.tableData,
+      callout: sec.callout,
+    };
+  });
 }
 
 /** Validates JSON-LD text or wrapped `<script type="application/ld+json">...</script>`. */

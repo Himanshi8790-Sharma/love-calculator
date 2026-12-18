@@ -1,8 +1,9 @@
+import "./threadConfig";
 import express from "express";
 import type { RowDataPacket } from "mysql2/promise";
 import next from "next";
 import { attachCmsApiRoutes } from "./app";
-import { executeSql, queryRows } from "./config/db";
+import { closePool, executeSql, queryRows } from "./config/db";
 import { env } from "./config/env";
 import { ensureUploadsDir } from "./middleware/upload";
 
@@ -176,10 +177,58 @@ async function bootstrap() {
     return handle(req, res);
   });
 
-  app.listen(env.port, () => {
+  const httpServer = app.listen(env.port, () => {
     console.log(
       `[LoveCalculator Server] Running unified Next.js + Express CMS on ${env.appUrl} (port=${env.port}, mode=${env.nodeEnv})`,
     );
+  });
+
+  let isShuttingDown = false;
+  async function shutdown(signal: string): Promise<void> {
+    if (isShuttingDown) return;
+    isShuttingDown = true;
+    console.log(
+      `[LoveCalculator Server] Received ${signal}, closing HTTP server, Next.js, and MySQL pool...`,
+    );
+
+    const forceTimer = setTimeout(() => {
+      console.error("[LoveCalculator Server] Graceful shutdown timed out, exiting.");
+      process.exit(1);
+    }, 8000);
+    forceTimer.unref();
+
+    try {
+      await new Promise<void>((resolve) => {
+        httpServer.close(() => resolve());
+        if (typeof httpServer.closeIdleConnections === "function") {
+          httpServer.closeIdleConnections();
+        }
+      });
+    } catch (err) {
+      console.error("[LoveCalculator Server] HTTP server close error:", err);
+    }
+
+    try {
+      await nextApp.close();
+    } catch (err) {
+      console.error("[LoveCalculator Server] Next.js close error:", err);
+    }
+
+    try {
+      await closePool();
+    } catch (err) {
+      console.error("[LoveCalculator Server] MySQL pool close error:", err);
+    }
+
+    clearTimeout(forceTimer);
+    process.exit(0);
+  }
+
+  process.once("SIGTERM", () => {
+    void shutdown("SIGTERM");
+  });
+  process.once("SIGINT", () => {
+    void shutdown("SIGINT");
   });
 }
 

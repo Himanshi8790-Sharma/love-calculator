@@ -1,11 +1,13 @@
 import mysql, { type Pool, type ResultSetHeader, type RowDataPacket } from "mysql2/promise";
 import { env } from "./env";
 
-let pool: Pool | null = null;
+const globalForDb = globalThis as unknown as {
+  __lcSharedMysqlPool?: Pool;
+};
 
 export function getPool(): Pool {
-  if (!pool) {
-    pool = mysql.createPool({
+  if (!globalForDb.__lcSharedMysqlPool) {
+    globalForDb.__lcSharedMysqlPool = mysql.createPool({
       host: env.db.host,
       port: env.db.port,
       user: env.db.user,
@@ -21,7 +23,15 @@ export function getPool(): Pool {
       timezone: "Z",
     });
   }
-  return pool;
+  return globalForDb.__lcSharedMysqlPool;
+}
+
+export async function closePool(): Promise<void> {
+  if (globalForDb.__lcSharedMysqlPool) {
+    const activePool = globalForDb.__lcSharedMysqlPool;
+    globalForDb.__lcSharedMysqlPool = undefined;
+    await activePool.end();
+  }
 }
 
 export async function queryRows<T extends RowDataPacket[]>(

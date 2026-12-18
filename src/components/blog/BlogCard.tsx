@@ -1,24 +1,19 @@
 import { ArrowRight, Calendar, Clock, User } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
+import { BlogCoverImage } from "@/components/blog/BlogImage";
 import type { CmsBlogPost } from "@/lib/cms";
 
 /** Reusable editorial article card with 16:9 cover image, category badge, author, and Read More link. */
 export function BlogCard({ post }: { post: CmsBlogPost }) {
-  const isCustomUpload =
-    post.image.src.startsWith("http") || post.image.src.startsWith("/uploads/");
-
   return (
     <article className="group flex min-w-0 flex-col overflow-hidden rounded-[24px] border border-border-soft bg-surface-card shadow-card transition duration-200 hover:-translate-y-0.5 hover:shadow-calculator">
       <Link
         href={`/blog/category/${post.slug}/`}
         className="relative block aspect-[16/9] w-full overflow-hidden border-b border-border-soft bg-surface-tint"
       >
-        <Image
+        <BlogCoverImage
           src={post.image.src}
           alt={post.image.alt}
-          fill
-          unoptimized={isCustomUpload}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="object-cover transition duration-300 group-hover:scale-[1.03]"
         />

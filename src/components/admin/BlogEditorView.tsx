@@ -32,10 +32,16 @@ import {
   HTML_MARKUP_REGEX,
   htmlToMarkdown,
   markdownToSections,
+  normalizeSectionsForDisplay,
   parseCustomSchemaText,
   sectionsToMarkdown,
+  smartFormatPlainArticleText,
   type ParsedBlogSection,
 } from "@/lib/markdown";
+import {
+  isBlogCategoryOrArchivePath,
+  resolveBlogCanonicalUrl,
+} from "@/lib/seo";
 
 type Category = { id: number; name: string; slug: string; blog_count?: number };
 type EditorMode = "full" | "code" | "sections" | "preview";
@@ -101,26 +107,72 @@ function toDatetimeLocal(raw: unknown): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
+function inlineMarkdownToHtml(text: string): string {
+  return text
+    .replace(/\*\*\*([^*]+)\*\*\*/g, "<strong><em>$1</em></strong>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*([^*]+)\*/g, "<em>$1</em>")
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+}
+
+function blockMarkdownToHtml(block: string): string {
+  const t = block.trim();
+  if (!t) return "";
+  if (t === "---") return "<hr />";
+  if (t.startsWith("#### ")) return `<h4>${inlineMarkdownToHtml(t.slice(5))}</h4>`;
+  if (t.startsWith("### ")) return `<h3>${inlineMarkdownToHtml(t.slice(4))}</h3>`;
+
+  const imgMatch = t.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+  if (imgMatch) {
+    return `<figure><img src="${imgMatch[2]}" alt="${imgMatch[1]}" />${imgMatch[1] ? `<figcaption>${imgMatch[1]}</figcaption>` : ""}</figure>`;
+  }
+
+  const lines = t.split("\n").map((l) => l.trim());
+  if (lines.length >= 2 && lines.every((l) => l.startsWith("|") && l.endsWith("|"))) {
+    const headers = lines[0].split("|").map((c) => c.trim()).filter(Boolean);
+    const rows = lines
+      .slice(1)
+      .map((r) => r.split("|").map((c) => c.trim()).filter(Boolean))
+      .filter((cells) => cells.length > 0 && !cells.every((c) => /^[-:]+$/.test(c)));
+    return `<table><thead><tr>${headers.map((h) => `<th>${inlineMarkdownToHtml(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${inlineMarkdownToHtml(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  }
+
+  if (lines.every((l) => /^[-*]\s+/.test(l))) {
+    return `<ul>${lines.map((l) => `<li>${inlineMarkdownToHtml(l.replace(/^[-*]\s+/, ""))}</li>`).join("")}</ul>`;
+  }
+  if (lines.every((l) => /^\d+\.\s+/.test(l))) {
+    return `<ol>${lines.map((l) => `<li>${inlineMarkdownToHtml(l.replace(/^\d+\.\s+/, ""))}</li>`).join("")}</ol>`;
+  }
+
+  return `<p>${inlineMarkdownToHtml(t)}</p>`;
+}
+
 function sectionsToHtmlForDb(sections: ParsedBlogSection[]): string {
   return sections
     .map((sec) => {
       const blocks: string[] = [
-        `<h2 id="${sec.id}">${sec.title}</h2>`,
-        ...sec.paragraphs.map((p) => `<p>${p}</p>`),
+        `<h2 id="${sec.id}">${inlineMarkdownToHtml(sec.title)}</h2>`,
+        ...sec.paragraphs.map(blockMarkdownToHtml).filter(Boolean),
       ];
       if (sec.subsections?.length) {
         for (const sub of sec.subsections) {
-          blocks.push(`<h3 id="${sub.id}">${sub.title}</h3>`);
-          blocks.push(...sub.paragraphs.map((p) => `<p>${p}</p>`));
+          blocks.push(`<h3 id="${sub.id}">${inlineMarkdownToHtml(sub.title)}</h3>`);
+          blocks.push(...sub.paragraphs.map(blockMarkdownToHtml).filter(Boolean));
         }
+      }
+      if (sec.tableData && sec.tableData.headers.length > 0) {
+        blocks.push(
+          `<table><thead><tr>${sec.tableData.headers.map((h) => `<th>${inlineMarkdownToHtml(h)}</th>`).join("")}</tr></thead><tbody>${sec.tableData.rows.map((r) => `<tr>${r.map((c) => `<td>${inlineMarkdownToHtml(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`,
+        );
       }
       if (sec.keyTakeaway) {
         blocks.push(
-          `<blockquote><p><strong>Key Takeaway:</strong> ${sec.keyTakeaway}</p></blockquote>`,
+          `<blockquote><p><strong>Key Takeaway:</strong> ${inlineMarkdownToHtml(sec.keyTakeaway)}</p></blockquote>`,
         );
       }
       if (sec.quote) {
-        blocks.push(`<blockquote><p>${sec.quote}</p></blockquote>`);
+        blocks.push(`<blockquote><p>${inlineMarkdownToHtml(sec.quote)}</p></blockquote>`);
       }
       return blocks.join("\n");
     })
@@ -219,19 +271,33 @@ export function BlogEditorView({ blogId }: { blogId?: number }) {
           const rawHtml = String(b.content_html || "");
 
           if (loadedSections.length > 0) {
-            // Preserve structured bullets/paragraphs neatly
-            const mapped = loadedSections.map((s) => ({
-              ...s,
-              title: (s as unknown as { heading?: string }).heading || s.title || "",
+            const normalizedLoaded = normalizeSectionsForDisplay(
+              loadedSections as unknown as Array<{
+                id: string;
+                heading?: string;
+                title?: string;
+                paragraphs?: string[];
+                bullets?: string[];
+                subsections?: ParsedBlogSection["subsections"];
+                tableData?: ParsedBlogSection["tableData"];
+                callout?: { title: string; text: string };
+              }>,
+            );
+            const mapped: ParsedBlogSection[] = normalizedLoaded.map((s) => ({
+              id: s.id,
+              title: s.heading,
               paragraphs: [
-                ...(s.paragraphs || []),
-                ...((s as unknown as { bullets?: string[] }).bullets || []).map(
-                  (bullet) => `- ${bullet}`,
-                ),
+                ...s.paragraphs,
+                ...(s.bullets || []).map((bullet) => `- ${bullet}`),
               ],
-              quote:
-                (s as unknown as { callout?: { title?: string; text?: string } })
-                  .callout?.text || s.quote,
+              subsections: s.subsections ? [...s.subsections] : undefined,
+              tableData: s.tableData
+                ? {
+                    headers: [...s.tableData.headers],
+                    rows: s.tableData.rows.map((r) => [...r]),
+                  }
+                : undefined,
+              quote: s.callout?.text,
             }));
             setFullContentText(sectionsToMarkdown(mapped));
           } else if (rawHtml) {
@@ -426,11 +492,44 @@ export function BlogEditorView({ blogId }: { blogId?: number }) {
       return;
     }
 
+    if (form.canonicalUrl.trim() && isBlogCategoryOrArchivePath(form.canonicalUrl)) {
+      notify(
+        "error",
+        "Canonical URL must point to this article's URL (e.g. /blog/category/your-slug/), not a category or listing URL.",
+      );
+      return;
+    }
+
     if (form.schemaCustom.trim()) {
       const check = parseCustomSchemaText(form.schemaCustom);
       if (!check.valid) {
         notify("error", `Invalid Custom Schema JSON-LD: ${check.error}`);
         return;
+      }
+      if (check.parsed && check.parsed["@type"] === "FAQPage") {
+        const entities = check.parsed.mainEntity;
+        const validCount = Array.isArray(entities)
+          ? entities.filter((item) => {
+              if (!item || typeof item !== "object") return false;
+              const q = item as Record<string, unknown>;
+              const acc = q.acceptedAnswer as Record<string, unknown> | undefined;
+              return (
+                q["@type"] === "Question" &&
+                typeof q.name === "string" &&
+                q.name.trim().length > 0 &&
+                acc &&
+                typeof acc.text === "string" &&
+                acc.text.trim().length > 0
+              );
+            }).length
+          : 0;
+        if (validCount === 0) {
+          notify(
+            "error",
+            "FAQPage JSON-LD must include a non-empty mainEntity array with Question (name) and acceptedAnswer (text) entries.",
+          );
+          return;
+        }
       }
     }
 
@@ -458,6 +557,10 @@ export function BlogEditorView({ blogId }: { blogId?: number }) {
           id: s.id,
           heading: s.title,
           paragraphs: s.paragraphs,
+          ...(s.subsections && s.subsections.length > 0
+            ? { subsections: s.subsections }
+            : {}),
+          ...(s.tableData ? { tableData: s.tableData } : {}),
           ...(s.quote ? { callout: { title: "Note", text: s.quote } } : {}),
           ...(s.keyTakeaway
             ? { callout: { title: "Key Takeaway", text: s.keyTakeaway } }
@@ -535,9 +638,10 @@ export function BlogEditorView({ blogId }: { blogId?: number }) {
   const currentCatName =
     categories.find((c) => String(c.id) === form.categoryId)?.name ||
     "Compatibility Guides";
-  const effectiveCanonical =
-    form.canonicalUrl ||
-    `https://lovecalculatorname.com.co/blog/category/${form.slug || "article-slug"}/`;
+  const effectiveCanonical = resolveBlogCanonicalUrl(
+    form.slug || "article-slug",
+    form.canonicalUrl,
+  );
   const robotsValue = `${form.robotsIndex ? "index" : "noindex"}, ${
     form.robotsFollow ? "follow" : "nofollow"
   }`;
@@ -602,11 +706,24 @@ export function BlogEditorView({ blogId }: { blogId?: number }) {
               value={form.title}
               onChange={(e) => {
                 const t = e.target.value;
-                setForm((p) => ({
-                  ...p,
-                  title: t,
-                  slug: slugLocked ? p.slug : slugify(t),
-                }));
+                setForm((p) => {
+                  const nextSlug = slugLocked ? p.slug : slugify(t);
+                  const prevDefault = p.slug
+                    ? `https://lovecalculatorname.com.co/blog/category/${p.slug}/`
+                    : "";
+                  const keepSyncedCanonical =
+                    p.canonicalUrl && p.canonicalUrl === prevDefault
+                      ? nextSlug
+                        ? `https://lovecalculatorname.com.co/blog/category/${nextSlug}/`
+                        : ""
+                      : p.canonicalUrl;
+                  return {
+                    ...p,
+                    title: t,
+                    slug: nextSlug,
+                    canonicalUrl: keepSyncedCanonical,
+                  };
+                });
               }}
               placeholder="e.g. How Name Love Calculators Turn Two Names Into a Score"
               className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500"
@@ -622,7 +739,23 @@ export function BlogEditorView({ blogId }: { blogId?: number }) {
               value={form.slug}
               onChange={(e) => {
                 setSlugLocked(true);
-                setForm((p) => ({ ...p, slug: slugify(e.target.value) }));
+                const nextSlug = slugify(e.target.value);
+                setForm((p) => {
+                  const prevDefault = p.slug
+                    ? `https://lovecalculatorname.com.co/blog/category/${p.slug}/`
+                    : "";
+                  const keepSyncedCanonical =
+                    p.canonicalUrl && p.canonicalUrl === prevDefault
+                      ? nextSlug
+                        ? `https://lovecalculatorname.com.co/blog/category/${nextSlug}/`
+                        : ""
+                      : p.canonicalUrl;
+                  return {
+                    ...p,
+                    slug: nextSlug,
+                    canonicalUrl: keepSyncedCanonical,
+                  };
+                });
               }}
               className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500"
             />
@@ -1017,6 +1150,20 @@ export function BlogEditorView({ blogId }: { blogId?: number }) {
                 className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
               >
                 ― Divider
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const formatted = smartFormatPlainArticleText(fullContentText);
+                  setFullContentText(formatted);
+                  notify(
+                    "success",
+                    "Plain text auto-formatted into clean headings, bullets & paragraphs!",
+                  );
+                }}
+                className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 hover:bg-emerald-100"
+              >
+                ✨ Auto-Format Text
               </button>
             </div>
 

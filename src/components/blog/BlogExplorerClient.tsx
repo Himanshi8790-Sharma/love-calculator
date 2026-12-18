@@ -11,10 +11,10 @@ import {
   Sparkles,
   User,
 } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { BlogCard } from "@/components/blog/BlogCard";
+import { BlogCoverImage } from "@/components/blog/BlogImage";
 import { BLOG_CATEGORIES, BLOG_POSTS } from "@/data/blog";
 import { CONTAINER_CLASS, PRIMARY_BUTTON_CLASS } from "@/data/content";
 import type { CmsBlogPost } from "@/lib/cms";
@@ -183,14 +183,9 @@ export function BlogExplorerClient({
                   href={`/blog/category/${featuredPost.slug}/`}
                   className="relative block aspect-[16/9] w-full overflow-hidden border-b border-border-soft bg-surface-tint lg:aspect-auto lg:min-h-[300px] lg:border-b-0 lg:border-r"
                 >
-                  <Image
+                  <BlogCoverImage
                     src={featuredPost.image.src}
                     alt={featuredPost.image.alt}
-                    fill
-                    unoptimized={
-                      featuredPost.image.src.startsWith("http") ||
-                      featuredPost.image.src.startsWith("/uploads/")
-                    }
                     priority
                     sizes="(max-width: 1024px) 100vw, 52vw"
                     className="object-cover transition duration-300 group-hover:scale-[1.02]"

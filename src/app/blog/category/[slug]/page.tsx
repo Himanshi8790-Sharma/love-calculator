@@ -8,9 +8,9 @@ import {
   getPublishedRelatedBlogPosts,
 } from "@/lib/cms";
 import {
-  buildBlogPostingJsonLd,
-  buildBreadcrumbJsonLd,
   buildPageMetadata,
+  resolveBlogCanonicalUrl,
+  resolveBlogJsonLdSchemas,
 } from "@/lib/seo";
 
 export const revalidate = 300;
@@ -34,6 +34,11 @@ export async function generateMetadata({
     });
   }
 
+  const canonicalUrl = resolveBlogCanonicalUrl(
+    post.slug,
+    post.seo?.canonicalUrl,
+  );
+
   return buildPageMetadata({
     title: post.seo?.seoTitle || `${post.title} | LoveCalculator Blog`,
     description: post.seo?.seoDescription || post.excerpt,
@@ -47,7 +52,7 @@ export async function generateMetadata({
     ogImage: post.seo?.socialImage || post.image.src,
     ogTitle: post.seo?.ogTitle || undefined,
     ogDescription: post.seo?.ogDescription || undefined,
-    canonicalOverride: post.seo?.canonicalUrl || undefined,
+    canonicalOverride: canonicalUrl,
     publishedTime:
       post.isoPublishedAt || new Date(post.publishedAt).toISOString(),
     modifiedTime: post.isoUpdatedAt || new Date(post.updatedAt).toISOString(),
@@ -64,36 +69,11 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
   }
 
   const relatedPosts = await getPublishedRelatedBlogPosts(post.slug, 3);
-  const articleSchema = buildBlogPostingJsonLd(post);
-  if (post.seo?.schemaType && post.seo.schemaType !== "BlogPosting") {
-    (articleSchema as Record<string, unknown>)["@type"] = post.seo.schemaType;
-  }
-
-  let customSchemaObj: Record<string, unknown> | null = null;
-  if (post.seo?.schemaCustom) {
-    try {
-      const parsed = JSON.parse(post.seo.schemaCustom);
-      if (parsed && typeof parsed === "object") {
-        customSchemaObj = parsed as Record<string, unknown>;
-      }
-    } catch {
-      customSchemaObj = null;
-    }
-  }
+  const jsonLdSchemas = resolveBlogJsonLdSchemas(post);
 
   return (
     <>
-      <JsonLd
-        data={[
-          buildBreadcrumbJsonLd([
-            { name: "Home", path: "/" },
-            { name: "Blog", path: "/blog/" },
-            { name: post.title, path: `/blog/category/${post.slug}/` },
-          ]),
-          articleSchema,
-          ...(customSchemaObj ? [customSchemaObj] : []),
-        ]}
-      />
+      <JsonLd data={jsonLdSchemas} />
       <BlogDetailView post={post} relatedPosts={relatedPosts} />
       <CtaBannerSection />
     </>
