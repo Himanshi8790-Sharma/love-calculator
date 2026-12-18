@@ -6,7 +6,7 @@ import {
 } from "@/lib/cms";
 import { normalizeCanonicalPath } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 const FALLBACK_ROUTES: ReadonlyArray<{
   path: string;

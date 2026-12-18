@@ -13,7 +13,7 @@ import {
   buildPageMetadata,
 } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 type BlogDetailPageProps = {
   params: Promise<{ slug: string }>;

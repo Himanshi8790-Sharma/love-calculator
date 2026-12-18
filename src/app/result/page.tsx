@@ -6,7 +6,7 @@ import {
 } from "@/components/ResultPageClient";
 import { resolveCmsPageMetadata } from "@/lib/cms";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export async function generateMetadata(): Promise<Metadata> {
   return resolveCmsPageMetadata({

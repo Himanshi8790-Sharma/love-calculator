@@ -1,6 +1,9 @@
+'use client'
+
 import Link from 'next/link'
 import { ArrowDown, ArrowRight, Flame, Heart, Sparkles } from 'lucide-react'
 import { CONTAINER_CLASS, PRIMARY_BUTTON_CLASS } from '@/data/content'
+import { saveLoveResultSession } from '@/lib/calculatorSession'
 
 const RING_RADIUS = 50
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS
@@ -112,7 +115,16 @@ export function HowItWorksHeroSection() {
 
             <div className="mt-6 flex flex-col gap-2.5">
               <Link
-                href="/result?first=Romeo&second=Juliet"
+                href="/result/"
+                onClick={() =>
+                  saveLoveResultSession({
+                    firstName: 'Romeo',
+                    secondName: 'Juliet',
+                    firstGender: 'male',
+                    secondGender: 'female',
+                    mode: 'Love',
+                  })
+                }
                 className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-brand px-4 text-sm font-semibold text-white transition hover:bg-brand-hover"
               >
                 View Sample Result

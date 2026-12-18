@@ -1,11 +1,14 @@
 import type { MetadataRoute } from "next";
 import { getGlobalSeoSettings } from "@/lib/cms";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export default async function robots(): Promise<MetadataRoute.Robots> {
   const globalSeo = await getGlobalSeoSettings();
-  const baseUrl = globalSeo.canonicalBaseUrl;
+  const baseUrl = globalSeo.canonicalBaseUrl
+    .replace(/^http:\/\//i, "https://")
+    .replace(/^https:\/\/www\./i, "https://")
+    .replace(/\/$/, "");
 
   const extraDisallow = globalSeo.robotsTxtExtra
     .split(/\r?\n/)
@@ -21,6 +24,5 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
-    host: baseUrl,
   };
 }

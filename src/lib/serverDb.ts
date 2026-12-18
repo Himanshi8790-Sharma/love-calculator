@@ -13,9 +13,9 @@ export function getNextDbPool(): Pool {
       password: process.env.DB_PASSWORD,
       database: process.env.DB_NAME,
       waitForConnections: true,
-      connectionLimit: 6,
-      maxIdle: 3,
-      idleTimeout: 60000,
+      connectionLimit: 4,
+      maxIdle: 2,
+      idleTimeout: 30000,
       queueLimit: 0,
       timezone: "Z",
     });

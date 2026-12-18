@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { type FormEvent, useState } from 'react'
 import { AnimatedCounter } from '@/components/result/AnimatedCounter'
 import { PRIMARY_BUTTON_CLASS } from '@/data/content'
+import { saveZodiacSession } from '@/lib/calculatorSession'
 import {
   ZODIAC_SIGNS,
   type ZodiacResultDetails,
@@ -25,18 +26,14 @@ export function ZodiacCompatibilityTab() {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setSubmittedSigns({ yourSign, theirSign })
+    saveZodiacSession({ yourSign, theirSign, hasResult: true, shouldScroll: true })
   }
 
   const previewResult: ZodiacResultDetails | null = submittedSigns
     ? getZodiacResult(submittedSigns.yourSign, submittedSigns.theirSign)
     : null
 
-  const fullResultHref = submittedSigns
-    ? `/zodiac-compatibility?${new URLSearchParams({
-        your: submittedSigns.yourSign,
-        their: submittedSigns.theirSign,
-      }).toString()}`
-    : null
+  const fullResultHref = submittedSigns ? '/zodiac-compatibility/' : null
 
   return (
     <div className="grid min-w-0 divide-y divide-border-soft lg:grid-cols-2 lg:divide-x lg:divide-y-0">
@@ -203,6 +200,16 @@ export function ZodiacCompatibilityTab() {
               </div>
               <Link
                 href={fullResultHref}
+                onClick={() => {
+                  if (submittedSigns) {
+                    saveZodiacSession({
+                      yourSign: submittedSigns.yourSign,
+                      theirSign: submittedSigns.theirSign,
+                      hasResult: true,
+                      shouldScroll: true,
+                    })
+                  }
+                }}
                 className={`${PRIMARY_BUTTON_CLASS} min-h-10 shrink-0 rounded-xl px-4 py-2 text-center text-xs sm:text-sm`}
               >
                 <span>View Full Result</span>

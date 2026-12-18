@@ -3,7 +3,11 @@ import type { BlogPost } from "@/data/blog";
 
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://lovecalculatorname.com.co"
-).replace(/\/$/, "");
+)
+  .trim()
+  .replace(/^http:\/\//i, "https://")
+  .replace(/^https:\/\/www\./i, "https://")
+  .replace(/\/$/, "");
 
 export const SITE_NAME = "LoveCalculator";
 export const CONTACT_EMAIL = "hello@lovecalculatorname.com.co";
@@ -15,6 +19,18 @@ export function normalizeCanonicalPath(path: string): string {
   if (!trimmed || trimmed === "/") return "/";
   const withLeading = trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
   return withLeading.endsWith("/") ? withLeading : `${withLeading}/`;
+}
+
+/** Ensures explicit canonical URLs always use the preferred HTTPS non-WWW origin. */
+export function normalizeCanonicalUrl(rawUrl: string): string {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return "";
+  if (trimmed.startsWith("/")) {
+    return normalizeCanonicalPath(trimmed);
+  }
+  return trimmed
+    .replace(/^http:\/\//i, "https://")
+    .replace(/^https:\/\/www\./i, "https://");
 }
 
 type PageMetadataInput = {
@@ -59,7 +75,9 @@ export function buildPageMetadata({
   modifiedTime,
   authorName,
 }: PageMetadataInput): Metadata {
-  const canonicalPath = canonicalOverride || normalizeCanonicalPath(path);
+  const canonicalPath = canonicalOverride
+    ? normalizeCanonicalUrl(canonicalOverride)
+    : normalizeCanonicalPath(path);
   const resolvedOgTitle = ogTitle || title;
   const resolvedOgDesc = ogDescription || description;
   const resolvedTwTitle = twitterTitle || resolvedOgTitle;

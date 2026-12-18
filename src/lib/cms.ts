@@ -14,6 +14,39 @@ import {
 } from "@/lib/seo";
 import { nextQueryRows } from "@/lib/serverDb";
 
+const CMS_CACHE_TTL_MS = 120_000;
+const globalForCmsCache = globalThis as unknown as {
+  __lcCmsCache?: Map<string, { expiresAt: number; value: unknown }>;
+};
+
+function getCmsCacheMap() {
+  if (!globalForCmsCache.__lcCmsCache) {
+    globalForCmsCache.__lcCmsCache = new Map();
+  }
+  return globalForCmsCache.__lcCmsCache;
+}
+
+/** Clears the in-memory CMS MySQL read cache after admin updates. */
+export function clearCmsCache(): void {
+  globalForCmsCache.__lcCmsCache?.clear();
+}
+
+async function withCmsCache<T>(
+  key: string,
+  loader: () => Promise<T>,
+  ttlMs = CMS_CACHE_TTL_MS,
+): Promise<T> {
+  const cache = getCmsCacheMap();
+  const now = Date.now();
+  const hit = cache.get(key);
+  if (hit && hit.expiresAt > now) {
+    return hit.value as T;
+  }
+  const value = await loader();
+  cache.set(key, { expiresAt: now + ttlMs, value });
+  return value;
+}
+
 export type CmsBlogPost = Omit<BlogPost, "category"> & {
   category: string;
   imageCaption?: string;
@@ -197,21 +230,23 @@ async function getTagsByBlogIds(blogIds: number[]): Promise<Map<number, string[]
 
 export async function getPublishedBlogPosts(): Promise<CmsBlogPost[]> {
   try {
-    const rows = await nextQueryRows<RowDataPacket[]>(`
-      SELECT b.*, c.name AS category_name
-      FROM cms_blogs b
-      LEFT JOIN cms_blog_categories c ON c.id = b.category_id
-      WHERE (
-        b.status = 'published'
-        OR (b.status = 'scheduled' AND b.published_at IS NOT NULL AND b.published_at <= NOW())
-      )
-      ORDER BY b.is_featured DESC, COALESCE(b.published_at, b.created_at) DESC
-    `);
+    return await withCmsCache("blogs:published", async () => {
+      const rows = await nextQueryRows<RowDataPacket[]>(`
+        SELECT b.*, c.name AS category_name
+        FROM cms_blogs b
+        LEFT JOIN cms_blog_categories c ON c.id = b.category_id
+        WHERE (
+          b.status = 'published'
+          OR (b.status = 'scheduled' AND b.published_at IS NOT NULL AND b.published_at <= NOW())
+        )
+        ORDER BY b.is_featured DESC, COALESCE(b.published_at, b.created_at) DESC
+      `);
 
-    const tagsMap = await getTagsByBlogIds(rows.map((r) => Number(r.id)));
-    return rows.map((row) =>
-      mapDbRowToCmsBlogPost(row, tagsMap.get(Number(row.id)) ?? []),
-    );
+      const tagsMap = await getTagsByBlogIds(rows.map((r) => Number(r.id)));
+      return rows.map((row) =>
+        mapDbRowToCmsBlogPost(row, tagsMap.get(Number(row.id)) ?? []),
+      );
+    });
   } catch {
     return BLOG_POSTS.map((post) => ({ ...post }));
   }
@@ -221,24 +256,26 @@ export async function getPublishedBlogPostBySlug(
   slug: string,
 ): Promise<CmsBlogPost | null> {
   try {
-    const rows = await nextQueryRows<RowDataPacket[]>(
-      `SELECT b.*, c.name AS category_name
-       FROM cms_blogs b
-       LEFT JOIN cms_blog_categories c ON c.id = b.category_id
-       WHERE b.slug = ?
-         AND (
-           b.status = 'published'
-           OR (b.status = 'scheduled' AND b.published_at IS NOT NULL AND b.published_at <= NOW())
-         )
-       LIMIT 1`,
-      [slug],
-    );
-    if (rows.length === 0) return null;
-    const tagsMap = await getTagsByBlogIds([Number(rows[0].id)]);
-    return mapDbRowToCmsBlogPost(
-      rows[0],
-      tagsMap.get(Number(rows[0].id)) ?? [],
-    );
+    return await withCmsCache(`blogs:slug:${slug}`, async () => {
+      const rows = await nextQueryRows<RowDataPacket[]>(
+        `SELECT b.*, c.name AS category_name
+         FROM cms_blogs b
+         LEFT JOIN cms_blog_categories c ON c.id = b.category_id
+         WHERE b.slug = ?
+           AND (
+             b.status = 'published'
+             OR (b.status = 'scheduled' AND b.published_at IS NOT NULL AND b.published_at <= NOW())
+           )
+         LIMIT 1`,
+        [slug],
+      );
+      if (rows.length === 0) return null;
+      const tagsMap = await getTagsByBlogIds([Number(rows[0].id)]);
+      return mapDbRowToCmsBlogPost(
+        rows[0],
+        tagsMap.get(Number(rows[0].id)) ?? [],
+      );
+    });
   } catch {
     const fallback = BLOG_POSTS.find((p) => p.slug === slug);
     return fallback ? { ...fallback } : null;
@@ -255,20 +292,22 @@ export async function getPublishedRelatedBlogPosts(
 
 export async function getBlogCategoryNames(): Promise<string[]> {
   try {
-    const rows = await nextQueryRows<RowDataPacket[]>(
-      `SELECT DISTINCT c.name
-       FROM cms_blog_categories c
-       INNER JOIN cms_blogs b ON b.category_id = c.id
-       WHERE (
-         b.status = 'published'
-         OR (b.status = 'scheduled' AND b.published_at IS NOT NULL AND b.published_at <= NOW())
-       )
-       ORDER BY c.name ASC`,
-    );
-    if (rows.length > 0) {
-      return rows.map((r) => String(r.name));
-    }
-    return [...BLOG_CATEGORIES];
+    return await withCmsCache("blogs:categories", async () => {
+      const rows = await nextQueryRows<RowDataPacket[]>(
+        `SELECT DISTINCT c.name
+         FROM cms_blog_categories c
+         INNER JOIN cms_blogs b ON b.category_id = c.id
+         WHERE (
+           b.status = 'published'
+           OR (b.status = 'scheduled' AND b.published_at IS NOT NULL AND b.published_at <= NOW())
+         )
+         ORDER BY c.name ASC`,
+      );
+      if (rows.length > 0) {
+        return rows.map((r) => String(r.name));
+      }
+      return [...BLOG_CATEGORIES];
+    });
   } catch {
     return [...BLOG_CATEGORIES];
   }
@@ -276,49 +315,55 @@ export async function getBlogCategoryNames(): Promise<string[]> {
 
 export async function getGlobalSeoSettings(): Promise<CmsGlobalSeo> {
   try {
-    const rows = await nextQueryRows<RowDataPacket[]>(
-      "SELECT * FROM cms_global_seo_settings WHERE id = 1 LIMIT 1",
+    const cached = await withCmsCache<CmsGlobalSeo | null>(
+      "seo:global",
+      async () => {
+        const rows = await nextQueryRows<RowDataPacket[]>(
+          "SELECT * FROM cms_global_seo_settings WHERE id = 1 LIMIT 1",
+        );
+        if (rows.length === 0) return null;
+        const r = rows[0];
+        return {
+          siteName: String(r.site_name || SITE_NAME),
+          titleTemplate: String(r.title_template || "%s | LoveCalculator"),
+          defaultSeoTitle: String(
+            r.default_seo_title ||
+              "Love Calculator by Name | Free Love Percentage Test",
+          ),
+          defaultMetaDescription: String(
+            r.default_meta_description ||
+              "Try LoveCalculator’s free Love Calculator by Name. Enter two names to get an instant love percentage and a playful match message, just for fun.",
+          ),
+          defaultOgImage: String(r.default_og_image || DEFAULT_OG_IMAGE),
+          websiteLogo: String(r.website_logo || "/favicon.png"),
+          favicon: String(r.favicon || "/favicon.ico"),
+          defaultRobotsIndex: Boolean(r.default_robots_index ?? 1),
+          defaultRobotsFollow: Boolean(r.default_robots_follow ?? 1),
+          canonicalBaseUrl: String(r.canonical_base_url || SITE_URL)
+            .trim()
+            .replace(/^http:\/\//i, "https://")
+            .replace(/^https:\/\/www\./i, "https://")
+            .replace(/\/$/, ""),
+          contactEmail: String(
+            r.contact_email || "hello@lovecalculatorname.com.co",
+          ),
+          twitterHandle: String(r.twitter_handle || ""),
+          twitterCard: String(r.twitter_card || "summary_large_image"),
+          googleVerification: String(r.google_verification || ""),
+          ga4MeasurementId: String(r.ga4_measurement_id || ""),
+          organizationSchemaJson: r.organization_schema_json
+            ? String(r.organization_schema_json)
+            : null,
+          websiteSchemaJson: r.website_schema_json
+            ? String(r.website_schema_json)
+            : null,
+          robotsTxtExtra: String(r.robots_txt_extra || ""),
+          sitemapIncludeBlogs: Boolean(r.sitemap_include_blogs ?? 1),
+          sitemapIncludePages: Boolean(r.sitemap_include_pages ?? 1),
+        };
+      },
     );
-    if (rows.length > 0) {
-      const r = rows[0];
-      return {
-        siteName: String(r.site_name || SITE_NAME),
-        titleTemplate: String(r.title_template || "%s | LoveCalculator"),
-        defaultSeoTitle: String(
-          r.default_seo_title ||
-            "Love Calculator by Name | Free Love Percentage Test",
-        ),
-        defaultMetaDescription: String(
-          r.default_meta_description ||
-            "Try LoveCalculator’s free Love Calculator by Name. Enter two names to get an instant love percentage and a playful match message, just for fun.",
-        ),
-        defaultOgImage: String(r.default_og_image || DEFAULT_OG_IMAGE),
-        websiteLogo: String(r.website_logo || "/favicon.png"),
-        favicon: String(r.favicon || "/favicon.ico"),
-        defaultRobotsIndex: Boolean(r.default_robots_index ?? 1),
-        defaultRobotsFollow: Boolean(r.default_robots_follow ?? 1),
-        canonicalBaseUrl: String(r.canonical_base_url || SITE_URL).replace(
-          /\/$/,
-          "",
-        ),
-        contactEmail: String(
-          r.contact_email || "hello@lovecalculatorname.com.co",
-        ),
-        twitterHandle: String(r.twitter_handle || ""),
-        twitterCard: String(r.twitter_card || "summary_large_image"),
-        googleVerification: String(r.google_verification || ""),
-        ga4MeasurementId: String(r.ga4_measurement_id || ""),
-        organizationSchemaJson: r.organization_schema_json
-          ? String(r.organization_schema_json)
-          : null,
-        websiteSchemaJson: r.website_schema_json
-          ? String(r.website_schema_json)
-          : null,
-        robotsTxtExtra: String(r.robots_txt_extra || ""),
-        sitemapIncludeBlogs: Boolean(r.sitemap_include_blogs ?? 1),
-        sitemapIncludePages: Boolean(r.sitemap_include_pages ?? 1),
-      };
-    }
+    if (cached) return cached;
   } catch {
     // Fallback below
   }
@@ -350,34 +395,36 @@ export async function getGlobalSeoSettings(): Promise<CmsGlobalSeo> {
 
 export async function getAllPageSeoRows(): Promise<CmsPageSeoRow[]> {
   try {
-    const rows = await nextQueryRows<RowDataPacket[]>(
-      "SELECT * FROM cms_page_seo ORDER BY id ASC",
-    );
-    return rows.map((r) => ({
-      page_key: String(r.page_key),
-      route_path: String(r.route_path),
-      seo_title: String(r.seo_title),
-      meta_description: String(r.meta_description),
-      focus_keyword: r.focus_keyword ? String(r.focus_keyword) : null,
-      secondary_keywords: parseJsonSafe<string[]>(r.secondary_keywords_json, []),
-      canonical_url: r.canonical_url ? String(r.canonical_url) : null,
-      robots_index: Boolean(r.robots_index),
-      robots_follow: Boolean(r.robots_follow),
-      og_title: r.og_title ? String(r.og_title) : null,
-      og_description: r.og_description ? String(r.og_description) : null,
-      og_image: r.og_image ? String(r.og_image) : null,
-      twitter_title: r.twitter_title ? String(r.twitter_title) : null,
-      twitter_description: r.twitter_description
-        ? String(r.twitter_description)
-        : null,
-      twitter_image: r.twitter_image ? String(r.twitter_image) : null,
-      structured_data_json: r.structured_data_json
-        ? String(r.structured_data_json)
-        : null,
-      include_in_sitemap: Boolean(r.include_in_sitemap),
-      sitemap_priority: Number(r.sitemap_priority ?? 0.7),
-      sitemap_changefreq: String(r.sitemap_changefreq || "monthly"),
-    }));
+    return await withCmsCache("seo:pages:all", async () => {
+      const rows = await nextQueryRows<RowDataPacket[]>(
+        "SELECT * FROM cms_page_seo ORDER BY id ASC",
+      );
+      return rows.map((r) => ({
+        page_key: String(r.page_key),
+        route_path: String(r.route_path),
+        seo_title: String(r.seo_title),
+        meta_description: String(r.meta_description),
+        focus_keyword: r.focus_keyword ? String(r.focus_keyword) : null,
+        secondary_keywords: parseJsonSafe<string[]>(r.secondary_keywords_json, []),
+        canonical_url: r.canonical_url ? String(r.canonical_url) : null,
+        robots_index: Boolean(r.robots_index),
+        robots_follow: Boolean(r.robots_follow),
+        og_title: r.og_title ? String(r.og_title) : null,
+        og_description: r.og_description ? String(r.og_description) : null,
+        og_image: r.og_image ? String(r.og_image) : null,
+        twitter_title: r.twitter_title ? String(r.twitter_title) : null,
+        twitter_description: r.twitter_description
+          ? String(r.twitter_description)
+          : null,
+        twitter_image: r.twitter_image ? String(r.twitter_image) : null,
+        structured_data_json: r.structured_data_json
+          ? String(r.structured_data_json)
+          : null,
+        include_in_sitemap: Boolean(r.include_in_sitemap),
+        sitemap_priority: Number(r.sitemap_priority ?? 0.7),
+        sitemap_changefreq: String(r.sitemap_changefreq || "monthly"),
+      }));
+    });
   } catch {
     return [];
   }
@@ -387,37 +434,43 @@ export async function getPageSeoByKey(
   pageKey: string,
 ): Promise<CmsPageSeoRow | null> {
   try {
-    const rows = await nextQueryRows<RowDataPacket[]>(
-      "SELECT * FROM cms_page_seo WHERE page_key = ? LIMIT 1",
-      [pageKey],
-    );
-    if (rows.length === 0) return null;
-    const r = rows[0];
-    return {
-      page_key: String(r.page_key),
-      route_path: String(r.route_path),
-      seo_title: String(r.seo_title),
-      meta_description: String(r.meta_description),
-      focus_keyword: r.focus_keyword ? String(r.focus_keyword) : null,
-      secondary_keywords: parseJsonSafe<string[]>(r.secondary_keywords_json, []),
-      canonical_url: r.canonical_url ? String(r.canonical_url) : null,
-      robots_index: Boolean(r.robots_index),
-      robots_follow: Boolean(r.robots_follow),
-      og_title: r.og_title ? String(r.og_title) : null,
-      og_description: r.og_description ? String(r.og_description) : null,
-      og_image: r.og_image ? String(r.og_image) : null,
-      twitter_title: r.twitter_title ? String(r.twitter_title) : null,
-      twitter_description: r.twitter_description
-        ? String(r.twitter_description)
-        : null,
-      twitter_image: r.twitter_image ? String(r.twitter_image) : null,
-      structured_data_json: r.structured_data_json
-        ? String(r.structured_data_json)
-        : null,
-      include_in_sitemap: Boolean(r.include_in_sitemap),
-      sitemap_priority: Number(r.sitemap_priority ?? 0.7),
-      sitemap_changefreq: String(r.sitemap_changefreq || "monthly"),
-    };
+    const all = await getAllPageSeoRows();
+    const fromAll = all.find((row) => row.page_key === pageKey);
+    if (fromAll) return fromAll;
+
+    return await withCmsCache(`seo:page:${pageKey}`, async () => {
+      const rows = await nextQueryRows<RowDataPacket[]>(
+        "SELECT * FROM cms_page_seo WHERE page_key = ? LIMIT 1",
+        [pageKey],
+      );
+      if (rows.length === 0) return null;
+      const r = rows[0];
+      return {
+        page_key: String(r.page_key),
+        route_path: String(r.route_path),
+        seo_title: String(r.seo_title),
+        meta_description: String(r.meta_description),
+        focus_keyword: r.focus_keyword ? String(r.focus_keyword) : null,
+        secondary_keywords: parseJsonSafe<string[]>(r.secondary_keywords_json, []),
+        canonical_url: r.canonical_url ? String(r.canonical_url) : null,
+        robots_index: Boolean(r.robots_index),
+        robots_follow: Boolean(r.robots_follow),
+        og_title: r.og_title ? String(r.og_title) : null,
+        og_description: r.og_description ? String(r.og_description) : null,
+        og_image: r.og_image ? String(r.og_image) : null,
+        twitter_title: r.twitter_title ? String(r.twitter_title) : null,
+        twitter_description: r.twitter_description
+          ? String(r.twitter_description)
+          : null,
+        twitter_image: r.twitter_image ? String(r.twitter_image) : null,
+        structured_data_json: r.structured_data_json
+          ? String(r.structured_data_json)
+          : null,
+        include_in_sitemap: Boolean(r.include_in_sitemap),
+        sitemap_priority: Number(r.sitemap_priority ?? 0.7),
+        sitemap_changefreq: String(r.sitemap_changefreq || "monthly"),
+      };
+    });
   } catch {
     return null;
   }
@@ -475,12 +528,14 @@ export async function getPublishedPageContent(
   slug: string,
 ): Promise<CmsPageContent | null> {
   try {
-    const rows = await nextQueryRows<RowDataPacket[]>(
-      "SELECT published_content_json FROM cms_pages WHERE slug = ? AND status = 'published' LIMIT 1",
-      [slug],
-    );
-    if (rows.length === 0) return null;
-    return parseJsonSafe<CmsPageContent>(rows[0].published_content_json, {});
+    return await withCmsCache(`page:content:${slug}`, async () => {
+      const rows = await nextQueryRows<RowDataPacket[]>(
+        "SELECT published_content_json FROM cms_pages WHERE slug = ? AND status = 'published' LIMIT 1",
+        [slug],
+      );
+      if (rows.length === 0) return null;
+      return parseJsonSafe<CmsPageContent>(rows[0].published_content_json, {});
+    });
   } catch {
     return null;
   }
@@ -491,17 +546,17 @@ export async function getPublishedFaqs(
   fallback: ReadonlyArray<{ question: string; answer: string }>,
 ): Promise<ReadonlyArray<{ question: string; answer: string }>> {
   try {
-    const rows = await nextQueryRows<RowDataPacket[]>(
-      "SELECT question, answer FROM cms_faqs WHERE page_key = ? AND is_active = 1 ORDER BY sort_order ASC, id ASC",
-      [pageKey],
-    );
-    if (rows.length > 0) {
+    const cached = await withCmsCache(`faqs:${pageKey}`, async () => {
+      const rows = await nextQueryRows<RowDataPacket[]>(
+        "SELECT question, answer FROM cms_faqs WHERE page_key = ? AND is_active = 1 ORDER BY sort_order ASC, id ASC",
+        [pageKey],
+      );
       return rows.map((r) => ({
         question: String(r.question),
         answer: String(r.answer),
       }));
-    }
-    return fallback;
+    });
+    return cached.length > 0 ? cached : fallback;
   } catch {
     return fallback;
   }
@@ -512,18 +567,18 @@ export async function getApprovedTestimonials(
   fallback: ReadonlyArray<{ quote: string; name: string; tag: string }>,
 ): Promise<ReadonlyArray<{ quote: string; name: string; tag: string }>> {
   try {
-    const rows = await nextQueryRows<RowDataPacket[]>(
-      "SELECT quote, author_name, role_or_context FROM cms_reviews WHERE page_key = ? AND status = 'approved' ORDER BY id ASC",
-      [pageKey],
-    );
-    if (rows.length > 0) {
+    const cached = await withCmsCache(`reviews:${pageKey}`, async () => {
+      const rows = await nextQueryRows<RowDataPacket[]>(
+        "SELECT quote, author_name, role_or_context FROM cms_reviews WHERE page_key = ? AND status = 'approved' ORDER BY id ASC",
+        [pageKey],
+      );
       return rows.map((r) => ({
         quote: String(r.quote),
         name: String(r.author_name),
         tag: String(r.role_or_context),
       }));
-    }
-    return fallback;
+    });
+    return cached.length > 0 ? cached : fallback;
   } catch {
     return fallback;
   }
@@ -533,27 +588,29 @@ export async function getCustomPageSchemas(
   pageKey: string,
 ): Promise<Array<Record<string, unknown>> | null> {
   try {
-    const rows = await nextQueryRows<RowDataPacket[]>(
-      "SELECT schemas_json FROM cms_page_seo WHERE page_key = ? LIMIT 1",
-      [pageKey],
-    );
-    if (rows.length === 0 || !rows[0].schemas_json) return null;
-    const arr = JSON.parse(String(rows[0].schemas_json)) as Array<{
-      json?: string;
-    }>;
-    if (!Array.isArray(arr) || arr.length === 0) return null;
-    const parsed: Array<Record<string, unknown>> = [];
-    for (const item of arr) {
-      if (item.json) {
-        try {
-          const obj = JSON.parse(item.json);
-          if (obj && typeof obj === "object") parsed.push(obj);
-        } catch {
-          // skip invalid entry
+    return await withCmsCache(`schemas:${pageKey}`, async () => {
+      const rows = await nextQueryRows<RowDataPacket[]>(
+        "SELECT schemas_json FROM cms_page_seo WHERE page_key = ? LIMIT 1",
+        [pageKey],
+      );
+      if (rows.length === 0 || !rows[0].schemas_json) return null;
+      const arr = JSON.parse(String(rows[0].schemas_json)) as Array<{
+        json?: string;
+      }>;
+      if (!Array.isArray(arr) || arr.length === 0) return null;
+      const parsed: Array<Record<string, unknown>> = [];
+      for (const item of arr) {
+        if (item.json) {
+          try {
+            const obj = JSON.parse(item.json);
+            if (obj && typeof obj === "object") parsed.push(obj);
+          } catch {
+            // skip invalid entry
+          }
         }
       }
-    }
-    return parsed.length > 0 ? parsed : null;
+      return parsed.length > 0 ? parsed : null;
+    });
   } catch {
     return null;
   }

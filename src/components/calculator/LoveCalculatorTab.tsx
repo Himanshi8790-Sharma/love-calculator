@@ -8,6 +8,7 @@ import { NameHistoryInput } from '@/components/ui/NameHistoryInput'
 import { MODE_SECOND_LABELS, PRIMARY_BUTTON_CLASS } from '@/data/content'
 import type { CalculatorMode, Gender } from '@/lib/calculator'
 import type { LoveResultDetails } from '@/lib/resultDetails'
+import { saveLoveResultSession } from '@/lib/calculatorSession'
 import { useNameHistory } from '@/lib/useNameHistory'
 
 type LoveCalculatorTabProps = {
@@ -334,6 +335,15 @@ export function LoveCalculatorTab({
               </div>
               <Link
                 href={fullResultHref}
+                onClick={() => {
+                  saveLoveResultSession({
+                    firstName: previewDetails.firstName,
+                    secondName: previewDetails.secondName,
+                    firstGender: previewDetails.firstGender,
+                    secondGender: previewDetails.secondGender,
+                    mode: previewDetails.mode,
+                  })
+                }}
                 className={`${PRIMARY_BUTTON_CLASS} min-h-10 shrink-0 rounded-xl px-4 py-2 text-center text-xs sm:text-sm`}
               >
                 <span>View Full Result</span>

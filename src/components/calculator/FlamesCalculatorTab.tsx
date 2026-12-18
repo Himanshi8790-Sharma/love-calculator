@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { type FormEvent, useEffect, useRef, useState } from 'react'
 import { NameHistoryInput } from '@/components/ui/NameHistoryInput'
 import { PRIMARY_BUTTON_CLASS } from '@/data/content'
+import { saveFlamesSession } from '@/lib/calculatorSession'
 import { type FlamesResultDetails, calculateFlamesResult } from '@/lib/flames'
 import { useNameHistory } from '@/lib/useNameHistory'
 
@@ -41,19 +42,16 @@ export function FlamesCalculatorTab() {
     setValidationError(null)
     saveNames(trimmedFirst, trimmedSecond)
     shouldScrollRef.current = true
-    setSubmittedPair({ firstName: trimmedFirst, secondName: trimmedSecond })
+    const nextPair = { firstName: trimmedFirst, secondName: trimmedSecond }
+    setSubmittedPair(nextPair)
+    saveFlamesSession({ ...nextPair, hasResult: true })
   }
 
   const previewResult: FlamesResultDetails | null = submittedPair
     ? calculateFlamesResult(submittedPair.firstName, submittedPair.secondName)
     : null
 
-  const fullResultHref = submittedPair
-    ? `/flames-calculator?${new URLSearchParams({
-        first: submittedPair.firstName,
-        second: submittedPair.secondName,
-      }).toString()}`
-    : null
+  const fullResultHref = submittedPair ? '/flames-calculator/' : null
 
   return (
     <div className="grid min-w-0 divide-y divide-border-soft lg:grid-cols-2 lg:divide-x lg:divide-y-0">
@@ -231,6 +229,15 @@ export function FlamesCalculatorTab() {
               </div>
               <Link
                 href={fullResultHref}
+                onClick={() => {
+                  if (submittedPair) {
+                    saveFlamesSession({
+                      firstName: submittedPair.firstName,
+                      secondName: submittedPair.secondName,
+                      hasResult: true,
+                    })
+                  }
+                }}
                 className={`${PRIMARY_BUTTON_CLASS} min-h-10 shrink-0 rounded-xl px-4 py-2 text-center text-xs sm:text-sm`}
               >
                 <span>View Full Result</span>

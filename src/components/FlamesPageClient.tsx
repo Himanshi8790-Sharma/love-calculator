@@ -1,54 +1,62 @@
 'use client'
 
-import { useRouter, useSearchParams } from 'next/navigation'
 import { type FormEvent, useEffect, useState } from 'react'
 import { FlamesBenefitsSection } from '@/components/flames/FlamesBenefitsSection'
 import { FlamesExampleSection } from '@/components/flames/FlamesExampleSection'
 import { FlamesHeroCalculatorSection } from '@/components/flames/FlamesHeroCalculatorSection'
 import { FlamesHowItWorksSection } from '@/components/flames/FlamesHowItWorksSection'
 import { FlamesLettersMeaningSection } from '@/components/flames/FlamesLettersMeaningSection'
-import { FlamesResultSection } from '@/components/flames/FlamesResultSection'
 import { CtaBannerSection } from '@/components/sections/CtaBannerSection'
 import { FaqSection } from '@/components/sections/FaqSection'
 import { RelatedCalculatorsSection } from '@/components/sections/RelatedCalculatorsSection'
 import { FLAMES_FAQ_ITEMS } from '@/data/content'
+import {
+  clearFlamesSession,
+  loadFlamesSession,
+  saveFlamesSession,
+} from '@/lib/calculatorSession'
 import { calculateFlamesResult } from '@/lib/flames'
 import { useNameHistory } from '@/lib/useNameHistory'
 
 export function FlamesPageFallback() {
-  return <FlamesPageView initialFirst="" initialSecond="" />
+  return <FlamesPageView />
 }
 
-function FlamesPageView({
-  initialFirst,
-  initialSecond,
-}: {
-  initialFirst: string
-  initialSecond: string
-}) {
-  const router = useRouter()
-  const [firstName, setFirstName] = useState(initialFirst)
-  const [secondName, setSecondName] = useState(initialSecond)
+function FlamesPageView() {
+  const [firstName, setFirstName] = useState('')
+  const [secondName, setSecondName] = useState('')
   const [validationError, setValidationError] = useState<string | null>(null)
   const [activePair, setActivePair] = useState<{
     first: string
     second: string
-  } | null>(
-    initialFirst.trim() && initialSecond.trim()
-      ? { first: initialFirst, second: initialSecond }
-      : null,
-  )
+  } | null>(null)
   const { history, saveNames, clearHistory } = useNameHistory()
 
   useEffect(() => {
-    setFirstName(initialFirst)
-    setSecondName(initialSecond)
-    if (initialFirst.trim() && initialSecond.trim()) {
-      setActivePair({ first: initialFirst, second: initialSecond })
-    } else {
-      setActivePair(null)
+    const search = window.location.search
+    if (search) {
+      const params = new URLSearchParams(search)
+      const qFirst = (params.get('first') ?? '').trim()
+      const qSecond = (params.get('second') ?? '').trim()
+      window.history.replaceState(null, '', '/flames-calculator/')
+      if (qFirst && qSecond) {
+        setFirstName(qFirst)
+        setSecondName(qSecond)
+        setActivePair({ first: qFirst, second: qSecond })
+        saveFlamesSession({ firstName: qFirst, secondName: qSecond, hasResult: true })
+        return
+      }
     }
-  }, [initialFirst, initialSecond])
+
+    const saved = loadFlamesSession()
+    if (saved) {
+      setFirstName(saved.firstName)
+      setSecondName(saved.secondName)
+      if (saved.hasResult && saved.firstName.trim() && saved.secondName.trim()) {
+        setActivePair({ first: saved.firstName, second: saved.secondName })
+      }
+    }
+  }, [])
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -61,16 +69,13 @@ function FlamesPageView({
     setValidationError(null)
     saveNames(trimmedFirst, trimmedSecond)
     setActivePair({ first: trimmedFirst, second: trimmedSecond })
-    router.replace(
-      `/flames-calculator?${new URLSearchParams({ first: trimmedFirst, second: trimmedSecond }).toString()}`,
-      { scroll: false },
-    )
+    saveFlamesSession({ firstName: trimmedFirst, secondName: trimmedSecond, hasResult: true })
   }
 
   function handleReset() {
     setActivePair(null)
     setValidationError(null)
-    router.replace('/flames-calculator', { scroll: false })
+    clearFlamesSession()
   }
 
   const result = activePair
@@ -161,9 +166,5 @@ function FlamesPageView({
 }
 
 export function FlamesPageClient() {
-  const searchParams = useSearchParams()
-  const initialFirst = searchParams.get('first') ?? ''
-  const initialSecond = searchParams.get('second') ?? ''
-
-  return <FlamesPageView initialFirst={initialFirst} initialSecond={initialSecond} />
+  return <FlamesPageView />
 }

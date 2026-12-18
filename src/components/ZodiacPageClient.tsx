@@ -1,6 +1,5 @@
 'use client'
 
-import { useSearchParams } from 'next/navigation'
 import { type FormEvent, useEffect, useRef, useState } from 'react'
 import { CtaBannerSection } from '@/components/sections/CtaBannerSection'
 import { FaqSection } from '@/components/sections/FaqSection'
@@ -11,38 +10,60 @@ import { ZodiacHeroCalculatorSection } from '@/components/zodiac/ZodiacHeroCalcu
 import { ZodiacResultSection } from '@/components/zodiac/ZodiacResultSection'
 import { ZodiacSignsGridSection } from '@/components/zodiac/ZodiacSignsGridSection'
 import { ZODIAC_FAQ_ITEMS, ZODIAC_RELATED_CALCULATORS } from '@/data/content'
+import { loadZodiacSession, saveZodiacSession } from '@/lib/calculatorSession'
 import { type ZodiacSign, getZodiacResult, parseZodiacSign } from '@/lib/zodiac'
 
 export function ZodiacPageFallback() {
-  return <ZodiacPageView initialYour="Aries" initialTheir="Libra" hasQuery={false} />
+  return <ZodiacPageView />
 }
 
-function ZodiacPageView({
-  initialYour,
-  initialTheir,
-  hasQuery,
-}: {
-  initialYour: ZodiacSign
-  initialTheir: ZodiacSign
-  hasQuery: boolean
-}) {
-  const [yourSign, setYourSign] = useState<ZodiacSign>(initialYour)
-  const [theirSign, setTheirSign] = useState<ZodiacSign>(initialTheir)
+function ZodiacPageView() {
+  const [yourSign, setYourSign] = useState<ZodiacSign>('Aries')
+  const [theirSign, setTheirSign] = useState<ZodiacSign>('Libra')
   const [pickTarget, setPickTarget] = useState<'your' | 'their'>('your')
   const [activePair, setActivePair] = useState<{
     your: ZodiacSign
     their: ZodiacSign
-  } | null>(hasQuery ? { your: initialYour, their: initialTheir } : null)
-  const shouldScrollRef = useRef(hasQuery)
+  } | null>(null)
+  const shouldScrollRef = useRef(false)
 
   useEffect(() => {
-    setYourSign(initialYour)
-    setTheirSign(initialTheir)
-    if (hasQuery) {
-      shouldScrollRef.current = true
-      setActivePair({ your: initialYour, their: initialTheir })
+    const search = window.location.search
+    if (search) {
+      const params = new URLSearchParams(search)
+      const qYour = params.get('your')
+      const qTheir = params.get('their')
+      window.history.replaceState(null, '', '/zodiac-compatibility/')
+      if (qYour && qTheir) {
+        const parsedYour = parseZodiacSign(qYour, 'Aries')
+        const parsedTheir = parseZodiacSign(qTheir, 'Libra')
+        setYourSign(parsedYour)
+        setTheirSign(parsedTheir)
+        shouldScrollRef.current = true
+        setActivePair({ your: parsedYour, their: parsedTheir })
+        saveZodiacSession({
+          yourSign: parsedYour,
+          theirSign: parsedTheir,
+          hasResult: true,
+          shouldScroll: false,
+        })
+        return
+      }
     }
-  }, [initialYour, initialTheir, hasQuery])
+
+    const saved = loadZodiacSession()
+    if (saved) {
+      setYourSign(saved.yourSign)
+      setTheirSign(saved.theirSign)
+      if (saved.hasResult) {
+        shouldScrollRef.current = Boolean(saved.shouldScroll)
+        setActivePair({ your: saved.yourSign, their: saved.theirSign })
+        if (saved.shouldScroll) {
+          saveZodiacSession({ ...saved, shouldScroll: false })
+        }
+      }
+    }
+  }, [])
 
   useEffect(() => {
     if (activePair && shouldScrollRef.current) {
@@ -60,6 +81,12 @@ function ZodiacPageView({
     event.preventDefault()
     shouldScrollRef.current = true
     setActivePair({ your: yourSign, their: theirSign })
+    saveZodiacSession({
+      yourSign,
+      theirSign,
+      hasResult: true,
+      shouldScroll: false,
+    })
   }
 
   function handlePickSignFromGrid(sign: ZodiacSign) {
@@ -116,16 +143,5 @@ function ZodiacPageView({
 }
 
 export function ZodiacPageClient() {
-  const searchParams = useSearchParams()
-  const yourParam = searchParams.get('your')
-  const theirParam = searchParams.get('their')
-  const hasQuery = Boolean(yourParam && theirParam)
-
-  return (
-    <ZodiacPageView
-      initialYour={parseZodiacSign(yourParam, 'Aries')}
-      initialTheir={parseZodiacSign(theirParam, 'Libra')}
-      hasQuery={hasQuery}
-    />
-  )
+  return <ZodiacPageView />
 }

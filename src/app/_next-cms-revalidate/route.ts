@@ -1,5 +1,6 @@
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
+import { clearCmsCache } from "@/lib/cms";
 
 export async function POST(request: Request) {
   const secret = request.headers.get("x-cms-revalidate-secret") || "";
@@ -12,6 +13,7 @@ export async function POST(request: Request) {
   }
 
   try {
+    clearCmsCache();
     const body = (await request.json().catch(() => ({}))) as {
       paths?: string[];
     };

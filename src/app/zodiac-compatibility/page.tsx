@@ -13,7 +13,7 @@ import {
   buildWebApplicationJsonLd,
 } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 const TITLE = "Zodiac Compatibility | LoveCalculator";
 const DESCRIPTION =

@@ -11,7 +11,7 @@ import {
 } from "@/lib/cms";
 import { buildFaqJsonLd, buildWebApplicationJsonLd } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 const HOME_TITLE = "Love Calculator by Name | Free Love Percentage Test";
 const HOME_DESCRIPTION =

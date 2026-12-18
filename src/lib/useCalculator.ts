@@ -4,9 +4,9 @@ import { type FormEvent, useEffect, useState } from 'react'
 import {
   type CalculatorMode,
   type Gender,
-  getModeSlug,
   validateCoupleNames,
 } from '@/lib/calculator'
+import { saveLoveResultSession } from '@/lib/calculatorSession'
 import { type LoveResultDetails, getLoveResultDetails } from '@/lib/resultDetails'
 
 export function useCalculator(initialMode: CalculatorMode = 'Love') {
@@ -45,13 +45,15 @@ export function useCalculator(initialMode: CalculatorMode = 'Love') {
     setValidationError(null)
     setFirstName(trimmedFirst)
     setSecondName(trimmedSecond)
-    setSubmittedPair({
+    const nextPair = {
       firstName: trimmedFirst,
       secondName: trimmedSecond,
       firstGender,
       secondGender,
       mode,
-    })
+    }
+    setSubmittedPair(nextPair)
+    saveLoveResultSession(nextPair)
   }
 
   function handleReset() {
@@ -76,14 +78,18 @@ export function useCalculator(initialMode: CalculatorMode = 'Love') {
   function handleFirstGenderChange(gender: Gender) {
     setFirstGender(gender)
     if (submittedPair) {
-      setSubmittedPair({ ...submittedPair, firstGender: gender })
+      const nextPair = { ...submittedPair, firstGender: gender }
+      setSubmittedPair(nextPair)
+      saveLoveResultSession(nextPair)
     }
   }
 
   function handleSecondGenderChange(gender: Gender) {
     setSecondGender(gender)
     if (submittedPair) {
-      setSubmittedPair({ ...submittedPair, secondGender: gender })
+      const nextPair = { ...submittedPair, secondGender: gender }
+      setSubmittedPair(nextPair)
+      saveLoveResultSession(nextPair)
     }
   }
 
@@ -103,15 +109,7 @@ export function useCalculator(initialMode: CalculatorMode = 'Love') {
       )
     : null
 
-  const fullResultHref = submittedPair
-    ? `/result?${new URLSearchParams({
-        first: submittedPair.firstName,
-        second: submittedPair.secondName,
-        fg: submittedPair.firstGender,
-        sg: submittedPair.secondGender,
-        mode: getModeSlug(submittedPair.mode),
-      }).toString()}`
-    : null
+  const fullResultHref = submittedPair ? '/result/' : null
 
   return {
     mode,

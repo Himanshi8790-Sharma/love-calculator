@@ -2,12 +2,17 @@
 
 import { Heart } from 'lucide-react'
 import Link from 'next/link'
-import { useSearchParams } from 'next/navigation'
+import { useEffect, useState } from 'react'
 import { ResultCardsGrid } from '@/components/result/ResultCardsGrid'
 import { ResultHeroCard } from '@/components/result/ResultHeroCard'
 import { ShareResultSection } from '@/components/result/ShareResultSection'
 import { CONTAINER_CLASS, PRIMARY_BUTTON_CLASS } from '@/data/content'
 import { parseCalculatorMode, parseGender, validateCoupleNames } from '@/lib/calculator'
+import {
+  type LoveResultSession,
+  loadLoveResultSession,
+  saveLoveResultSession,
+} from '@/lib/calculatorSession'
 import { getLoveResultDetails } from '@/lib/resultDetails'
 
 export function ResultPageFallback() {
@@ -23,20 +28,45 @@ export function ResultPageFallback() {
 }
 
 export function ResultPageClient() {
-  const searchParams = useSearchParams()
-  const firstName = (
-    searchParams.get('first') ??
-    searchParams.get('name1') ??
-    ''
-  ).trim()
-  const secondName = (
-    searchParams.get('second') ??
-    searchParams.get('name2') ??
-    ''
-  ).trim()
-  const firstGender = parseGender(searchParams.get('fg'), 'male')
-  const secondGender = parseGender(searchParams.get('sg'), 'female')
-  const mode = parseCalculatorMode(searchParams.get('mode'))
+  const [hydrated, setHydrated] = useState(false)
+  const [sessionState, setSessionState] = useState<LoveResultSession | null>(null)
+
+  useEffect(() => {
+    const search = window.location.search
+    if (search) {
+      const params = new URLSearchParams(search)
+      const qFirst = (params.get('first') ?? params.get('name1') ?? '').trim()
+      const qSecond = (params.get('second') ?? params.get('name2') ?? '').trim()
+      if (qFirst && qSecond) {
+        const parsed: LoveResultSession = {
+          firstName: qFirst,
+          secondName: qSecond,
+          firstGender: parseGender(params.get('fg'), 'male'),
+          secondGender: parseGender(params.get('sg'), 'female'),
+          mode: parseCalculatorMode(params.get('mode')),
+        }
+        saveLoveResultSession(parsed)
+        setSessionState(parsed)
+        window.history.replaceState(null, '', '/result/')
+        setHydrated(true)
+        return
+      }
+      window.history.replaceState(null, '', '/result/')
+    }
+
+    setSessionState(loadLoveResultSession())
+    setHydrated(true)
+  }, [])
+
+  if (!hydrated) {
+    return <ResultPageFallback />
+  }
+
+  const firstName = sessionState?.firstName.trim() ?? ''
+  const secondName = sessionState?.secondName.trim() ?? ''
+  const firstGender = sessionState?.firstGender ?? 'male'
+  const secondGender = sessionState?.secondGender ?? 'female'
+  const mode = sessionState?.mode ?? 'Love'
 
   const hasValidNames = validateCoupleNames(firstName, secondName) === null
 

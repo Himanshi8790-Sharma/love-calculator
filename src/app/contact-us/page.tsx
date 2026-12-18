@@ -10,7 +10,7 @@ import {
 } from "@/lib/cms";
 import { buildBreadcrumbJsonLd } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export async function generateMetadata(): Promise<Metadata> {
   return resolveCmsPageMetadata({

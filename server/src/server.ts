@@ -24,7 +24,7 @@ async function bootstrap() {
   const canonicalHost = canonicalOrigin.hostname
     .toLowerCase()
     .replace(/^www\./, "");
-  const canonicalProtocol = canonicalOrigin.protocol === "https:" ? "https" : "http";
+  const canonicalProtocol = "https";
 
   // 0. Enforce single canonical domain & protocol: HTTPS + non-WWW (301 permanent redirect)
   app.use((req, res, nextFn) => {
@@ -57,7 +57,12 @@ async function bootstrap() {
       return;
     }
 
-    const forwardedProto = String(req.headers["x-forwarded-proto"] || "")
+    const forwardedProto = String(
+      req.headers["x-forwarded-proto"] ||
+        req.headers["x-forwarded-scheme"] ||
+        req.headers["x-url-scheme"] ||
+        "",
+    )
       .split(",")[0]
       .trim()
       .toLowerCase();
@@ -77,10 +82,7 @@ async function bootstrap() {
       cfVisitor.includes('"scheme":"http"') ||
       (!isProxied && !req.secure && env.isProd);
 
-    if (
-      reqHost !== canonicalHost ||
-      (canonicalProtocol === "https" && isExplicitHttp)
-    ) {
+    if (reqHost !== canonicalHost || isExplicitHttp) {
       res.redirect(
         301,
         `${canonicalProtocol}://${canonicalHost}${req.originalUrl}`,
