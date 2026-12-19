@@ -16,6 +16,7 @@ type FlamesHeroCalculatorSectionProps = {
   onFirstNameChange: (value: string) => void
   onSecondNameChange: (value: string) => void
   onSubmit: (event: FormEvent<HTMLFormElement>) => void
+  onCalculateClick?: () => void
   onReset: () => void
   validationError?: string | null
   nameHistory?: readonly string[]
@@ -30,6 +31,7 @@ export function FlamesHeroCalculatorSection({
   onFirstNameChange,
   onSecondNameChange,
   onSubmit,
+  onCalculateClick,
   onReset,
   validationError,
   nameHistory = [],
@@ -96,6 +98,7 @@ export function FlamesHeroCalculatorSection({
               onFirstNameChange={onFirstNameChange}
               onSecondNameChange={onSecondNameChange}
               result={result}
+              onCalculateClick={onCalculateClick}
               validationError={validationError}
               onSubmit={onSubmit}
               onReset={onReset}

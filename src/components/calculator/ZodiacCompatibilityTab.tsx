@@ -4,6 +4,7 @@ import { ArrowRight, CheckCircle2, Flame, MoonStar, Sparkles } from 'lucide-reac
 import Link from 'next/link'
 import { type FormEvent, useState } from 'react'
 import { AnimatedCounter } from '@/components/result/AnimatedCounter'
+import { HeartSurprise } from '@/components/ui/HeartSurprise'
 import { PRIMARY_BUTTON_CLASS } from '@/data/content'
 import { saveZodiacSession } from '@/lib/calculatorSession'
 import {
@@ -22,9 +23,11 @@ export function ZodiacCompatibilityTab() {
     yourSign: ZodiacSign
     theirSign: ZodiacSign
   } | null>(null)
+  const [surpriseId, setSurpriseId] = useState(0)
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    setSurpriseId((current) => current + 1)
     setSubmittedSigns({ yourSign, theirSign })
     saveZodiacSession({ yourSign, theirSign, hasResult: true, shouldScroll: true })
   }
@@ -33,7 +36,7 @@ export function ZodiacCompatibilityTab() {
     ? getZodiacResult(submittedSigns.yourSign, submittedSigns.theirSign)
     : null
 
-  const fullResultHref = submittedSigns ? '/zodiac-compatibility/' : null
+  const fullResultHref = submittedSigns ? '/zodiac-compatibility/#zodiac-result' : null
 
   return (
     <div className="grid min-w-0 divide-y divide-border-soft lg:grid-cols-2 lg:divide-x lg:divide-y-0">
@@ -110,8 +113,9 @@ export function ZodiacCompatibilityTab() {
       {/* Right Pane: Empty before submit, Result preview after submit */}
       <div
         aria-live="polite"
-        className="flex min-w-0 flex-col justify-center bg-surface-input/50 p-5 sm:p-8"
+        className="relative flex min-w-0 flex-col justify-center bg-surface-input/50 p-5 sm:p-8"
       >
+        {surpriseId > 0 && <HeartSurprise key={surpriseId} trigger={surpriseId} />}
         {previewResult && fullResultHref ? (
           <div className="min-w-0 space-y-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border-soft bg-surface-tint px-4 py-2.5">
@@ -200,6 +204,7 @@ export function ZodiacCompatibilityTab() {
               </div>
               <Link
                 href={fullResultHref}
+                scroll={false}
                 onClick={() => {
                   if (submittedSigns) {
                     saveZodiacSession({

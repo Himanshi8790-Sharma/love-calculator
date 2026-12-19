@@ -4,6 +4,7 @@ import { type FormEvent, useEffect, useRef, useState } from 'react'
 import { CtaBannerSection } from '@/components/sections/CtaBannerSection'
 import { FaqSection } from '@/components/sections/FaqSection'
 import { RelatedCalculatorsSection } from '@/components/sections/RelatedCalculatorsSection'
+import { HeartSurprise } from '@/components/ui/HeartSurprise'
 import { ZodiacElementsSection } from '@/components/zodiac/ZodiacElementsSection'
 import { ZodiacFactorsSection } from '@/components/zodiac/ZodiacFactorsSection'
 import { ZodiacHeroCalculatorSection } from '@/components/zodiac/ZodiacHeroCalculatorSection'
@@ -25,9 +26,11 @@ function ZodiacPageView() {
     your: ZodiacSign
     their: ZodiacSign
   } | null>(null)
+  const [surpriseId, setSurpriseId] = useState(0)
   const shouldScrollRef = useRef(false)
 
   useEffect(() => {
+    const hasResultHash = window.location.hash === '#zodiac-result'
     const search = window.location.search
     if (search) {
       const params = new URLSearchParams(search)
@@ -56,29 +59,45 @@ function ZodiacPageView() {
       setYourSign(saved.yourSign)
       setTheirSign(saved.theirSign)
       if (saved.hasResult) {
-        shouldScrollRef.current = Boolean(saved.shouldScroll)
+        shouldScrollRef.current = Boolean(saved.shouldScroll) || hasResultHash
         setActivePair({ your: saved.yourSign, their: saved.theirSign })
-        if (saved.shouldScroll) {
-          saveZodiacSession({ ...saved, shouldScroll: false })
-        }
       }
+    } else if (hasResultHash) {
+      shouldScrollRef.current = true
     }
   }, [])
 
   useEffect(() => {
-    if (activePair && shouldScrollRef.current) {
-      shouldScrollRef.current = false
-      const frameId = requestAnimationFrame(() => {
-        document
-          .getElementById('zodiac-result')
-          ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    if (!activePair || !shouldScrollRef.current) return
+
+    let frameId = 0
+    const timeoutId = window.setTimeout(() => {
+      frameId = window.requestAnimationFrame(() => {
+        const target = document.getElementById('zodiac-result')
+        if (!target) return
+
+        shouldScrollRef.current = false
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+
+        const saved = loadZodiacSession()
+        if (saved?.shouldScroll) {
+          saveZodiacSession({ ...saved, shouldScroll: false })
+        }
+        if (window.location.hash === '#zodiac-result') {
+          window.history.replaceState(null, '', '/zodiac-compatibility/')
+        }
       })
-      return () => cancelAnimationFrame(frameId)
+    }, 60)
+
+    return () => {
+      window.clearTimeout(timeoutId)
+      if (frameId) window.cancelAnimationFrame(frameId)
     }
   }, [activePair])
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    setSurpriseId((current) => current + 1)
     shouldScrollRef.current = true
     setActivePair({ your: yourSign, their: theirSign })
     saveZodiacSession({
@@ -103,6 +122,7 @@ function ZodiacPageView() {
 
   return (
     <>
+      {surpriseId > 0 && <HeartSurprise key={surpriseId} trigger={surpriseId} />}
       <ZodiacHeroCalculatorSection
         yourSign={yourSign}
         theirSign={theirSign}

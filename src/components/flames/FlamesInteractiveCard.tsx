@@ -60,11 +60,10 @@ function LetterChipRow({
         {chips.map((chip, idx) => (
           <span
             key={`${chip.char}-${idx}`}
-            className={`inline-flex size-7 items-center justify-center rounded-lg text-xs font-bold transition ${
-              chip.cancelled
-                ? "border border-border-soft bg-white text-ink-muted/55 line-through"
-                : "bg-brand text-white shadow-xs"
-            }`}
+            className={`inline-flex size-7 items-center justify-center rounded-lg text-xs font-bold transition ${chip.cancelled
+              ? "border border-border-soft bg-white text-ink-muted/55 line-through"
+              : "bg-brand text-white shadow-xs"
+              }`}
           >
             {chip.char}
           </span>
@@ -123,16 +122,14 @@ function FlamesBreakdownPanel({
             return (
               <div
                 key={letter}
-                className={`flex flex-col items-center rounded-xl border px-1.5 py-2 text-center ${
-                  isWinner
-                    ? "border-brand bg-surface-tint ring-2 ring-brand/15"
-                    : "border-border-soft bg-white opacity-75"
-                }`}
+                className={`flex flex-col items-center rounded-xl border px-1.5 py-2 text-center ${isWinner
+                  ? "border-brand bg-surface-tint ring-2 ring-brand/15"
+                  : "border-border-soft bg-white opacity-75"
+                  }`}
               >
                 <span
-                  className={`text-lg font-extrabold leading-tight ${
-                    isWinner ? "text-brand" : "text-ink-muted line-through"
-                  }`}
+                  className={`text-lg font-extrabold leading-tight ${isWinner ? "text-brand" : "text-ink-muted line-through"
+                    }`}
                 >
                   {letter}
                 </span>

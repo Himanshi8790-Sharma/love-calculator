@@ -68,6 +68,53 @@
   }
 }
 
+.heart-celebration {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint;
+}
+
+.heart-celebration__heart {
+  position: absolute;
+  display: block;
+  opacity: 0;
+  line-height: 1;
+  text-shadow: 0 2px 10px rgba(224, 67, 111, 0.22);
+  filter: drop-shadow(0 1px 5px rgba(255, 255, 255, 0.45));
+  user-select: none;
+  will-change: transform, opacity;
+  animation: viewport-heart-float ease-out both;
+}
+
+@keyframes viewport-heart-float {
+  0% {
+    opacity: 0.03;
+    transform: translate3d(0, 20px, 0) scale(0.48) rotate(-12deg);
+  }
+  18% {
+    opacity: 0.16;
+    transform: translate3d(var(--heart-drift-mid-x), 8px, 0) scale(0.72) rotate(-5deg);
+  }
+  42% {
+    opacity: 0.92;
+    transform: translate3d(var(--heart-drift-mid-x), var(--heart-rise-mid), 0) scale(1.08)
+      rotate(var(--heart-rotation));
+  }
+  70% {
+    opacity: 0.88;
+    transform: translate3d(var(--heart-drift-x), var(--heart-rise-three-quarter), 0) scale(1)
+      rotate(var(--heart-rotation));
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--heart-drift-x), var(--heart-rise-full), 0) scale(0.78)
+      rotate(var(--heart-rotation));
+  }
+}
+
 .blog-prose strong {
   color: var(--color-ink);
   font-weight: 700;

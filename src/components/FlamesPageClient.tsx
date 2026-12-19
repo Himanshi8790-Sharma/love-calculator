@@ -9,6 +9,7 @@ import { FlamesLettersMeaningSection } from '@/components/flames/FlamesLettersMe
 import { CtaBannerSection } from '@/components/sections/CtaBannerSection'
 import { FaqSection } from '@/components/sections/FaqSection'
 import { RelatedCalculatorsSection } from '@/components/sections/RelatedCalculatorsSection'
+import { HeartSurprise } from '@/components/ui/HeartSurprise'
 import { FLAMES_FAQ_ITEMS } from '@/data/content'
 import {
   clearFlamesSession,
@@ -30,6 +31,7 @@ function FlamesPageView() {
     first: string
     second: string
   } | null>(null)
+  const [surpriseId, setSurpriseId] = useState(0)
   const { history, saveNames, clearHistory } = useNameHistory()
 
   useEffect(() => {
@@ -72,6 +74,10 @@ function FlamesPageView() {
     saveFlamesSession({ firstName: trimmedFirst, secondName: trimmedSecond, hasResult: true })
   }
 
+  function handleCalculateClick() {
+    setSurpriseId((current) => current + 1)
+  }
+
   function handleReset() {
     setActivePair(null)
     setValidationError(null)
@@ -84,6 +90,7 @@ function FlamesPageView() {
 
   return (
     <>
+      {surpriseId > 0 && <HeartSurprise key={surpriseId} trigger={surpriseId} />}
       <FlamesHeroCalculatorSection
         firstName={firstName}
         secondName={secondName}
@@ -96,6 +103,7 @@ function FlamesPageView() {
           if (validationError) setValidationError(null)
         }}
         onSubmit={handleSubmit}
+        onCalculateClick={handleCalculateClick}
         onReset={handleReset}
         validationError={validationError}
         nameHistory={history}

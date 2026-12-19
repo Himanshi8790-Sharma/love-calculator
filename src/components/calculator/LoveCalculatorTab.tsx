@@ -52,11 +52,10 @@ function GenderSelector({
             role="radio"
             aria-checked={active}
             onClick={() => onChange(option)}
-            className={`rounded-md px-2.5 py-1 text-xs font-semibold capitalize transition ${
-              active
-                ? 'bg-brand text-white shadow-sm'
-                : 'text-ink-muted hover:text-ink'
-            }`}
+            className={`rounded-md px-2.5 py-1 text-xs font-semibold capitalize transition ${active
+              ? 'bg-brand text-white shadow-sm'
+              : 'text-ink-muted hover:text-ink'
+              }`}
           >
             {option}
           </button>

@@ -3,6 +3,7 @@
 import { ArrowRight, CheckCircle2, Flame, Hash, Heart, Sparkles } from 'lucide-react'
 import Link from 'next/link'
 import { type FormEvent, useEffect, useRef, useState } from 'react'
+import { HeartSurprise } from '@/components/ui/HeartSurprise'
 import { NameHistoryInput } from '@/components/ui/NameHistoryInput'
 import { PRIMARY_BUTTON_CLASS } from '@/data/content'
 import { saveFlamesSession } from '@/lib/calculatorSession'
@@ -17,6 +18,7 @@ export function FlamesCalculatorTab() {
     firstName: string
     secondName: string
   } | null>(null)
+  const [surpriseId, setSurpriseId] = useState(0)
   const { history, saveNames, clearHistory } = useNameHistory()
   const resultRef = useRef<HTMLDivElement | null>(null)
   const shouldScrollRef = useRef(false)
@@ -55,6 +57,7 @@ export function FlamesCalculatorTab() {
 
   return (
     <div className="grid min-w-0 divide-y divide-border-soft lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+      {surpriseId > 0 && <HeartSurprise key={surpriseId} trigger={surpriseId} />}
       {/* Left Pane: FLAMES Inputs & Calculate Button */}
       <div className="flex min-w-0 flex-col justify-between p-5 sm:p-8">
         <div>
@@ -124,6 +127,7 @@ export function FlamesCalculatorTab() {
 
             <button
               type="submit"
+              onClick={() => setSurpriseId((current) => current + 1)}
               className={`${PRIMARY_BUTTON_CLASS} mt-2 w-full rounded-xl px-4 py-3.5 text-center text-sm sm:px-6 sm:text-base`}
             >
               <Flame className="size-5 shrink-0" />
