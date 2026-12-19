@@ -247,12 +247,12 @@ export function SerpPreviewPanel({
           Social Media Card Preview (Facebook / X / WhatsApp / LinkedIn)
         </p>
         <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xs">
-          <div className="aspect-[16/9] max-h-48 w-full overflow-hidden bg-slate-100">
+          <div className="aspect-[16/9] w-full overflow-hidden bg-slate-100">
             {ogImage ? (
               <img
                 src={ogImage}
                 alt={ogTitle || cleanTitle}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-contain"
               />
             ) : (
               <div className="flex h-full items-center justify-center text-xs text-slate-400">

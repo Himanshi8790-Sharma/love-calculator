@@ -38,7 +38,7 @@ export function BlogCoverImage({
   priority = false,
   loading,
   sizes,
-  className = "object-cover",
+  className = "object-contain",
 }: BlogCoverImageProps) {
   const resolved = normalizeBlogImageUrl(src);
   const [imgSrc, setImgSrc] = useState(resolved);

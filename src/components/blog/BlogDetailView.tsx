@@ -195,7 +195,7 @@ export function BlogDetailView({ post, relatedPosts }: BlogDetailViewProps) {
                     alt={post.image.alt}
                     priority
                     sizes="(max-width: 1024px) 100vw, 45vw"
-                    className="object-cover"
+                    className="object-contain"
                   />
                 </div>
                 {post.imageCaption && (

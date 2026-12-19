@@ -1401,7 +1401,7 @@ export function BlogEditorView({ blogId }: { blogId?: number }) {
                 <img
                   src={form.featuredImage}
                   alt={form.featuredImageAlt || form.title}
-                  className="max-h-80 w-full rounded-2xl object-cover"
+                  className="h-auto max-h-96 w-full rounded-2xl bg-slate-100 object-contain"
                 />
                 {form.imageCaption && (
                   <figcaption className="text-center text-xs text-slate-500">
@@ -1619,7 +1619,7 @@ export function BlogEditorView({ blogId }: { blogId?: number }) {
               <img
                 src={form.featuredImage}
                 alt={form.featuredImageAlt || form.title}
-                className="aspect-[16/9] max-h-52 w-full rounded-xl object-cover"
+                className="aspect-[16/9] w-full rounded-xl bg-slate-100 object-contain"
               />
             )}
             {form.imageCaption && (

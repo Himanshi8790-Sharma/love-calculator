@@ -33,7 +33,7 @@ export function Header() {
             <HeartIcon className="size-5" />
           </span>
           <span className="truncate">
-            Love<span className="text-brand-logo">Meter</span>
+            Love<span className="text-brand-logo">Match</span>
           </span>
         </Link>
 

@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import { HeartIcon } from "@/components/icons/HeartIcon";
 import { CONTAINER_CLASS } from "@/data/content";
@@ -8,7 +7,10 @@ const FOOTER_SECTIONS = [
     title: "Calculators",
     links: [
       { label: "Love Calculator", href: "/" },
-      { label: "Zodiac Compatibility Calculator", href: "/zodiac-compatibility/" },
+      {
+        label: "Zodiac Compatibility Calculator",
+        href: "/zodiac-compatibility/",
+      },
       { label: "FLAMES Calculator", href: "/flames-calculator/" },
     ],
   },
@@ -52,7 +54,7 @@ export function Footer() {
                 <HeartIcon className="size-5" />
               </span>
               <span>
-                Love<span className="text-surface-check">Meter</span>
+                Love<span className="text-surface-check">Match</span>
               </span>
             </Link>
 
@@ -89,7 +91,7 @@ export function Footer() {
         <div className="mt-10 flex flex-col gap-2 border-t border-white/15 pt-6 text-sm text-white/75 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © <span suppressHydrationWarning>{new Date().getFullYear()}</span>{" "}
-             LoveMeter. All rights reserved. 
+            LoveMatch. All rights reserved.
           </p>
           {/* <p className="text-white/70">For entertainment purposes only.</p> */}
         </div>

@@ -133,7 +133,7 @@ export function renderMarkdownParagraphs(
             src={safeSrc}
             alt={imgMatch[1] || "Article image"}
             loading="lazy"
-            className="max-h-[420px] w-full rounded-xl object-cover"
+            className="h-auto max-h-[540px] w-full rounded-xl object-contain"
           />
           {imgMatch[1] && (
             <figcaption className="mt-2 px-2 pb-1 text-center text-xs text-ink-muted">

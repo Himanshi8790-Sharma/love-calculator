@@ -1,4 +1,4 @@
-'use client'
+"use client";
 
 import {
   ArrowRight,
@@ -11,10 +11,10 @@ import {
   RotateCcw,
   Sparkles,
   X,
-} from 'lucide-react'
-import { type FormEvent, useEffect, useRef, useState } from 'react'
-import { NameHistoryInput } from '@/components/ui/NameHistoryInput'
-import { PRIMARY_BUTTON_CLASS } from '@/data/content'
+} from "lucide-react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
+import { NameHistoryInput } from "@/components/ui/NameHistoryInput";
+import { PRIMARY_BUTTON_CLASS } from "@/data/content";
 import {
   FLAMES_LETTERS,
   FLAMES_OUTCOMES,
@@ -22,34 +22,34 @@ import {
   type FlamesResultDetails,
   type LetterChip,
   traceLetterCancellation,
-} from '@/lib/flames'
+} from "@/lib/flames";
 
 const QUICK_SAMPLE_PAIRS: ReadonlyArray<{ first: string; second: string }> = [
-  { first: 'Romeo', second: 'Juliet' },
-  { first: 'Alex', second: 'Jamie' },
-  { first: 'Prakrat', second: 'Himanshi' },
-]
+  { first: "Romeo", second: "Juliet" },
+  { first: "Alex", second: "Jamie" },
+  { first: "Prakrat", second: "Himanshi" },
+];
 
 type FlamesInteractiveCardProps = {
-  firstName: string
-  secondName: string
-  onFirstNameChange: (value: string) => void
-  onSecondNameChange: (value: string) => void
-  result: FlamesResultDetails | null
-  validationError?: string | null
-  onSubmit: (event: FormEvent<HTMLFormElement>) => void
-  onReset: () => void
-  nameHistory?: readonly string[]
-  onClearHistory?: () => void
-  variant?: 'card' | 'tab'
-}
+  firstName: string;
+  secondName: string;
+  onFirstNameChange: (value: string) => void;
+  onSecondNameChange: (value: string) => void;
+  result: FlamesResultDetails | null;
+  validationError?: string | null;
+  onSubmit: (event: FormEvent<HTMLFormElement>) => void;
+  onReset: () => void;
+  nameHistory?: readonly string[];
+  onClearHistory?: () => void;
+  variant?: "card" | "tab";
+};
 
 function LetterChipRow({
   label,
   chips,
 }: {
-  label: string
-  chips: LetterChip[]
+  label: string;
+  chips: LetterChip[];
 }) {
   return (
     <div className="min-w-0 rounded-xl border border-border-soft bg-surface-page p-3">
@@ -62,8 +62,8 @@ function LetterChipRow({
             key={`${chip.char}-${idx}`}
             className={`inline-flex size-7 items-center justify-center rounded-lg text-xs font-bold transition ${
               chip.cancelled
-                ? 'border border-border-soft bg-white text-ink-muted/55 line-through'
-                : 'bg-brand text-white shadow-xs'
+                ? "border border-border-soft bg-white text-ink-muted/55 line-through"
+                : "bg-brand text-white shadow-xs"
             }`}
           >
             {chip.char}
@@ -71,20 +71,20 @@ function LetterChipRow({
         ))}
       </div>
     </div>
-  )
+  );
 }
 
 function FlamesBreakdownPanel({
   result,
   compact = false,
 }: {
-  result: FlamesResultDetails
-  compact?: boolean
+  result: FlamesResultDetails;
+  compact?: boolean;
 }) {
   const { chipsA, chipsB } = traceLetterCancellation(
     result.firstName,
     result.secondName,
-  )
+  );
 
   return (
     <div className="min-w-0 space-y-3.5 rounded-2xl border border-border-soft bg-surface-input/65 p-4 sm:p-5">
@@ -98,40 +98,40 @@ function FlamesBreakdownPanel({
         </span>
       </div>
 
-      <div className={compact ? 'space-y-2.5' : 'grid gap-2.5 sm:grid-cols-2'}>
+      <div className={compact ? "space-y-2.5" : "grid gap-2.5 sm:grid-cols-2"}>
         <LetterChipRow label={result.firstName} chips={chipsA} />
         <LetterChipRow label={result.secondName} chips={chipsB} />
       </div>
 
       <div>
         <p className="mb-2 text-[11px] font-semibold text-ink-muted">
-          Count step{' '}
+          Count step{" "}
           <span className="font-bold text-ink">
             {result.remainingCount > 0 ? result.remainingCount : 6}
-          </span>{' '}
-          circles through F-L-A-M-E-S until{' '}
+          </span>{" "}
+          circles through F-L-A-M-E-S until{" "}
           <span className="font-bold text-brand">
             {result.outcome.letter} ({result.outcome.title})
-          </span>{' '}
+          </span>{" "}
           remains:
         </p>
 
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
           {FLAMES_LETTERS.map((letter) => {
-            const isWinner = letter === result.outcome.letter
-            const elimStep = result.eliminationOrder.indexOf(letter) + 1
+            const isWinner = letter === result.outcome.letter;
+            const elimStep = result.eliminationOrder.indexOf(letter) + 1;
             return (
               <div
                 key={letter}
                 className={`flex flex-col items-center rounded-xl border px-1.5 py-2 text-center ${
                   isWinner
-                    ? 'border-brand bg-surface-tint ring-2 ring-brand/15'
-                    : 'border-border-soft bg-white opacity-75'
+                    ? "border-brand bg-surface-tint ring-2 ring-brand/15"
+                    : "border-border-soft bg-white opacity-75"
                 }`}
               >
                 <span
                   className={`text-lg font-extrabold leading-tight ${
-                    isWinner ? 'text-brand' : 'text-ink-muted line-through'
+                    isWinner ? "text-brand" : "text-ink-muted line-through"
                   }`}
                 >
                   {letter}
@@ -153,12 +153,12 @@ function FlamesBreakdownPanel({
                   )}
                 </span>
               </div>
-            )
+            );
           })}
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 export function FlamesInteractiveCard({
@@ -172,62 +172,62 @@ export function FlamesInteractiveCard({
   onReset,
   nameHistory = [],
   onClearHistory,
-  variant = 'card',
+  variant = "card",
 }: FlamesInteractiveCardProps) {
-  const [copied, setCopied] = useState(false)
-  const [scoreFilled, setScoreFilled] = useState(false)
-  const containerRef = useRef<HTMLDivElement | null>(null)
-  const prevResultKeyRef = useRef<string | null>(null)
+  const [copied, setCopied] = useState(false);
+  const [scoreFilled, setScoreFilled] = useState(false);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const prevResultKeyRef = useRef<string | null>(null);
 
   useEffect(() => {
     if (!result) {
-      setScoreFilled(false)
-      setCopied(false)
-      prevResultKeyRef.current = null
-      return
+      setScoreFilled(false);
+      setCopied(false);
+      prevResultKeyRef.current = null;
+      return;
     }
 
-    const key = `${result.firstName}::${result.secondName}`
+    const key = `${result.firstName}::${result.secondName}`;
     if (prevResultKeyRef.current !== key) {
-      prevResultKeyRef.current = key
-      setCopied(false)
-      setScoreFilled(false)
-      const frameId = requestAnimationFrame(() => setScoreFilled(true))
+      prevResultKeyRef.current = key;
+      setCopied(false);
+      setScoreFilled(false);
+      const frameId = requestAnimationFrame(() => setScoreFilled(true));
 
-      const rect = containerRef.current?.getBoundingClientRect()
+      const rect = containerRef.current?.getBoundingClientRect();
       if (rect && (rect.top < 72 || rect.top > window.innerHeight * 0.65)) {
         containerRef.current?.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start',
-        })
+          behavior: "smooth",
+          block: "start",
+        });
       }
 
-      return () => cancelAnimationFrame(frameId)
+      return () => cancelAnimationFrame(frameId);
     }
 
-    setScoreFilled(true)
-  }, [result])
+    setScoreFilled(true);
+  }, [result]);
 
   async function handleCopy() {
-    if (!result) return
-    const summary = `${result.firstName} ♥ ${result.secondName} got "${result.outcome.letter} — ${result.outcome.title}" (${result.outcome.badge}${result.shipName ? `, Ship Name: ${result.shipName}` : ''}) on LoveMeter FLAMES Calculator!`
+    if (!result) return;
+    const summary = `${result.firstName} ♥ ${result.secondName} got "${result.outcome.letter} — ${result.outcome.title}" (${result.outcome.badge}${result.shipName ? `, Ship Name: ${result.shipName}` : ""}) on LoveMatch FLAMES Calculator!`;
     try {
-      await navigator.clipboard.writeText(summary)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
+      await navigator.clipboard.writeText(summary);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
     } catch {
       // Clipboard unavailable in restricted contexts
     }
   }
 
   function applySamplePair(first: string, second: string) {
-    onFirstNameChange(first)
-    onSecondNameChange(second)
+    onFirstNameChange(first);
+    onSecondNameChange(second);
   }
 
   // RESULT VIEW (Replaces input form in-place when submitted)
   if (result) {
-    const scorePercent = FLAMES_SCORE_PERCENT[result.outcome.letter]
+    const scorePercent = FLAMES_SCORE_PERCENT[result.outcome.letter];
 
     const verdictHeroCard = (
       <div className="min-w-0 space-y-3.5">
@@ -246,11 +246,11 @@ export function FlamesInteractiveCard({
           <p className="mt-2 text-sm leading-6 text-ink-muted">
             <span className="font-semibold text-ink [overflow-wrap:anywhere]">
               {result.firstName}
-            </span>{' '}
-            &amp;{' '}
+            </span>{" "}
+            &amp;{" "}
             <span className="font-semibold text-ink [overflow-wrap:anywhere]">
               {result.secondName}
-            </span>{' '}
+            </span>{" "}
             — {result.outcome.summary}
           </p>
 
@@ -276,7 +276,7 @@ export function FlamesInteractiveCard({
             <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-surface-tint">
               <div
                 className="h-full rounded-full bg-gradient-to-r from-brand to-brand-hover transition-[width] duration-700 ease-out"
-                style={{ width: scoreFilled ? `${scorePercent}%` : '0%' }}
+                style={{ width: scoreFilled ? `${scorePercent}%` : "0%" }}
               />
             </div>
           </div>
@@ -339,16 +339,16 @@ export function FlamesInteractiveCard({
           </button>
         </div>
       </div>
-    )
+    );
 
     return (
       <div
         ref={containerRef}
         aria-live="polite"
         className={
-          variant === 'tab'
-            ? 'min-w-0 scroll-mt-24 p-5 sm:p-8'
-            : 'min-w-0 scroll-mt-24'
+          variant === "tab"
+            ? "min-w-0 scroll-mt-24 p-5 sm:p-8"
+            : "min-w-0 scroll-mt-24"
         }
       >
         {/* Top Control Bar with New Names Switch */}
@@ -368,7 +368,7 @@ export function FlamesInteractiveCard({
           </button>
         </div>
 
-        {variant === 'tab' ? (
+        {variant === "tab" ? (
           <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-start">
             {verdictHeroCard}
             <FlamesBreakdownPanel result={result} />
@@ -377,7 +377,7 @@ export function FlamesInteractiveCard({
           verdictHeroCard
         )}
       </div>
-    )
+    );
   }
 
   // INPUT VIEW (Replaced completely when user submits names)
@@ -392,7 +392,8 @@ export function FlamesInteractiveCard({
             Enter Both Names
           </h2>
           <p className="mt-1 text-sm text-ink-muted">
-            Type two names to run the classic FLAMES letter elimination right here.
+            Type two names to run the classic FLAMES letter elimination right
+            here.
           </p>
         </div>
       </div>
@@ -434,7 +435,9 @@ export function FlamesInteractiveCard({
 
         {/* Quick Sample Chips */}
         <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-          <span className="mr-1 text-xs font-semibold text-ink-muted">Try:</span>
+          <span className="mr-1 text-xs font-semibold text-ink-muted">
+            Try:
+          </span>
           {QUICK_SAMPLE_PAIRS.map((pair) => (
             <button
               key={`${pair.first}-${pair.second}`}
@@ -467,14 +470,14 @@ export function FlamesInteractiveCard({
         ♡ Classic FLAMES game, calculated instantly inside this tab.
       </p>
     </div>
-  )
+  );
 
-  if (variant === 'card') {
+  if (variant === "card") {
     return (
       <div ref={containerRef} className="min-w-0 scroll-mt-24">
         {formContent}
       </div>
-    )
+    );
   }
 
   // Wide tab layout before submit: inputs on left, 6-letter FLAMES legend on right
@@ -494,12 +497,13 @@ export function FlamesInteractiveCard({
             What FLAMES Reveals
           </h3>
           <p className="mt-1 text-xs leading-5 text-ink-muted sm:text-sm">
-            Matching letters in both names cancel out, and the remaining count selects one relationship destiny:
+            Matching letters in both names cancel out, and the remaining count
+            selects one relationship destiny:
           </p>
 
           <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
             {FLAMES_LETTERS.map((letter) => {
-              const info = FLAMES_OUTCOMES[letter]
+              const info = FLAMES_OUTCOMES[letter];
               return (
                 <div
                   key={letter}
@@ -513,11 +517,11 @@ export function FlamesInteractiveCard({
                     {info.badge}
                   </p>
                 </div>
-              )
+              );
             })}
           </div>
         </div>
       </div>
     </div>
-  )
+  );
 }

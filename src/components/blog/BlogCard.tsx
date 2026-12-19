@@ -15,7 +15,7 @@ export function BlogCard({ post }: { post: CmsBlogPost }) {
           src={post.image.src}
           alt={post.image.alt}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover transition duration-300 group-hover:scale-[1.03]"
+          className="object-contain transition duration-300 group-hover:scale-[1.02]"
         />
         <span className="absolute left-3.5 top-3.5 rounded-full border border-border-badge bg-white/95 px-3 py-1 text-xs font-bold text-brand shadow-xs backdrop-blur-xs">
           {post.category}
